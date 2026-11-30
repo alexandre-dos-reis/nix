@@ -46,19 +46,19 @@ local function floating_layer(block_id)
   end
 end
 
--- Whether the active window has a zoomed pane. Opening the popup clears the
--- zoom, because Rex's zoom follows focus and the popup takes it.
-local function was_zoomed()
+-- The zoomed pane of the active window, if any. Showing the popup clears the
+-- zoom, because Rex's zoom follows focus and the popup takes it, so the id is
+-- read before and zoomed again on hide.
+local function zoomed_block()
   local view = rex.session.view{}
   for _, window in ipairs((view or {}).windows or {}) do
     if window.window_id == (view or {}).active_window_id then
-      return window.zoomed_block_id ~= nil
+      return window.zoomed_block_id
     end
   end
-  return false
 end
 
--- Whether the pane the popup was opened from was zoomed, keyed by the popup's
+-- The pane that was zoomed when the popup was shown, keyed by the popup's
 -- block id, so hiding it can put the zoom back. Only as good as the current
 -- config load, which is fine for a hint.
 local came_zoomed = {}
@@ -81,13 +81,11 @@ local function hide(popup_id)
 
   debug_last = { layer = layer.layer_id, rezoom = tostring(rezoom) }
 
-  -- Renux keeps its own zoom flag, and opening the popup over a zoomed pane
-  -- leaves that flag on while the layout shows unzoomed. pane.zoom is a toggle
-  -- against that flag, so the first one only clears the stale state and the
-  -- second one actually zooms.
+  -- Zoom that exact pane again rather than toggling pane.zoom, which goes
+  -- through Renux's own zoom flag and is left stale by the popup. The block
+  -- may be gone by now, hence the pcall.
   if rezoom then
-    pcall(rex.client.queue, "pane.zoom")
-    pcall(rex.client.queue, "pane.zoom")
+    pcall(rex.session.zoom_block, { block_id = rezoom, zoom = true })
   end
 
   return true
@@ -128,7 +126,7 @@ rex.action{
 
       if layer and layer.state == "minimized" then
         -- Toggle on: bring the layer back, raised and focused, in one change.
-        came_zoomed[block.block_id] = was_zoomed()
+        came_zoomed[block.block_id] = zoomed_block()
         rex.session.set_layer_state{
           layer_id = layer.layer_id,
           state = "normal",
@@ -145,7 +143,7 @@ rex.action{
 
       -- No floating layer: either detached (left over from an older run) or
       -- sitting in the window's layout. Get it into the layout, then float it.
-      came_zoomed[block.block_id] = was_zoomed()
+      came_zoomed[block.block_id] = zoomed_block()
       if block.placement ~= "placed" then
         rex.session.move_block{ block_id = block.block_id, anchor_block_id = ctx.block_id }
       end
@@ -156,7 +154,7 @@ rex.action{
 
     -- First time for this directory: start Claude in a new floating layer.
     -- Read the zoom before creating it, since creating it clears the zoom.
-    local zoomed = was_zoomed()
+    local zoomed = zoomed_block()
     local created = rex.session.new_layer{
       bounds = POPUP,
       focus = true,
