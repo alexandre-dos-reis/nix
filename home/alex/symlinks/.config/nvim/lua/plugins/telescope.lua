@@ -17,6 +17,13 @@ return {
       -- local lga_actions = require("telescope-live-grep-args.actions")
 
       telescope.setup({
+        pickers = {
+          find_files = {
+            hidden = true,
+            -- hidden pulls in .git/, which is never what you want to open
+            find_command = { "rg", "--files", "--hidden", "--glob", "!**/.git/*" },
+          },
+        },
         extensions = {
           ["ui-select"] = {
             require("telescope.themes").get_dropdown({}),
