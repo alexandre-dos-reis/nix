@@ -14,7 +14,7 @@ Todo...
 
 ### Install Home-Manager in standalone mode
 
-Usefull is you want to run nix on a (generic linux / darwin) os.
+Usefull is you want to run nix on a generic linux os.
 
 - Copy this repo
 
@@ -57,11 +57,6 @@ Usefull is you want to run nix on a (generic linux / darwin) os.
 - [lib.attrsets](https://ryantm.github.io/nixpkgs/functions/library/attrsets/#sec-functions-library-attrsets)
 - [builtins Functions](https://nixos.org/manual/nix/stable/language/builtins.html)
 - [Nix Cheat Sheet](https://jdheyburn.co.uk/blog/nix-cheat-sheet/)
-
-#### Darwin / MacOSX
-
-- [nix darwin kickstarter](https://github.com/ryan4yin/nix-darwin-kickstarter)
-- [Video by Dreams of Autonomy - Nix is my favorite package manager to use on macOS](https://www.youtube.com/watch?v=Z8BL8mdzWHI)
 
 ### Tutorials & Articles
 
@@ -117,14 +112,6 @@ Usefull is you want to run nix on a (generic linux / darwin) os.
 - [Neovim - LazyVim - can’t load plugins](https://discourse.nixos.org/t/neovim-cant-load-plugins/31189/2)
 - [](https://github.com/shivajreddy/dotfiles/tree/main/nixos/home/apps/neovim)
 - [LongerHV/nixos-configuration](https://github.com/LongerHV/nixos-configuration/tree/02434a93d6719253f087ce67e31ffdeedc45da1e/modules/home-manager/myHome/neovim)
-
-### Making nixGL works with Home Manager
-
-See this [issue](https://github.com/nix-community/nixGL/issues/114).
-
-#### Example:
-
-- [rengare example](https://github.com/rengare/dotfiles/blob/main/nix/helpers.nix)
 
 ## Partitioning on Nixos system
 

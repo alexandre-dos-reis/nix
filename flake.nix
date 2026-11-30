@@ -9,10 +9,6 @@
     home-manager.url = "github:nix-community/home-manager/release-26.05";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-    # Grafical utils for home-manager standalone
-    nixgl.url = "github:nix-community/nixGL";
-    nixgl.inputs.nixpkgs.follows = "nixpkgs";
-
     # Hardware
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
@@ -30,11 +26,6 @@
     };
     fish-ssh-agent = {
       url = "github:danhper/fish-ssh-agent";
-      flake = false;
-    };
-    # efiInstallAsRemovable = true;
-    ssh-agent-macos = {
-      url = "github:nifoc/ssh-agent-macos.fish";
       flake = false;
     };
 

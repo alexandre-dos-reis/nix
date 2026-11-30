@@ -43,7 +43,7 @@ Defines two output types built via helpers in `helpers.nix`:
 - `nixosConfigurations` — full NixOS systems, built with `mkSystems`
 - `homeConfigurations` — home-manager standalone for non-NixOS hosts, built with `mkHomes`
 
-Both helpers wire up the flake inputs, inject `pkgs-unstable`, and resolve the correct module path based on hostname and OS.
+Both helpers wire up the flake inputs, inject `pkgs-unstable`, and resolve the correct module path based on hostname. Linux only — macOS/nix-darwin is not supported.
 
 ### Host configs: `hosts/nixos/<hostname>/`
 
@@ -51,24 +51,16 @@ Each host has a `default.nix` (entry, just imports `configuration.nix`) and a `c
 
 ### Home config: `home/alex/`
 
-`home.nix` — shared base imported by all platforms. Imports:
+`home.nix` — entry point, imported by both NixOS and standalone home-manager. Imports:
 - `programs/` — per-program home-manager configs (fish, git, tmux, neovim, vscode, etc.)
 - `packages.nix` — `home.packages` list
 - `files/` — raw file/script installations
 - `scripts/` — custom nix-built scripts
 
-`linux/default.nix` — Linux-specific entry; conditionally imports `hyprland/` unless `useNixGL = true` (i.e., non-NixOS hosts skip Hyprland since it requires NixOS).
-
-`darwin/default.nix` — macOS entry point.
-
 ### Two nixpkgs channels
 
 - `pkgs` → `nixpkgs` (stable, currently `nixos-26.05`; `home-manager` tracks the matching `release-26.05`) — used for most packages
 - `pkgs-unstable` → `nixpkgs-unstable` — injected as `extraSpecialArgs`; use it for packages that need a newer version than stable provides
-
-### `useNixGL` flag
-
-Injected into home-manager modules. `true` on standalone (non-NixOS) hosts. When true, nixGL wrappers are applied for OpenGL apps, and the Hyprland home config is skipped (it requires NixOS-level Hyprland).
 
 ### Colors / theming
 

@@ -14,5 +14,8 @@
     ./oh-my-posh
     ./zed.nix
     ./yazi
+    ./hyprland.nix
+    ./rofi.nix
+    ./wayle.nix
   ];
 }

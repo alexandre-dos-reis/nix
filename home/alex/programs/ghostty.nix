@@ -1,18 +1,13 @@
 {
   pkgs,
   pkgs-unstable,
-  useNixGL,
-  config,
   ...
 }: let
   constants = import ../constants.nix;
 in {
   programs.ghostty = {
     enable = true;
-    package =
-      if useNixGL
-      then config.lib.nixGL.wrap pkgs-unstable.ghostty
-      else pkgs-unstable.ghostty;
+    package = pkgs-unstable.ghostty;
     enableFishIntegration = true;
     settings = {
       command = "${pkgs.fish}/bin/fish";

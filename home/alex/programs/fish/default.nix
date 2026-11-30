@@ -3,7 +3,6 @@
   inputs,
   ...
 }: let
-  inherit (pkgs.stdenv) isDarwin;
   constants = import ../../constants.nix;
 
   # Handle vim mode correctly with oh-my-posh
@@ -108,20 +107,11 @@ in {
           src = sponge.src;
         }
       ]
-      ++ (
-        if isDarwin
-        then [
-          {
-            name = "ssh-agent-macos";
-            src = inputs.ssh-agent-macos;
-          }
-        ]
-        else [
-          {
-            name = "fish-ssh-agent";
-            src = inputs.fish-ssh-agent;
-          }
-        ]
-      );
+      ++ [
+        {
+          name = "fish-ssh-agent";
+          src = inputs.fish-ssh-agent;
+        }
+      ];
   };
 }

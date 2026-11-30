@@ -10,11 +10,6 @@ nix-prefetech-github user repo:
 nix-prefetech-url url:
   nix shell nixpkgs#nix-prefetch-git --command nix-prefetch-url {{url}}
 
-# Setup nix darwin
-[macos]
-setup-darwin host:
-  nix --extra-experimental-features "nix-command flakes" build .#darwinConfigurations.{{host}}.system
-
 # Setup nix os
 [linux]
 setup-nixos host:

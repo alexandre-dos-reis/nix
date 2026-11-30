@@ -3,7 +3,6 @@
   config,
   ...
 }: let
-  inherit (pkgs.stdenv) isDarwin;
   inherit (import ../constants.nix) email fullname editor flakeDir;
 in {
   home.packages = with pkgs; [
@@ -38,10 +37,7 @@ in {
       filter.renux-settings.clean = "${config.home.homeDirectory}/${flakeDir}/home/alex/symlinks/.config/renux/settings-clean.sh";
       # https://www.reddit.com/r/NixOS/comments/qwu3d1/confused_about_git_gnomekeyring_and_libsecret/
       # https://git-scm.com/book/en/v2/Git-Tools-Credential-Storage
-      credential.helper =
-        if isDarwin
-        then "osxkeychain"
-        else "store";
+      credential.helper = "store";
     };
   };
 }

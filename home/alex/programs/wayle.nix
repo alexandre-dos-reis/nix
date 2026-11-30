@@ -13,7 +13,11 @@
 #
 # `nh os switch` rewrites config.toml but leaves the running unit on the old
 # one — follow it with `systemctl --user restart wayle`.
-{pkgs, ...}: let
+{
+  lib,
+  pkgs,
+  ...
+}: let
   constants = import ../constants.nix;
   colors = constants.colors.palette;
 
@@ -66,79 +70,44 @@ in {
 
       # Every module below paints its icon in the `accent` token on an `iconBg`
       # chip; the bar itself sits on `bg-base`, which styling.palette resolves
-      # to that same color.
-      modules = {
-        battery = {
-          border-color = "accent";
-          button-bg-color = iconBg;
-          icon-bg-color = iconBg;
-          icon-color = "accent";
-          label-color = "accent";
+      # to that same color. mapAttrs folds those shared keys into each entry,
+      # so a module only spells out what differs.
+      modules =
+        lib.mapAttrs
+        (_name: cfg:
+          {
+            button-bg-color = iconBg;
+            icon-bg-color = iconBg;
+            icon-color = "accent";
+          }
+          // cfg) {
+          battery = {
+            border-color = "accent";
+            label-color = "accent";
+          };
+          bluetooth.label-color = "accent";
+          clock = {
+            format = "%H:%M";
+            dropdown-show-seconds = false;
+          };
+          cpu.label-color = "accent";
+          dashboard.border-color = "bg-elevated";
+          network = {};
+          notifications = {
+            label-show = false;
+            popup-position = "top-center";
+          };
+          ram.label-color = "accent";
+          storage = {
+            mount-point = "/";
+            label-color = "accent";
+          };
+          volume.label-color = "accent";
+          weather = {
+            location = "Blèves";
+            units = "metric";
+          };
         };
-        bluetooth = {
-          button-bg-color = iconBg;
-          icon-bg-color = iconBg;
-          icon-color = "accent";
-          label-color = "accent";
-        };
-        clock = {
-          format = "%H:%M";
-          dropdown-show-seconds = false;
-          button-bg-color = iconBg;
-          icon-bg-color = iconBg;
-          icon-color = "accent";
-        };
-        cpu = {
-          button-bg-color = iconBg;
-          icon-bg-color = iconBg;
-          icon-color = "accent";
-          label-color = "accent";
-        };
-        dashboard = {
-          border-color = "bg-elevated";
-          button-bg-color = iconBg;
-          icon-bg-color = iconBg;
-          icon-color = "accent";
-        };
-        network = {
-          button-bg-color = iconBg;
-          icon-bg-color = iconBg;
-          icon-color = "accent";
-        };
-        notifications = {
-          button-bg-color = iconBg;
-          icon-bg-color = iconBg;
-          icon-color = "accent";
-          label-show = false;
-          popup-position = "top-center";
-        };
-        ram = {
-          button-bg-color = iconBg;
-          icon-bg-color = iconBg;
-          icon-color = "accent";
-          label-color = "accent";
-        };
-        storage = {
-          mount-point = "/";
-          button-bg-color = iconBg;
-          icon-bg-color = iconBg;
-          icon-color = "accent";
-          label-color = "accent";
-        };
-        volume = {
-          button-bg-color = iconBg;
-          icon-bg-color = iconBg;
-          icon-color = "accent";
-          label-color = "accent";
-        };
-        weather = {
-          location = "Blèves";
-          units = "metric";
-          icon-bg-color = iconBg;
-          button-bg-color = iconBg;
-          icon-color = "accent";
-        };
-      };
 
       # Volume / brightness / caps-lock overlay, so the keybinds in
       # hyprland.lua get feedback without a separate swayosd.
