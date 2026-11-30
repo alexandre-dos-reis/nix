@@ -106,12 +106,6 @@ in {
           name = "sponge";
           src = sponge.src;
         }
-      ]
-      ++ [
-        {
-          name = "fish-ssh-agent";
-          src = inputs.fish-ssh-agent;
-        }
       ];
   };
 }

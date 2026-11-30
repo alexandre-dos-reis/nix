@@ -24,10 +24,6 @@
       url = "github:ahmetb/kubectx";
       flake = false;
     };
-    fish-ssh-agent = {
-      url = "github:danhper/fish-ssh-agent";
-      flake = false;
-    };
 
     # Git worktrees: a single bash script, packaged in home/alex/packages.nix
     wt = {
