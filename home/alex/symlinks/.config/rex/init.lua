@@ -43,8 +43,8 @@ rex.action({
 	title = "Focus Pane",
 	args = { direction = "string" },
 	run = function(ctx, args)
-		if nav.handles_movement(ctx.block_id) then
-			nav.send_movement(ctx.session_id, ctx.block_id, args.direction)
+		if nav.is_editor(ctx.block_id) then
+			nav.send_ctrl(ctx.session_id, ctx.block_id, args.direction)
 			return true
 		end
 		return rex.invoke("focus_pane_direct", { direction = args.direction })
@@ -77,3 +77,21 @@ rex.bind("ctrl+;", "client.board.toggle")
 
 -- Projects
 rex.bind("ctrl+f", "sessionizer")
+
+-- Scrolling. Neovim keeps its own half-page scrolls, same handoff as
+-- focus_pane, except an editor never needs to hand these back.
+rex.action({
+	name = "scroll_page",
+	title = "Scroll Page",
+	args = { direction = "string" },
+	run = function(ctx, args)
+		if nav.is_editor(ctx.block_id) then
+			return nav.send_ctrl(ctx.session_id, ctx.block_id, args.direction)
+		end
+		rex.client.queue("client.scroll." .. args.direction)
+		return true
+	end,
+})
+
+rex.bind("ctrl+u", "scroll_page", { direction = "page_up" })
+rex.bind("ctrl+d", "scroll_page", { direction = "page_down" })
