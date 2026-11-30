@@ -12,22 +12,6 @@
 
 Todo...
 
-### Install Home-Manager in standalone mode
-
-Usefull is you want to run nix on a generic linux os.
-
-- Copy this repo
-
-`mkdir ~/dev && cd ./dev && git clone git@github.com:alexandre-dos-reis/nix.git nix-config`
-
-- Run home-manager without installing
-
-`nix run github:nix-community/home-manager -- switch --flake ".#{username}@{hostname}"`
-
-- Add the current user to `/etc/nix/nix.conf` or `/etc/nix/nix.custom.conf` if nix installed with determinate system:
-
-`trusted-users = root {username}`
-
 ## Todos
 
 - [ ] Split configurations into multiple files to conditionnaly call config per platform/os.

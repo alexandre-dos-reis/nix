@@ -53,24 +53,12 @@
   };
 
   outputs = inputs: let
-    inherit (import ./helpers.nix inputs) mkSystems mkHomes;
+    inherit (import ./helpers.nix inputs) mkSystems;
     users = [(import ./users.nix).alex];
   in {
     nixosConfigurations = mkSystems [
       {
         hostname = "pangolin";
-        system = "x86_64-linux";
-        inherit users;
-      }
-    ];
-    homeConfigurations = mkHomes [
-      {
-        hostname = "pop-os";
-        system = "x86_64-linux";
-        inherit users;
-      }
-      {
-        hostname = "kavval";
         system = "x86_64-linux";
         inherit users;
       }
