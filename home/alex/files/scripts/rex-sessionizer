@@ -7,8 +7,8 @@
 # shell is running survives jumping away and coming back.
 #
 # With no argument, fzf asks which directory: the ones that already have a
-# session sort first, marked, and every live session is named in the footer
-# below the list. With one, it is used as given, so the script is scriptable:
+# session sort first, marked. With one, it is used as given, so the script is
+# scriptable:
 # rex-sessionizer ~/dev/renux
 
 set -euo pipefail
@@ -33,7 +33,7 @@ active_labels() { rex session ls --json 2>/dev/null | jq -r '.sessions[].label';
 # field, the only one fzf matches on and the only one read back out.
 pick() {
 	local -A active=()
-	local label dir dirs=() live=() dead=() footer
+	local label dir dirs=() live=() dead=()
 
 	while read -r label; do active[$label]=1; done < <(active_labels)
 
@@ -46,12 +46,8 @@ pick() {
 		fi
 	done
 
-	footer=$(active_labels | paste -sd ' ' -)
-	[[ -n $footer ]] && footer="sessions: $footer"
-
 	printf '%s\n' "${live[@]}" "${dead[@]}" |
-		fzf --ansi --delimiter='\t' --nth=2 \
-			--footer="$footer" --footer-border=rounded |
+		fzf --ansi --delimiter='\t' --nth=2 |
 		cut -f2
 }
 

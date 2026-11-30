@@ -29,6 +29,12 @@
       flake = false;
     };
 
+    # Git worktrees: a single bash script, packaged in home/alex/packages.nix
+    wt = {
+      url = "github:alexandre-dos-reis/wt";
+      flake = false;
+    };
+
     # Rex
     # The nixpkgs follows keeps renux off its own pinned unstable, but unstable's
     # GTK 4.24 still breaks it under Hyprland 0.57 (Wayland error 71) — see the

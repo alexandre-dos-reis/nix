@@ -642,6 +642,7 @@
         "renux": "renux",
         "rex": "rex",
         "vscode-extensions": "vscode-extensions",
+        "wt": "wt",
         "zen-browser": "zen-browser",
         "zig": "zig"
       }
@@ -692,6 +693,22 @@
       "original": {
         "owner": "nix-community",
         "repo": "nix-vscode-extensions",
+        "type": "github"
+      }
+    },
+    "wt": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796042400,
+        "narHash": "sha256-XCHIvftq8Z7iXPq8Kut4y94mMjs4pD9MQXTD8awpp8k=",
+        "owner": "alexandre-dos-reis",
+        "repo": "wt",
+        "rev": "952a94d97a62abfc91fe3d56d5d9b9c5c1176724",
+        "type": "github"
+      },
+      "original": {
+        "owner": "alexandre-dos-reis",
+        "repo": "wt",
         "type": "github"
       }
     },

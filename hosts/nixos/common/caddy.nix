@@ -65,25 +65,27 @@
   # `boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start" = 0` in
   # configuration.nix.
 
-  # Wildcard resolution for development domains, which is the piece /etc/hosts
-  # cannot provide: it has no wildcards, so every hostname is enumerated by hand
-  # in `pangolin/hosts.nix`. With this on, an arbitrary subdomain resolves with
-  # no entry anywhere — an `address=/domain/` match applies at any depth — and
-  # most of that list becomes unnecessary.
+  # Wildcard resolution for the development domains is dnsmasq's, in
+  # `pangolin/hosts.nix` — a hostname per worktree is the reason it is on.
+
+  # Where a project finds this Caddy, so none of them hardcodes either answer.
+  # `CADDY_ADMIN` is the admin API's address and `CADDYFILE` the config it runs:
+  # a project writes its sites into the conf.d beside that file and then asks
+  # for a reload — `caddy reload --config "$CADDYFILE" --address "$CADDY_ADMIN"`
+  # — which is a plain API call needing no privilege and dropping no
+  # connections.
   #
-  # Left off because it changes name resolution for the whole machine, and
-  # because it shadows those domains entirely: one that later has to resolve for
-  # real no longer would.
+  # A port rather than a unix socket, which is a deliberate loosening: anything
+  # that can open a local TCP connection can rewrite this Caddy's whole
+  # configuration. On a single-user development machine that is the same trust
+  # boundary as the processes it proxies; a socket with a group and `|0220` is
+  # what tightens it if that stops being true.
   #
-  # services.dnsmasq = {
-  #   enable = true;
-  #   resolveLocalQueries = true;
-  #   settings.address = [
-  #     "/everywhere-app.dev/127.0.0.1"
-  #     "/everywhere-jobs.dev/127.0.0.1"
-  #     "/boudous-et-cie.dev/127.0.0.1"
-  #     "/reconature.dev/127.0.0.1"
-  #     "/dev.eurorack-3d.com/127.0.0.1"
-  #   ];
-  # };
+  # `environment.variables` rather than `sessionVariables`: these are written to
+  # /etc/set-environment, which the shells source, so `$HOME` is expanded by the
+  # shell. pam_env has no such expansion.
+  environment.variables = {
+    CADDY_ADMIN = "localhost:2019";
+    CADDYFILE = "$HOME/.config/caddy/Caddyfile";
+  };
 }

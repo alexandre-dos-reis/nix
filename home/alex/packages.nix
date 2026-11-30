@@ -1,6 +1,7 @@
 {
   pkgs,
   pkgs-unstable,
+  inputs,
   ...
 }: {
   home.packages = with pkgs; [
@@ -65,6 +66,8 @@
     lazygit
     gh # github cli
     gh-dash
+    # one git worktree per agent, pinned by the `wt` flake input
+    (runCommandLocal "wt" {} "install -Dm755 ${inputs.wt}/dist/wt $out/bin/wt")
     # sops
     # ssh-to-age
 
@@ -90,4 +93,8 @@
     audacity
     deluge
   ];
+
+  # wt's fish completions, generated in its repo from the same config as the
+  # script itself
+  home.file.".config/fish/completions/wt.fish".source = "${inputs.wt}/dist/wt.fish";
 }
