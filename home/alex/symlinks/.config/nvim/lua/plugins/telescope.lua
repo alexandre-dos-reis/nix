@@ -17,6 +17,23 @@ return {
       -- local lga_actions = require("telescope-live-grep-args.actions")
 
       telescope.setup({
+        defaults = {
+          -- live_grep/grep_string read this. Without --hidden rg skips every
+          -- dot directory, which hides the whole symlinks/.config/ tree in
+          -- nix-config. Same .git exclusion as find_files below.
+          vimgrep_arguments = {
+            "rg",
+            "--color=never",
+            "--no-heading",
+            "--with-filename",
+            "--line-number",
+            "--column",
+            "--smart-case",
+            "--hidden",
+            "--glob",
+            "!**/.git/*",
+          },
+        },
         pickers = {
           find_files = {
             hidden = true,
