@@ -71,7 +71,7 @@ Each host has a `default.nix` (entry, just imports `configuration.nix`) and a `c
 | File | Purpose |
 |---|---|
 | `flake.nix` | All inputs and output declarations |
-| `helpers.nix` | `mkSystems` / `mkHomes` builders |
+| `helpers.nix` | `mkSystems` builder |
 | `home/alex/constants.nix` | Shared constants (editor, colors, fonts) |
 | `home/alex/programs/nh.nix` | `nh` configured with flake path `~/dev/nix-config` |
 | `hosts/nixos/common/` | Shared NixOS modules across hosts |
