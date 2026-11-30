@@ -54,13 +54,11 @@
 
   outputs = inputs: let
     inherit (import ./helpers.nix inputs) mkSystems;
-    users = [(import ./users.nix).alex];
   in {
     nixosConfigurations = mkSystems [
       {
         hostname = "pangolin";
         system = "x86_64-linux";
-        inherit users;
       }
     ];
   };

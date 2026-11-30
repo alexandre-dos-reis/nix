@@ -4,7 +4,6 @@
 {
   pkgs,
   pkgs-unstable,
-  users,
   inputs,
   ...
 }: {
@@ -86,16 +85,12 @@
   };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users = builtins.listToAttrs (map (u: {
-      name = u.username;
-      value = {
-        isNormalUser = true;
-        description = u.description;
-        # "input" lets wayle read the keyboard LEDs for its caps/num-lock OSD.
-        extraGroups = ["networkmanager" "wheel" "audio" "video" "input" "rex"];
-      };
-    })
-    users);
+  users.users.alex = {
+    isNormalUser = true;
+    description = "main user";
+    # "input" lets wayle read the keyboard LEDs for its caps/num-lock OSD.
+    extraGroups = ["networkmanager" "wheel" "audio" "video" "input" "rex"];
+  };
 
   nix.settings.trusted-users = ["@wheel"];
 

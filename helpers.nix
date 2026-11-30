@@ -8,7 +8,6 @@ in {
           system = host.system;
           specialArgs = {
             inherit inputs host outputs;
-            users = host.users;
             pkgs-unstable = import inputs.nixpkgs-unstable {
               system = host.system;
               config.allowUnfree = true;
@@ -27,14 +26,10 @@ in {
               home-manager = {
                 useGlobalPkgs = true;
                 useUserPackages = true;
-                users = builtins.listToAttrs (map (user: {
-                    name = user.username;
-                    value = {
-                      home.username = user.username;
-                      imports = [./home/${user.username}/home.nix];
-                    };
-                  })
-                  host.users);
+                users.alex = {
+                  home.username = "alex";
+                  imports = [./home/alex/home.nix];
+                };
                 extraSpecialArgs = {
                   inherit inputs outputs host;
                   pkgs-unstable = import inputs.nixpkgs-unstable {

@@ -1,8 +1,4 @@
-{
-  pkgs,
-  users,
-  ...
-}: {
+{pkgs, ...}: {
   # Caddy for local development, as a *user* service rather than `services.caddy`.
   #
   # This machine runs local proxies in front of development stacks: one process
@@ -63,11 +59,7 @@
   # Without lingering a user manager starts at first login and stops at the last
   # logout, which is not "set and forget" — it is "set, and lose it on reboot".
   # This is what makes the service above start at boot with no session.
-  users.users = builtins.listToAttrs (map (u: {
-      name = u.username;
-      value = {linger = true;};
-    })
-    users);
+  users.users.alex.linger = true;
 
   # Binding :443 as a user rather than root is already handled by
   # `boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start" = 0` in
