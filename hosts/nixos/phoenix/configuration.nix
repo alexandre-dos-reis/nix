@@ -17,6 +17,10 @@
 
   networking.hostName = "phoenix";
   networking.networkmanager.enable = true;
+  # Lets the user-level Caddy from ../common/caddy.nix bind :443/:80 without
+  # root -- pangolin sets this too, and caddy.nix assumes it everywhere it's
+  # imported.
+  boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start" = 0;
   # BCM4331 is driven by b43, which needs the unfree Broadcom blob extracted
   # from Broadcom's own driver -- without this there is no wifi interface.
   networking.enableB43Firmware = true;
@@ -73,6 +77,8 @@
     description = "main user";
     extraGroups = ["networkmanager" "wheel" "audio" "video" "input" "rex"];
   };
+
+  programs.nix-ld.enable = true;
 
   environment.systemPackages = with pkgs; [vim git];
 

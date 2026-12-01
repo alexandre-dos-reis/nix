@@ -14,4 +14,17 @@
       # "/homelab/10.5.0.200" # the cluster, when it is wanted
     ];
   };
+
+  # The machine-wide mkcert CA (../common/caddy.nix), so Chrome trusts it --
+  # Chrome on Linux reads the system trust store, not the per-user NSS db that
+  # Firefox uses, so mkcert's own `-install` isn't enough here.
+  #
+  # NOTE: For mkcert generate run:
+  # - mkcert -install in ~/.local/share/mkcert
+  # It will generate a public and private root certificate authority keys.
+  # - import the rootCa here, don't `git add` the rootCA-key.pem file,
+  # it's the private key !
+  security.pki.certificateFiles = [
+    ./certificates/rootCA.pem
+  ];
 }

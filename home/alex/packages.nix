@@ -92,6 +92,7 @@
     blender
     audacity
     deluge
+    google-chrome
   ];
 
   # wt's fish completions, generated in its repo from the same config as the
