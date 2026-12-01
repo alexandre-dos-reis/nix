@@ -1,4 +1,8 @@
 {
+  lib,
+  host,
+  ...
+}: {
   imports = [
     ./fish
     ./nushell
@@ -14,8 +18,10 @@
     ./oh-my-posh
     ./zed.nix
     ./yazi
-    ./hyprland.nix
     ./rofi.nix
     ./wayle.nix
-  ];
+  ]
+  # phoenix runs GNOME; without this it would still build hyprshot, hyprpaper
+  # and friends.
+  ++ lib.optional (host.hostname != "phoenix") ./hyprland.nix;
 }
