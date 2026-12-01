@@ -5,6 +5,8 @@
   imports = [
     ./hardware-configuration.nix
     ../pangolin/rex.nix
+    ../common/caddy.nix
+    ./hosts.nix
   ];
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
@@ -21,6 +23,26 @@
 
   time.timeZone = "Europe/Paris";
 
+  # Keep the system language in English, but generate fr_FR.UTF-8 so GNOME's
+  # per-user "Formats" region setting (numbers/dates/currency/etc. in French)
+  # actually resolves instead of silently falling back with a locale warning.
+  i18n.defaultLocale = "en_US.UTF-8";
+  i18n.extraLocaleSettings = {
+    LC_ADDRESS = "fr_FR.UTF-8";
+    LC_IDENTIFICATION = "fr_FR.UTF-8";
+    LC_MEASUREMENT = "fr_FR.UTF-8";
+    LC_MONETARY = "fr_FR.UTF-8";
+    LC_NAME = "fr_FR.UTF-8";
+    LC_NUMERIC = "fr_FR.UTF-8";
+    LC_PAPER = "fr_FR.UTF-8";
+    LC_TELEPHONE = "fr_FR.UTF-8";
+    LC_TIME = "fr_FR.UTF-8";
+  };
+  i18n.supportedLocales = [
+    "en_US.UTF-8/UTF-8"
+    "fr_FR.UTF-8/UTF-8"
+  ];
+
   # GNOME is what the installer set up and the HD 4000 is the only GPU, so it
   # stays the known-good session.
   services.xserver.enable = true;
@@ -34,6 +56,16 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
+  };
+
+  # Swap caps lock for ctrl. Plain remap, not pangolin's capslock-as-layer
+  # setup (no french accent layer / xcompose here).
+  services.keyd = {
+    enable = true;
+    keyboards.default = {
+      ids = ["*"];
+      settings.main.capslock = "leftcontrol";
+    };
   };
 
   users.users.alex = {
