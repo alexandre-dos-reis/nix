@@ -23,10 +23,6 @@
   npm.packages.path = "~/.npm-packages";
   shellAliases = {
     v = "nvim";
-    t = "tmux";
-    ta = "tmux attach";
-    tk = "tmux kill-session";
-    ts = "tmux kill-server";
     ll = "exa -l -g --icons";
     lla = "ll --all";
     llt = "ll --tree";
@@ -43,7 +39,5 @@
     kx = "kubectx";
     y = "yazi";
     pn = "pnpm";
-    hr = "hyprshot -m region";
-    hw = "hyprshot -m window";
   };
 }

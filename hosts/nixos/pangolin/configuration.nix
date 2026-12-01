@@ -13,7 +13,6 @@
     ../common/docker.nix
     ../common/printers.nix
     ../common/nh.nix
-    ../common/devenv.nix
     ../common/caddy.nix
     ../common/fish.nix
     ./input.nix
