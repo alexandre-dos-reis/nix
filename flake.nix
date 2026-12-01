@@ -62,6 +62,10 @@
         hostname = "pangolin";
         system = "x86_64-linux";
       }
+      {
+        hostname = "phoenix";
+        system = "x86_64-linux";
+      }
     ];
   };
 }
