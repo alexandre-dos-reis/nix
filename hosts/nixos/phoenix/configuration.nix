@@ -4,6 +4,7 @@
 {pkgs, ...}: {
   imports = [
     ./hardware-configuration.nix
+    ../pangolin/rex.nix
   ];
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
@@ -38,7 +39,7 @@
   users.users.alex = {
     isNormalUser = true;
     description = "main user";
-    extraGroups = ["networkmanager" "wheel" "audio" "video" "input"];
+    extraGroups = ["networkmanager" "wheel" "audio" "video" "input" "rex"];
   };
 
   environment.systemPackages = with pkgs; [vim git];
