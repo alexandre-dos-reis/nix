@@ -81,7 +81,6 @@
         end
     end
   '';
-
 in {
   # https://github.com/alexandre-dos-reis/dotfiles/blob/main/dot_config/private_fish/config.fish
   # https://discourse.nixos.org/t/managing-fish-plugins-with-home-manager/22368
@@ -127,32 +126,31 @@ in {
       end
     '';
 
-    shellAliases = constants.shellAliases;
+    shellAliases = import ../aliases.nix;
     # https://search.nixos.org/packages?channel=unstable&show=fishPlugins.z&from=0&size=50&sort=relevance&type=packages&query=fishPlugins
-    plugins = with pkgs.fishPlugins;
-      [
-        # {
-        #   name = "tide";
-        #   src = tide.src;
-        # }
-        {
-          name = "autopair";
-          src = autopair.src;
-        }
-        {
-          # TODO: Replace this plugin with personal aliases for use with other shells.
-          # https://gist.github.com/spitfire05/103324f015d12c661f5da9e329852ad0
-          name = "git";
-          src = plugin-git.src;
-        }
-        {
-          name = "z";
-          src = z.src;
-        }
-        {
-          name = "sponge";
-          src = sponge.src;
-        }
-      ];
+    plugins = with pkgs.fishPlugins; [
+      # {
+      #   name = "tide";
+      #   src = tide.src;
+      # }
+      {
+        name = "autopair";
+        src = autopair.src;
+      }
+      {
+        # TODO: Replace this plugin with personal aliases for use with other shells.
+        # https://gist.github.com/spitfire05/103324f015d12c661f5da9e329852ad0
+        name = "git";
+        src = plugin-git.src;
+      }
+      {
+        name = "z";
+        src = z.src;
+      }
+      {
+        name = "sponge";
+        src = sponge.src;
+      }
+    ];
   };
 }
