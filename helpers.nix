@@ -18,7 +18,7 @@ in {
             {nixpkgs.config.allowUnfree = true;}
 
             # Call host config
-            ./hosts/nixos/${host.hostname}
+            ./hosts/${host.hostname}
 
             # Call Home-manager module
             inputs.home-manager.nixosModules.home-manager
