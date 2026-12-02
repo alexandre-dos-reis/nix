@@ -6,10 +6,10 @@
   constants = import ./constants.nix;
 in {
   imports = [
+    ./helpers/links.nix
     ./programs
     ./packages.nix
     ./files
-    ./symlinks
   ];
 
   # nixpkgs.config.allowUnfree = true;

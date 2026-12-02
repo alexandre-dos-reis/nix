@@ -6,10 +6,10 @@
   imports = [
     ./fish
     ./nushell
-    ./neovim.nix
+    ./neovim
     ./vim
     ./nh.nix
-    ./rex.nix
+    ./rex
     ./ghostty.nix
     ./atuin.nix
     ./npm.nix
@@ -21,7 +21,7 @@
   ]
   # phoenix runs GNOME, not hyprland — rofi and wayle (bar/osd/notifications)
   # only make sense alongside it, same as hyprshot/hyprpaper below.
-  ++ lib.optional (host.hostname != "phoenix") ./hyprland.nix
+  ++ lib.optional (host.hostname != "phoenix") ./hyprland
   ++ lib.optional (host.hostname != "phoenix") ./rofi.nix
   ++ lib.optional (host.hostname != "phoenix") ./wayle.nix
   ++ lib.optional (host.hostname == "phoenix") ./mise.nix;

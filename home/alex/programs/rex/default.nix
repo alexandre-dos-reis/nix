@@ -10,6 +10,12 @@
   pkgs,
   ...
 }: {
+  # Rex and Renux configs, linked whole out of the repo.
+  linkInDotConfig.rex = ./rex;
+  linkInDotConfig.renux = ./renux;
+  # Claude Code hook, wired up in ~/.claude/settings.json.
+  linkInHome.".claude/hooks" = ./claude-hooks;
+
   systemd.user.services.rex-window-titles = {
     Unit = {
       Description = "Keep Rex window labels on their pane's title";

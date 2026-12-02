@@ -57,6 +57,19 @@ Each host has a `default.nix` (entry, just imports `configuration.nix`) and a `c
 - `files/` — raw file/script installations
 - `scripts/` — custom nix-built scripts
 
+### Helpers: `home/alex/helpers/`
+
+`links.nix` defines two options, available in every home-manager module. Each maps a destination to a path literal, and the directory is linked there as an editable out-of-store symlink pointing at the live checkout (`flakeDir` in `constants.nix`):
+
+```nix
+{
+  linkInDotConfig.nvim = ./nvim; # ~/.config/nvim
+  linkInHome.".claude/hooks" = ./hooks; # ~/.claude/hooks
+}
+```
+
+The destination is relative to `~/.config` for `linkInDotConfig` and to `~` for `linkInHome`. Several modules can each add their own entries; the same destination set twice with different sources is an error.
+
 ### Two nixpkgs channels
 
 - `pkgs` → `nixpkgs` (stable, currently `nixos-26.05`; `home-manager` tracks the matching `release-26.05`) — used for most packages

@@ -19,8 +19,8 @@ return {
       telescope.setup({
         defaults = {
           -- live_grep/grep_string read this. Without --hidden rg skips every
-          -- dot directory, which hides the whole symlinks/.config/ tree in
-          -- nix-config. Same .git exclusion as find_files below.
+          -- dot directory, which hides files like .luarc.json and
+          -- .gitattributes in nix-config. Same .git exclusion as find_files below.
           vimgrep_arguments = {
             "rg",
             "--color=never",
