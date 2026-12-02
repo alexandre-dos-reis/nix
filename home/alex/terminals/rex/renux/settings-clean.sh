@@ -1,6 +1,6 @@
 #!/bin/sh
 # Git clean filter for settings.ini, registered as filter.renux-settings in
-# programs/git.nix and bound to the file by .gitattributes here.
+# dev/git.nix and bound to the file by .gitattributes here.
 #
 # Renux owns settings.ini: it rewrites the whole file on every change, and one
 # of the groups it writes, [paths], is a 30-entry list of folders your panes

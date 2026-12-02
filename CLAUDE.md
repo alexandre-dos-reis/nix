@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 **NixOS hosts** (pangolin):
 ```bash
 sudo nixos-rebuild switch --flake ".#<hostname>"
-# or with nh (preferred, configured in home/alex/programs/nh.nix):
+# or with nh (preferred, configured in home/alex/dev/nh.nix):
 nh os switch
 ```
 
@@ -52,7 +52,7 @@ Each host has a `default.nix` (entry, just imports `configuration.nix`) and a `c
 ### Home config: `home/alex/`
 
 `home.nix` — entry point, imported by both NixOS and standalone home-manager. Imports:
-- `programs/` — per-program home-manager configs (fish, git, tmux, neovim, vscode, etc.)
+- Category folders (`shells/`, `terminals/`, `editors/`, `hyprland/`, `dev/`) — per-program home-manager configs grouped by theme; each has a `default.nix` importing its programs. Hosts choose which categories to import via `categories` in `flake.nix`.
 - `packages.nix` — `home.packages` list
 - `files/` — raw file/script installations
 - `scripts/` — custom nix-built scripts
@@ -86,7 +86,7 @@ The destination is relative to `~/.config` for `linkInDotConfig` and to `~` for 
 | `flake.nix` | All inputs and output declarations |
 | `helpers.nix` | `mkSystems` builder |
 | `home/alex/constants.nix` | Shared constants (editor, colors, fonts) |
-| `home/alex/programs/nh.nix` | `nh` configured with flake path `~/dev/nix-config` |
+| `home/alex/dev/nh.nix` | `nh` configured with flake path `~/dev/nix-config` |
 | `hosts/nixos/common/` | Shared NixOS modules across hosts |
 
 ## Package search resources

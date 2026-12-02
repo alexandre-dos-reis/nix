@@ -1,5 +1,5 @@
 {pkgs, ...}: let
-  constants = import ../../constants.nix;
+  constants = import ../constants.nix;
 in {
   linkInDotConfig.hypr = ./hypr;
 

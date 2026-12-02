@@ -5,10 +5,10 @@
 # or claude shows "<program> <cwd>" instead of what the program calls itself.
 # So keep every window's label equal to the title of its focused pane: fish
 # puts our path under the session's directory there (fish_title, in
-# home/alex/programs/fish/default.nix), and a program replaces it with its own
+# home/alex/shells/fish/default.nix), and a program replaces it with its own
 # while it runs.
 #
-# Runs as a systemd user service, see home/alex/programs/rex.nix.
+# Runs as a systemd user service, see home/alex/terminals/rex/default.nix.
 
 set -uo pipefail
 
