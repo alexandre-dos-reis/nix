@@ -56,19 +56,15 @@
 
   outputs = inputs: let
     inherit (import ./helpers.nix inputs) mkSystems;
-    # Home categories, one folder each in home/alex/.
-    baseCategories = ["shells" "terminals" "editors" "dev"];
   in {
     nixosConfigurations = mkSystems [
       {
         hostname = "pangolin";
         system = "x86_64-linux";
-        categories = baseCategories ++ ["hyprland"];
       }
       {
-        hostname = "phoenix"; # runs GNOME, not hyprland
+        hostname = "phoenix";
         system = "x86_64-linux";
-        categories = baseCategories;
       }
     ];
   };

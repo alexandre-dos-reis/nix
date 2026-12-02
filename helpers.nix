@@ -28,7 +28,10 @@ in {
                 useUserPackages = true;
                 users.alex = {
                   home.username = "alex";
-                  imports = [./home/alex/home.nix];
+                  imports = [
+                    ./home/alex/home.nix
+                    ./home/alex/hosts/${host.hostname}
+                  ];
                 };
                 extraSpecialArgs = {
                   inherit inputs outputs host;

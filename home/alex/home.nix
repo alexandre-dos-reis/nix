@@ -1,19 +1,17 @@
 {
   inputs,
   config,
-  host,
   ...
 }: let
   constants = import ./constants.nix;
 in {
-  imports =
-    [
-      ./helpers/links.nix
-      ./packages.nix
-      ./files
-    ]
-    # Each host picks its categories in flake.nix (host.categories).
-    ++ map (category: ./. + "/${category}") host.categories;
+  # Shared by every host. Each host then imports the categories it needs from
+  # ./hosts/<hostname> (see helpers.nix).
+  imports = [
+    ./helpers/links.nix
+    ./packages.nix
+    ./files
+  ];
 
   # nixpkgs.config.allowUnfree = true;
   nix.nixPath = ["nixpkgs=${inputs.nixpkgs}"];

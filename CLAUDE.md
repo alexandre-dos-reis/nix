@@ -52,7 +52,8 @@ Each host has a `default.nix` (entry, just imports `configuration.nix`) and a `c
 ### Home config: `home/alex/`
 
 `home.nix` — entry point, imported by both NixOS and standalone home-manager. Imports:
-- Category folders (`shells/`, `terminals/`, `editors/`, `hyprland/`, `dev/`) — per-program home-manager configs grouped by theme; each has a `default.nix` importing its programs. Hosts choose which categories to import via `categories` in `flake.nix`.
+- Category folders (`shells/`, `terminals/`, `editors/`, `hyprland/`, `dev/`) — per-program home-manager configs grouped by theme; each has a `default.nix` importing its programs.
+- `hosts/<hostname>/` — per-host home entry (imported next to `home.nix` by `helpers.nix`); it imports the categories and modules that host needs.
 - `packages.nix` — `home.packages` list
 - `files/` — raw file/script installations
 - `scripts/` — custom nix-built scripts
