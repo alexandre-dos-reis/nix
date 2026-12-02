@@ -1,6 +1,8 @@
 {pkgs, ...}: let
-  constants = import ../constants.nix;
+  constants = import ../../constants.nix;
 in {
+  linkInDotConfig.hypr = ./hypr;
+
   wayland.windowManager.hyprland = {
     enable = true;
     configType = "lua";
@@ -9,11 +11,11 @@ in {
     portalPackage = null;
 
     # Kept for hyprland-session.target and the portal wiring, not for the
-    # config: ~/.config/hypr is linked whole out of the repo by ../../symlinks,
-    # and home-manager refuses to install through that link. extraConfig only
+    # config: ~/.config/hypr is linked whole out of the repo (linkInDotConfig
+    # below), and home-manager refuses to install through that link. extraConfig only
     # silences the module's "no configuration" warning — it lands in the file
     # disabled just below, which is never written.
-    extraConfig = "-- Unused. The real config is hyprland.lua, hand-written in ../../symlinks/.config/hypr.";
+    extraConfig = "-- Unused. The real config is hyprland.lua, hand-written in ./hypr.";
   };
 
   # The one thing the module must not do. Everything else it sets up — the

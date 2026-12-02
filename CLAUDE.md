@@ -68,7 +68,7 @@ Each host has a `default.nix` (entry, just imports `configuration.nix`) and a `c
 }
 ```
 
-The destination is relative to `~/.config` for `linkInDotConfig` and to `~` for `linkInHome`. Several modules can each add their own entries; the same destination set twice with different sources is an error. For configs that simply mirror `$HOME`, dropping them under `home/alex/symlinks/` is still enough.
+The destination is relative to `~/.config` for `linkInDotConfig` and to `~` for `linkInHome`. Several modules can each add their own entries; the same destination set twice with different sources is an error.
 
 ### Two nixpkgs channels
 

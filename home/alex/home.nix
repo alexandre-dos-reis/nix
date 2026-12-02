@@ -10,7 +10,6 @@ in {
     ./programs
     ./packages.nix
     ./files
-    ./symlinks
   ];
 
   # nixpkgs.config.allowUnfree = true;
