@@ -49,7 +49,7 @@
     tuios
 
     # code
-    # claude-code: installed by home/modules/dev/claude-code.nix
+    # claude-code: installed by home/modules/dev/agents.nix
     pi-coding-agent
     # pkgs-unstable.t3code
 

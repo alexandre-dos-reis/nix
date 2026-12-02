@@ -32,14 +32,14 @@
     };
 
     # Ponytail: agent skills (against over-engineering), wired up in
-    # home/modules/dev/claude-code.nix
+    # home/modules/dev/agents.nix
     ponytail = {
       url = "git+https://github.com/DietrichGebert/ponytail";
       flake = false;
     };
 
     # Product Engineer Kit: agent skills (pek-auto-improve), wired up in
-    # home/modules/dev/claude-code.nix
+    # home/modules/dev/agents.nix
     product-engineer-kit = {
       url = "git+https://github.com/codeursenior/product-engineer-kit";
       flake = false;

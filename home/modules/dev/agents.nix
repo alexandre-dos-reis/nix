@@ -1,4 +1,4 @@
-# Claude Code, wrapped by home-manager so its skills are declared here.
+# Coding agents (Claude Code, pi): skills declared once, linked for each agent.
 {inputs, ...}: let
   # Ponytail: "lazy senior dev" skills that keep coding agents from
   # over-engineering. Pinned by the `ponytail` flake input
