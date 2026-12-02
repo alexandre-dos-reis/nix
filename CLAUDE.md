@@ -59,15 +59,15 @@ Each host has a `default.nix` (entry, just imports `configuration.nix`) and a `c
 
 ### Helpers: `home/alex/helpers/`
 
-`link-in-dot-config.nix` exposes `config.lib.dotfiles.linkInDotConfig` to every home-manager module. Pass it a path literal and it links that directory into `~/.config` (named after the last path segment) as an editable out-of-store symlink pointing at the live checkout (`flakeDir` in `constants.nix`):
+`link-in-dot-config.nix` defines the `linkInDotConfig` option, available in every home-manager module. Give it a list of path literals and each directory is linked into `~/.config` (named after the last path segment) as an editable out-of-store symlink pointing at the live checkout (`flakeDir` in `constants.nix`):
 
 ```nix
-{config, ...}: {
-  home.file = config.lib.dotfiles.linkInDotConfig ./nvim; # ~/.config/nvim
+{
+  linkInDotConfig = [./nvim]; # ~/.config/nvim
 }
 ```
 
-Combine several calls with `lib.mkMerge`. For configs that simply mirror `$HOME`, dropping them under `home/alex/symlinks/` is still enough.
+Several modules can each set their own list; they are concatenated. For configs that simply mirror `$HOME`, dropping them under `home/alex/symlinks/` is still enough.
 
 ### Two nixpkgs channels
 

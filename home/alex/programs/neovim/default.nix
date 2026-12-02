@@ -1,11 +1,10 @@
 {
-  config,
   inputs,
   pkgs-unstable,
   ...
 }: {
   # ~/.config/nvim is linked whole, out of the store, from ./nvim.
-  home.file = config.lib.dotfiles.linkInDotConfig ./nvim;
+  linkInDotConfig = [./nvim];
 
   programs.neovim = {
     enable = true;

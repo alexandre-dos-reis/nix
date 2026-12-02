@@ -21,13 +21,24 @@
 in {
   # Usage, from any home-manager module:
   #
-  #   home.file = config.lib.dotfiles.linkInDotConfig ./nvim;
+  #   linkInDotConfig = [./nvim];
   #   # ~/.config/nvim -> <flakeDir>/<dir of this module>/nvim
   #
-  # The link is named after the last segment of the path. The result is an
-  # attrset for `home.file`, so several calls can be combined with `lib.mkMerge`.
-  lib.dotfiles.linkInDotConfig = path: {
-    ".config/${baseNameOf path}".source =
-      config.lib.file.mkOutOfStoreSymlink (toLivePath path);
+  # Each link is named after the last segment of the path. Modules can each set
+  # their own list; home-manager concatenates them.
+  options.linkInDotConfig = lib.mkOption {
+    type = lib.types.listOf lib.types.path;
+    default = [];
+    example = lib.literalExpression "[./nvim ./kitty]";
+    description = ''
+      Directories (path literals inside this flake) to link into ~/.config as
+      out-of-store symlinks pointing at the live checkout.
+    '';
   };
+
+  config.home.file = lib.listToAttrs (map (path: {
+      name = ".config/${baseNameOf path}";
+      value.source = config.lib.file.mkOutOfStoreSymlink (toLivePath path);
+    })
+    config.linkInDotConfig);
 }
