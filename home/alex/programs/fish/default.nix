@@ -46,12 +46,16 @@
   rexTitle = ''
     if set -q REX_BLOCK
         function fish_title
-            # While a command runs fish hands it over whole, and fg hands
-            # over the real process name: either way the first word names it.
-            set -l cmd (string split -f1 " " -- (string trim -- $argv[1]))
-            test -z "$cmd" && set cmd (status current-command)
-            if test "$cmd" != fish
-                path basename -- $cmd
+            # While a command runs fish hands over the whole command line,
+            # and fg hands over the real process name: either way that is what
+            # to show, cut the way fish's own fish_title cuts it.
+            set -l cmd (string trim -- $argv[1])
+            if test -z "$cmd"
+                set cmd (status current-command)
+                test "$cmd" = fish && set cmd ""
+            end
+            if test -n "$cmd"
+                string sub -l 20 -- $cmd
                 return
             end
             if not set -q __rex_root

@@ -147,7 +147,9 @@ rex.action({
 		-- Off the end of this session: on to the next one's first window, or
 		-- back to the previous one's last.
 		local sessions = (rex.call("session.list", {}) or {}).sessions or {}
+		-- Nowhere else to go, so wrap inside this session instead of staying put.
 		if #sessions < 2 then
+			show_window(ctx, ctx.session_id, forward and 1 or #wins)
 			return true
 		end
 		local s_at

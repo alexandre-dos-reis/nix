@@ -12,6 +12,17 @@
 
 set -uo pipefail
 
+# A title the pane drops again right away was never worth showing: `ls` would
+# flash its own name over the path and take it back. So let a title settle
+# before it reaches the label, which leaves only the commands you wait on:
+# anything slower than this shows up, anything quicker never reaches the tab.
+SETTLE=${REX_TITLE_SETTLE:-1}
+
+# A pane that redraws its title forever -- claude's spinner does, several times
+# a second -- would hold the flush off for as long as it runs, so catch up at
+# least this often.
+MAXWAIT=${REX_TITLE_MAXWAIT:-10}
+
 # Background streams, one per session, die with us.
 trap 'kill 0' EXIT
 
@@ -31,6 +42,10 @@ title_of() { # block
 	rex block call -b "$1" title 2>/dev/null | jq -r '.title // empty'
 }
 
+sync_title() { # block
+	sync_block "$1" "$(title_of "$1")"
+}
+
 # A window's label follows whichever pane holds the focus, so moving the focus
 # inside a split has to pull the new pane's title over. Only the active window
 # can have just changed focus; the rest are already in sync.
@@ -38,7 +53,7 @@ sync_active() { # session
 	local block
 	block=$(rex window ls --json -s "$1" |
 		jq -r '. as $v | $v.windows[] | select(.window_id == $v.active_window_id) | .focused_block_id')
-	[[ -n $block ]] && sync_block "$block" "$(title_of "$block")"
+	[[ -n $block ]] && sync_title "$block"
 	return 0
 }
 
@@ -54,19 +69,44 @@ sync_session() { # session
 }
 
 # Block events only reach a session-scoped stream, hence one per session.
+# Each stream keeps its own pending work: a session's blocks are only seen here.
 follow() { # session
+	local -A dirty=()
+	local kind id rc last=$SECONDS
+
+	flush() {
+		local key
+		for key in "${!dirty[@]}"; do
+			case ${dirty[$key]} in
+			title) sync_title "$key" ;;
+			view) sync_active "$key" ;;
+			esac
+		done
+		dirty=()
+		last=$SECONDS
+	}
+
+	# read's timeout is the settling: titles coalesce for free while they keep
+	# coming, and the work happens once the pane goes quiet. Anything else here
+	# would fork per event, which is what a spinner makes expensive.
 	rex events -s "$1" --json |
 		jq -rc --unbuffered '
 			if .payload.event.payload.name? == "title_changed"
-			then ["title", .payload.event.payload.block_id, .payload.event.payload.payload.title]
+			then ["title", .payload.event.payload.block_id]
 			elif .payload.event.type? == "session_view_changed"
-			then ["view", .payload.session_id, ""]
+			then ["view", .payload.session_id]
 			else empty end | @tsv' |
-		while IFS=$'\t' read -r kind id title; do
-			case $kind in
-			title) sync_block "$id" "$title" ;;
-			view) sync_active "$id" ;;
-			esac
+		while :; do
+			IFS=$'\t' read -r -t "$SETTLE" kind id
+			rc=$?
+			if ((rc == 0)); then
+				dirty[$id]=$kind
+				((SECONDS - last >= MAXWAIT)) && flush
+			elif ((rc > 128)); then
+				((${#dirty[@]})) && flush
+			else
+				break # the stream ended with the session, or the server
+			fi
 		done
 }
 

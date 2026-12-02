@@ -37,7 +37,7 @@ pick() {
 
 	while read -r label; do active[$label]=1; done < <(active_labels)
 
-	mapfile -t dirs < <(find ~ ~/.config ~/dev -mindepth 1 -maxdepth 1 -type d | sort)
+	mapfile -t dirs < <(find ~/.config ~/dev -mindepth 1 -maxdepth 1 -type d | sort)
 	for dir in "${dirs[@]}"; do
 		if [[ -n ${active[$(label_of "$dir")]:-} ]]; then
 			live+=("$(printf '\033[32m●\033[0m\t%s' "$dir")")
