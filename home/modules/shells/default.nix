@@ -4,6 +4,8 @@
     ./nushell
     ./oh-my-posh
     ./atuin.nix
+    ./cli.nix
+    ./utils.nix
     ./yazi
   ];
 

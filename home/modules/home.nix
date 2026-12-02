@@ -8,7 +8,7 @@ in {
   # Shared by every host. Each host then imports the categories it needs from
   # ../<hostname> (see helpers.nix).
   imports = [
-    ./packages.nix
+    ./apps
   ];
 
   # nixpkgs.config.allowUnfree = true;

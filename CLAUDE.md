@@ -53,9 +53,9 @@ Each host has a `default.nix` (entry, just imports `configuration.nix`) and a `c
 
 - `<hostname>/default.nix` (`pangolin/`, `phoenix/`) — per-host home entry, imported by `helpers.nix`. It imports `modules/home.nix` plus the categories and modules that host needs.
 - `modules/` — everything shared between hosts:
-  - `home.nix` — common base (imports `helpers/links.nix`, `packages.nix`)
+  - `home.nix` — common base (imports `helpers/links.nix`, `apps/`)
   - category folders (`shells/`, `terminals/`, `editors/`, `hyprland/`, `dev/`) — per-program home-manager configs grouped by theme; each has a `default.nix` importing its programs
-  - `packages.nix` — `home.packages` list
+  - `apps/` — GUI applications shared by every host
   - `constants.nix`, `colors/`, `helpers/`
 
 ### Helpers: `home/alex/modules/helpers/`

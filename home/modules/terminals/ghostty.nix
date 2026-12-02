@@ -5,6 +5,9 @@
 }: let
   user = import ../user.nix;
 in {
+  # The font set in `font-family` below (see user.nix).
+  home.packages = [pkgs.maple-mono.NF-unhinted];
+
   programs.ghostty = {
     enable = true;
     package = pkgs-unstable.ghostty;

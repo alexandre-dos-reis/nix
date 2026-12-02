@@ -2,13 +2,25 @@
   pkgs,
   config,
   constants,
+  inputs,
   ...
 }: let
   inherit (import ../user.nix) email fullname editor;
 in {
   home.packages = with pkgs; [
     delta # https://github.com/dandavison/delta
+    gh # github cli
+    gh-dash
+    jujutsu # Alternative to git, use with `jj`
+    lazygit
+    tig
+    # one git worktree per agent, pinned by the `wt` flake input
+    (runCommandLocal "wt" {} "install -Dm755 ${inputs.wt}/dist/wt $out/bin/wt")
   ];
+
+  # wt's fish completions, generated in its repo from the same config as the
+  # script itself
+  home.file.".config/fish/completions/wt.fish".source = "${inputs.wt}/dist/wt.fish";
 
   programs.git = {
     enable = true;
