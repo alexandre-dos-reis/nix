@@ -59,11 +59,12 @@ Each host has a `default.nix` (entry, just imports `configuration.nix`) and a `c
 
 ### Helpers: `home/alex/helpers/`
 
-`link-in-dot-config.nix` defines the `linkInDotConfig` option, available in every home-manager module. Give it a list of path literals and each directory is linked into `~/.config` (named after the last path segment) as an editable out-of-store symlink pointing at the live checkout (`flakeDir` in `constants.nix`):
+`links.nix` defines two list options, available in every home-manager module. Give them path literals and each directory is linked (named after the last path segment) as an editable out-of-store symlink pointing at the live checkout (`flakeDir` in `constants.nix`):
 
 ```nix
 {
   linkInDotConfig = [./nvim]; # ~/.config/nvim
+  linkInHome = [./.tmux]; # ~/.tmux
 }
 ```
 
