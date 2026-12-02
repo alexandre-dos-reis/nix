@@ -57,6 +57,18 @@ Each host has a `default.nix` (entry, just imports `configuration.nix`) and a `c
 - `files/` — raw file/script installations
 - `scripts/` — custom nix-built scripts
 
+### Helpers: `home/alex/helpers/`
+
+`link-in-dot-config.nix` exposes `config.lib.dotfiles.linkInDotConfig` to every home-manager module. Pass it a path literal and it links that directory into `~/.config` (named after the last path segment) as an editable out-of-store symlink pointing at the live checkout (`flakeDir` in `constants.nix`):
+
+```nix
+{config, ...}: {
+  home.file = config.lib.dotfiles.linkInDotConfig ./nvim; # ~/.config/nvim
+}
+```
+
+Combine several calls with `lib.mkMerge`. For configs that simply mirror `$HOME`, dropping them under `home/alex/symlinks/` is still enough.
+
 ### Two nixpkgs channels
 
 - `pkgs` → `nixpkgs` (stable, currently `nixos-26.05`; `home-manager` tracks the matching `release-26.05`) — used for most packages

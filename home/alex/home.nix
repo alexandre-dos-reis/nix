@@ -6,6 +6,7 @@
   constants = import ./constants.nix;
 in {
   imports = [
+    ./helpers/link-in-dot-config.nix
     ./programs
     ./packages.nix
     ./files
