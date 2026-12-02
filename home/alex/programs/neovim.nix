@@ -3,9 +3,6 @@
   pkgs-unstable,
   ...
 }: {
-  # ~/.config/nvim is linked whole, out of the store, from ./nvim.
-  linkInDotConfig.nvim = ./nvim;
-
   programs.neovim = {
     enable = true;
     defaultEditor = true;
@@ -13,7 +10,7 @@
     vimAlias = false;
     withRuby = false;
     withPython3 = false;
-    # Manage init.lua ourselves via the out-of-store symlink above; don't let
+    # Manage init.lua ourselves via the out-of-store symlink below; don't let
     # home-manager write its own ~/.config/nvim/init.lua (it would collide with
     # the whole-directory symlink and fail with "outside $HOME").
     sideloadInitLua = true;
