@@ -11,15 +11,23 @@
     ponytail-help = "${inputs.ponytail}/skills/ponytail-help";
     ponytail-review = "${inputs.ponytail}/skills/ponytail-review";
   };
+
+  # Product Engineer Kit: turns a session's corrections into lasting
+  # improvements (asks before editing anything).
+  skills =
+    ponytailSkills
+    // {
+      pek-auto-improve = "${inputs.product-engineer-kit}/skills/pek-auto-improve";
+    };
 in {
   programs.claude-code = {
     enable = true;
-    skills = ponytailSkills;
+    inherit skills;
   };
 
   # pi-coding-agent reads the same SKILL.md format from ~/.pi/agent/skills.
   home.file = builtins.listToAttrs (map (name: {
     name = ".pi/agent/skills/${name}";
-    value.source = ponytailSkills.${name};
-  }) (builtins.attrNames ponytailSkills));
+    value.source = skills.${name};
+  }) (builtins.attrNames skills));
 }

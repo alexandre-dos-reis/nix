@@ -38,6 +38,13 @@
       flake = false;
     };
 
+    # Product Engineer Kit: agent skills (pek-auto-improve), wired up in
+    # home/modules/dev/claude-code.nix
+    product-engineer-kit = {
+      url = "git+https://github.com/codeursenior/product-engineer-kit";
+      flake = false;
+    };
+
     # Rex
     # The nixpkgs follows keeps renux off its own pinned unstable, but unstable's
     # GTK 4.24 still breaks it under Hyprland 0.57 (Wayland error 71) — see the

@@ -594,6 +594,22 @@
         "type": "github"
       }
     },
+    "product-engineer-kit": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793457803,
+        "narHash": "sha256-1Jc6K/BwpYQYXu3ZBwtyFf6Qm2XxX2uR8qX/xFkTAP4=",
+        "ref": "refs/heads/main",
+        "rev": "60213094b580025f38eb71c8536166e40d2d336d",
+        "revCount": 94,
+        "type": "git",
+        "url": "https://github.com/codeursenior/product-engineer-kit"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://github.com/codeursenior/product-engineer-kit"
+      }
+    },
     "renux": {
       "inputs": {
         "ghostty": "ghostty",
@@ -639,6 +655,7 @@
         "nixpkgs": "nixpkgs_3",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "ponytail": "ponytail",
+        "product-engineer-kit": "product-engineer-kit",
         "renux": "renux",
         "rex": "rex",
         "vscode-extensions": "vscode-extensions",
