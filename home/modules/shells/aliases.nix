@@ -1,6 +1,6 @@
 {
   v = "nvim";
-  ll = "exa -l -g --icons";
+  ll = "eza -l -g --icons=always";
   lla = "ll --all";
   llt = "ll --tree";
   c = "clear";
