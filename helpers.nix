@@ -28,7 +28,7 @@ in {
                 useUserPackages = true;
                 users.alex = {
                   home.username = "alex";
-                  imports = [./home/alex/${host.hostname}];
+                  imports = [./home/${host.hostname}];
                 };
                 extraSpecialArgs = {
                   inherit inputs outputs host;
