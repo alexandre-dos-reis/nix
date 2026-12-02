@@ -4,7 +4,7 @@
   ...
 }: {
   # ~/.config/nvim is linked whole, out of the store, from ./nvim.
-  linkInDotConfig = [./nvim];
+  linkInDotConfig.nvim = ./nvim;
 
   programs.neovim = {
     enable = true;

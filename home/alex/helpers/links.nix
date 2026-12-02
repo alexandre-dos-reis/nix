@@ -19,32 +19,33 @@
     "${optionName}: ${stored} is not inside this flake (${storeRoot}); pass a path literal such as ./nvim";
       liveRoot + lib.removePrefix storeRoot stored;
 
-  # Each link is named after the last segment of the path, under `targetDir`
-  # (relative to $HOME, "" for $HOME itself).
-  mkLinks = optionName: targetDir: paths:
-    lib.listToAttrs (map (path: {
-        name = "${targetDir}${baseNameOf path}";
-        value.source = config.lib.file.mkOutOfStoreSymlink (toLivePath optionName path);
+  # `links` maps a destination (relative to `targetDir`) to a source path
+  # literal. `targetDir` is relative to $HOME ("" for $HOME itself).
+  mkLinks = optionName: targetDir: links:
+    lib.mapAttrs' (dest: path:
+      lib.nameValuePair "${targetDir}${dest}" {
+        source = config.lib.file.mkOutOfStoreSymlink (toLivePath optionName path);
       })
-      paths);
+    links;
 
   mkLinkOption = target:
     lib.mkOption {
-      type = lib.types.listOf lib.types.path;
-      default = [];
-      example = lib.literalExpression "[./nvim ./kitty]";
+      type = lib.types.attrsOf lib.types.path;
+      default = {};
+      example = lib.literalExpression ''{ nvim = ./nvim; "a/b" = ./c; }'';
       description = ''
-        Directories (path literals inside this flake) to link into ${target} as
-        out-of-store symlinks pointing at the live checkout.
+        Destinations (relative to ${target}) mapped to directories (path literals
+        inside this flake), linked as out-of-store symlinks pointing at the live
+        checkout.
       '';
     };
 in {
-  # Usage, from any home-manager module:
+  # Usage, from any home-manager module (destination = source):
   #
-  #   linkInDotConfig = [./nvim];  # ~/.config/nvim -> <flakeDir>/<this module's dir>/nvim
-  #   linkInHome = [./.tmux];      # ~/.tmux        -> <flakeDir>/<this module's dir>/.tmux
+  #   linkInDotConfig.nvim = ./nvim;           # ~/.config/nvim  -> <flakeDir>/<this module's dir>/nvim
+  #   linkInHome.".claude/hooks" = ./hooks;    # ~/.claude/hooks -> <flakeDir>/<this module's dir>/hooks
   #
-  # Modules can each set their own list; home-manager concatenates them.
+  # Modules can each add their own entries; home-manager merges the attrsets.
   options.linkInDotConfig = mkLinkOption "~/.config";
   options.linkInHome = mkLinkOption "~";
 

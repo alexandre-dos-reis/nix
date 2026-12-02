@@ -59,16 +59,16 @@ Each host has a `default.nix` (entry, just imports `configuration.nix`) and a `c
 
 ### Helpers: `home/alex/helpers/`
 
-`links.nix` defines two list options, available in every home-manager module. Give them path literals and each directory is linked (named after the last path segment) as an editable out-of-store symlink pointing at the live checkout (`flakeDir` in `constants.nix`):
+`links.nix` defines two options, available in every home-manager module. Each maps a destination to a path literal, and the directory is linked there as an editable out-of-store symlink pointing at the live checkout (`flakeDir` in `constants.nix`):
 
 ```nix
 {
-  linkInDotConfig = [./nvim]; # ~/.config/nvim
-  linkInHome = [./.tmux]; # ~/.tmux
+  linkInDotConfig.nvim = ./nvim; # ~/.config/nvim
+  linkInHome.".claude/hooks" = ./hooks; # ~/.claude/hooks
 }
 ```
 
-Several modules can each set their own list; they are concatenated. For configs that simply mirror `$HOME`, dropping them under `home/alex/symlinks/` is still enough.
+The destination is relative to `~/.config` for `linkInDotConfig` and to `~` for `linkInHome`. Several modules can each add their own entries; the same destination set twice with different sources is an error. For configs that simply mirror `$HOME`, dropping them under `home/alex/symlinks/` is still enough.
 
 ### Two nixpkgs channels
 
