@@ -25,7 +25,7 @@
       flake = false;
     };
 
-    # Git worktrees: a single bash script, packaged in home/alex/packages.nix
+    # Git worktrees: a single bash script, packaged in home/alex/modules/packages.nix
     wt = {
       url = "github:alexandre-dos-reis/wt";
       flake = false;
