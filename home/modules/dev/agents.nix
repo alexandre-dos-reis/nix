@@ -1,5 +1,9 @@
 # Coding agents (Claude Code, pi): skills declared once, linked for each agent.
-{inputs, ...}: let
+{
+  pkgs,
+  inputs,
+  ...
+}: let
   # Ponytail: "lazy senior dev" skills that keep coding agents from
   # over-engineering. Pinned by the `ponytail` flake input
   # (update with: nix flake update ponytail).
@@ -24,6 +28,8 @@ in {
     enable = true;
     inherit skills;
   };
+
+  home.packages = [pkgs.pi-coding-agent];
 
   # pi-coding-agent reads the same SKILL.md format from ~/.pi/agent/skills.
   home.file = builtins.listToAttrs (map (name: {
