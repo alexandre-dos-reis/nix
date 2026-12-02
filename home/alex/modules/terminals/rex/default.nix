@@ -1,4 +1,4 @@
-# rex-window-titles (~/bin, installed by files/default.nix) mirrors each Rex
+# rex-window-titles (~/bin, installed below) mirrors each Rex
 # window's focused pane title into the window's label, which is the only thing
 # Renux shows on a tab you are not looking at. See the script's own header.
 #
@@ -15,6 +15,10 @@
   linkInDotConfig.renux = ./renux;
   # Claude Code hook, wired up in ~/.claude/settings.json.
   linkInHome.".claude/hooks" = ./claude-hooks;
+
+  # Scripts on PATH via ~/bin.
+  home.file."bin/rex-sessionizer".source = ./bin/rex-sessionizer;
+  home.file."bin/rex-window-titles".source = ./bin/rex-window-titles;
 
   systemd.user.services.rex-window-titles = {
     Unit = {
