@@ -6,7 +6,7 @@
   imports = [
     ./fish
     ./nushell
-    ./neovim.nix
+    ./neovim
     ./vim
     ./nh.nix
     ./rex.nix
