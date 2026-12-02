@@ -37,6 +37,47 @@
 
     function fish_default_mode_prompt; end
   '';
+
+  # Rex names a tab after its window label, and rex-window-titles keeps that
+  # label equal to the pane's own title. So the title is ours to fill: our path
+  # under the session's directory while fish is at the prompt, and the program
+  # that is running otherwise -- which lazygit or nvim then replace with their
+  # own title.
+  rexTitle = ''
+    if set -q REX_BLOCK
+        function fish_title
+            # While a command runs fish hands it over whole, and fg hands
+            # over the real process name: either way the first word names it.
+            set -l cmd (string split -f1 " " -- (string trim -- $argv[1]))
+            test -z "$cmd" && set cmd (status current-command)
+            if test "$cmd" != fish
+                path basename -- $cmd
+                return
+            end
+            if not set -q __rex_root
+                # The session's label is its directory, relative to home unless
+                # it starts with a slash. ~/bin/rex-sessionizer makes them.
+                set -l label (rex window ls --json -s $REX_BLOCK | jq -r .label)
+                switch "$label"
+                    case "~" "" "null"
+                        set -g __rex_root $HOME
+                    case "/*"
+                        set -g __rex_root $label
+                    case "*"
+                        set -g __rex_root $HOME/$label
+                end
+            end
+            if test "$PWD" = "$__rex_root"
+                echo .
+            else if string match -q -- "$__rex_root/*" $PWD
+                string replace -- "$__rex_root/" "" $PWD
+            else
+                string replace -- $HOME "~" $PWD
+            end
+        end
+    end
+  '';
+
 in {
   # https://github.com/alexandre-dos-reis/dotfiles/blob/main/dot_config/private_fish/config.fish
   # https://discourse.nixos.org/t/managing-fish-plugins-with-home-manager/22368
@@ -47,6 +88,8 @@ in {
     generateCompletions = true;
     interactiveShellInit = ''
       mise activate fish | source
+
+      ${rexTitle}
     '';
     shellInit = ''
       set fish_greeting ""

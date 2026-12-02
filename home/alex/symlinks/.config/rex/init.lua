@@ -1,5 +1,7 @@
 -- Actions https://www.superlogical.com/rex/docs/reference/ios-actions
 
+local TERMINAL = "com.superlogical.terminal"
+
 local claude = require("claude-toggle")
 local nav = require("editor-nav")
 require("sessionizer")
@@ -68,6 +70,8 @@ rex.bind("ctrl+a>x", "pane.close")
 rex.bind("ctrl+a>t", "session.close")
 rex.bind("ctrl+a>s", "client.sidebar.toggle")
 
+-- New window: see new_window, below the sidebar walker it shares a helper with.
+
 -- Claude
 rex.bind("ctrl+o", "claude_toggle")
 
@@ -95,3 +99,104 @@ rex.action({
 
 rex.bind("ctrl+u", "scroll_page", { direction = "page_up" })
 rex.bind("ctrl+d", "scroll_page", { direction = "page_down" })
+
+-- Ctrl+Tab walks the sidebar's whole list: every window, across sessions.
+--
+-- Renux has no action for that. client.tab.goto moves inside one session, and
+-- an action carrying a session_id makes the client switch to that session
+-- first -- which is what crosses a boundary, since session.next on its own
+-- lands on whichever window that session last showed.
+
+-- Show a window in the app. client.perform, not rex.client.queue: the session
+-- has to travel beside the action, not inside its arguments, or the app keeps
+-- the one the key came from -- which is what made this do nothing at all.
+local function show_window(ctx, session_id, index)
+	return rex.call("client.perform", {
+		client_id = ctx.client_id,
+		action = "client.tab.goto",
+		session_id = session_id,
+		args = { index = index },
+	})
+end
+
+rex.action({
+	name = "step_window",
+	title = "Next/Previous Window",
+	args = { direction = "string" },
+	run = function(ctx, args)
+		local forward = args.direction ~= "previous"
+		local step = forward and 1 or -1
+		local view = rex.session.view({}) or {}
+		local wins = view.windows or {}
+		local at
+		for i, w in ipairs(wins) do
+			if w.window_id == view.active_window_id then
+				at = i
+			end
+		end
+		if not at then
+			return "no active window"
+		end
+
+		local to = at + step
+		if to >= 1 and to <= #wins then
+			show_window(ctx, ctx.session_id, to)
+			return true
+		end
+
+		-- Off the end of this session: on to the next one's first window, or
+		-- back to the previous one's last.
+		local sessions = (rex.call("session.list", {}) or {}).sessions or {}
+		if #sessions < 2 then
+			return true
+		end
+		local s_at
+		for i, s in ipairs(sessions) do
+			if s.session_id == ctx.session_id then
+				s_at = i
+			end
+		end
+		if not s_at then
+			return "this session is not in session.list"
+		end
+		-- The neighbour's windows can't be counted from here, so coming back
+		-- enters it at its first window and steps once more, which wraps
+		-- around to its last.
+		local sid = sessions[(s_at - 1 + step) % #sessions + 1].session_id
+		show_window(ctx, sid, 1)
+		if not forward then
+			rex.call("client.perform", {
+				client_id = ctx.client_id,
+				action = "client.tab.previous",
+				session_id = sid,
+			})
+		end
+		return true
+	end,
+})
+
+-- A new window opens on the focused pane's directory. It gets no label: fish
+-- keeps the label up to date from there on, holding our path under the
+-- session's directory at the prompt and clearing it while a program runs (see
+-- rexLabel in home/alex/programs/fish/default.nix).
+rex.action({
+	name = "new_window",
+	title = "New Window",
+	description = "Open a window on the focused pane's directory.",
+	run = function(ctx)
+		-- The terminal reports it as file://HOST/path.
+		local pwd = (rex.block.call(TERMINAL, "pwd", {}) or {}).pwd
+		pwd = pwd and (pwd:gsub("^%a+://[^/]*", ""))
+		rex.session.new_window({
+			layout = rex.layout.block({ flavor = TERMINAL .. ".shell", options = { cwd = pwd } }),
+		})
+		-- A new window goes last, and the app has to be told to show it.
+		show_window(ctx, ctx.session_id, #((rex.session.view({}) or {}).windows or {}))
+		return true
+	end,
+})
+
+rex.bind("ctrl+a>n", "new_window")
+
+rex.bind("ctrl+tab", "step_window", { direction = "next" })
+rex.bind("ctrl+shift+tab", "step_window", { direction = "previous" })

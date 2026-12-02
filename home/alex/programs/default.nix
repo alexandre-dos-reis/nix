@@ -9,6 +9,7 @@
     ./neovim.nix
     ./vim
     ./nh.nix
+    ./rex.nix
     ./ghostty.nix
     ./atuin.nix
     ./npm.nix
