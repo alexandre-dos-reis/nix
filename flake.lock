@@ -556,6 +556,22 @@
         "type": "github"
       }
     },
+    "ponytail": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795314718,
+        "narHash": "sha256-5m6JW3U6EMYUg4YVLh7nRRTWGY3shrFQ0wK0bediVFc=",
+        "ref": "refs/heads/main",
+        "rev": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+        "revCount": 372,
+        "type": "git",
+        "url": "https://github.com/DietrichGebert/ponytail"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://github.com/DietrichGebert/ponytail"
+      }
+    },
     "pre-commit-hooks": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -576,6 +592,22 @@
         "owner": "cachix",
         "repo": "git-hooks.nix",
         "type": "github"
+      }
+    },
+    "product-engineer-kit": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793457803,
+        "narHash": "sha256-1Jc6K/BwpYQYXu3ZBwtyFf6Qm2XxX2uR8qX/xFkTAP4=",
+        "ref": "refs/heads/main",
+        "rev": "60213094b580025f38eb71c8536166e40d2d336d",
+        "revCount": 94,
+        "type": "git",
+        "url": "https://github.com/codeursenior/product-engineer-kit"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://github.com/codeursenior/product-engineer-kit"
       }
     },
     "renux": {
@@ -622,6 +654,8 @@
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_3",
         "nixpkgs-unstable": "nixpkgs-unstable",
+        "ponytail": "ponytail",
+        "product-engineer-kit": "product-engineer-kit",
         "renux": "renux",
         "rex": "rex",
         "vscode-extensions": "vscode-extensions",

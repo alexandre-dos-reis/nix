@@ -5,5 +5,6 @@
     ./direnv.nix
     ./npm.nix
     ./nh.nix
+    ./agents.nix
   ];
 }

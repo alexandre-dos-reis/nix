@@ -49,8 +49,7 @@
     tuios
 
     # code
-    claude-code
-    pi-coding-agent
+    # claude-code and pi-coding-agent: installed by home/modules/dev/agents.nix
     # pkgs-unstable.t3code
 
     pkgs-unstable.herdr
