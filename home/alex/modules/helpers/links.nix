@@ -19,13 +19,12 @@
     "${optionName}: ${stored} is not inside this flake (${storeRoot}); pass a path literal such as ./nvim";
       liveRoot + lib.removePrefix storeRoot stored;
 
-  # `links` maps a destination (relative to `targetDir`) to a source path
-  # literal. `targetDir` is relative to $HOME ("" for $HOME itself).
-  mkLinks = optionName: targetDir: links:
-    lib.mapAttrs' (dest: path:
-      lib.nameValuePair "${targetDir}${dest}" {
-        source = config.lib.file.mkOutOfStoreSymlink (toLivePath optionName path);
-      })
+  # `links` maps a destination to a source path literal, as `home.file` /
+  # `xdg.configFile` entries.
+  mkLinks = optionName: links:
+    lib.mapAttrs (_dest: path: {
+      source = config.lib.file.mkOutOfStoreSymlink (toLivePath optionName path);
+    })
     links;
 
   mkLinkOption = target:
@@ -42,15 +41,14 @@
 in {
   # Usage, from any home-manager module (destination = source):
   #
-  #   linkInDotConfig.nvim = ./nvim;           # ~/.config/nvim  -> <flakeDir>/<this module's dir>/nvim
+  #   linkInDotConfig.nvim = ./nvim;           # <xdg.configHome>/nvim -> <flakeDir>/<this module's dir>/nvim
   #   linkInHome.".claude/hooks" = ./hooks;    # ~/.claude/hooks -> <flakeDir>/<this module's dir>/hooks
   #
   # Modules can each add their own entries; home-manager merges the attrsets.
-  options.linkInDotConfig = mkLinkOption "~/.config";
+  options.linkInDotConfig = mkLinkOption "xdg.configHome (~/.config by default)";
   options.linkInHome = mkLinkOption "~";
 
-  config.home.file = lib.mkMerge [
-    (mkLinks "linkInDotConfig" ".config/" config.linkInDotConfig)
-    (mkLinks "linkInHome" "" config.linkInHome)
-  ];
+  # xdg.configFile resolves the config directory (xdg.configHome) for us.
+  config.xdg.configFile = mkLinks "linkInDotConfig" config.linkInDotConfig;
+  config.home.file = mkLinks "linkInHome" config.linkInHome;
 }

@@ -70,7 +70,7 @@ Each host has a `default.nix` (entry, just imports `configuration.nix`) and a `c
 }
 ```
 
-The destination is relative to `~/.config` for `linkInDotConfig` and to `~` for `linkInHome`. Several modules can each add their own entries; the same destination set twice with different sources is an error.
+The destination is relative to `xdg.configHome` (`~/.config` by default) for `linkInDotConfig`, which feeds `xdg.configFile`, and to `~` for `linkInHome`, which feeds `home.file`. Several modules can each add their own entries; the same destination set twice with different sources is an error.
 
 ### Two nixpkgs channels
 
