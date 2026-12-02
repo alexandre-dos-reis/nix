@@ -1,0 +1,25 @@
+# Claude Code, wrapped by home-manager so its skills are declared here.
+{inputs, ...}: let
+  # Ponytail: "lazy senior dev" skills that keep coding agents from
+  # over-engineering. Pinned by the `ponytail` flake input
+  # (update with: nix flake update ponytail).
+  ponytailSkills = {
+    ponytail = "${inputs.ponytail}/skills/ponytail";
+    ponytail-audit = "${inputs.ponytail}/skills/ponytail-audit";
+    ponytail-debt = "${inputs.ponytail}/skills/ponytail-debt";
+    ponytail-gain = "${inputs.ponytail}/skills/ponytail-gain";
+    ponytail-help = "${inputs.ponytail}/skills/ponytail-help";
+    ponytail-review = "${inputs.ponytail}/skills/ponytail-review";
+  };
+in {
+  programs.claude-code = {
+    enable = true;
+    skills = ponytailSkills;
+  };
+
+  # pi-coding-agent reads the same SKILL.md format from ~/.pi/agent/skills.
+  home.file = builtins.listToAttrs (map (name: {
+    name = ".pi/agent/skills/${name}";
+    value.source = ponytailSkills.${name};
+  }) (builtins.attrNames ponytailSkills));
+}

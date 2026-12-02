@@ -556,6 +556,22 @@
         "type": "github"
       }
     },
+    "ponytail": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795314718,
+        "narHash": "sha256-5m6JW3U6EMYUg4YVLh7nRRTWGY3shrFQ0wK0bediVFc=",
+        "ref": "refs/heads/main",
+        "rev": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+        "revCount": 372,
+        "type": "git",
+        "url": "https://github.com/DietrichGebert/ponytail"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://github.com/DietrichGebert/ponytail"
+      }
+    },
     "pre-commit-hooks": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -622,6 +638,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_3",
         "nixpkgs-unstable": "nixpkgs-unstable",
+        "ponytail": "ponytail",
         "renux": "renux",
         "rex": "rex",
         "vscode-extensions": "vscode-extensions",

@@ -5,5 +5,6 @@
     ./direnv.nix
     ./npm.nix
     ./nh.nix
+    ./claude-code.nix
   ];
 }

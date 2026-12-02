@@ -31,6 +31,13 @@
       flake = false;
     };
 
+    # Ponytail: agent skills (against over-engineering), wired up in
+    # home/modules/dev/claude-code.nix
+    ponytail = {
+      url = "git+https://github.com/DietrichGebert/ponytail";
+      flake = false;
+    };
+
     # Rex
     # The nixpkgs follows keeps renux off its own pinned unstable, but unstable's
     # GTK 4.24 still breaks it under Hyprland 0.57 (Wayland error 71) — see the
