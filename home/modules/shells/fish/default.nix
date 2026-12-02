@@ -3,7 +3,7 @@
   inputs,
   ...
 }: let
-  constants = import ../../constants.nix;
+  user = import ../../user.nix;
 
   # Handle vim mode correctly with oh-my-posh
   vimMode = ''
@@ -96,13 +96,13 @@ in {
     '';
     shellInit = ''
       set fish_greeting ""
-      set -gx EDITOR ${constants.editor}
+      set -gx EDITOR ${user.editor}
       set -gx PATH bin $PATH
       set -gx PATH ~/bin $PATH
       set -gx PATH ~/.local/bin $PATH
       set -gx PATH ~/.pulumi/bin $PATH
       set -gx PATH ~/go/bin $PATH
-      set -gx PATH ${constants.npm.packages.path}/bin $PATH
+      set -gx PATH ${user.npm.packages.path}/bin $PATH
 
       set -g theme_color_scheme terminal-dark
       set -g fish_prompt_pwd_dir_length 1

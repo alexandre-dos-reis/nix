@@ -3,7 +3,7 @@
   pkgs-unstable,
   ...
 }: let
-  constants = import ../constants.nix;
+  user = import ../user.nix;
 in {
   programs.ghostty = {
     enable = true;
@@ -15,10 +15,10 @@ in {
       theme = "Solarized Dark Higher Contrast";
       maximize = true;
       font-size = 12; # 22
-      font-family = constants.font;
-      background = constants.colors.background;
+      font-family = user.font;
+      background = user.colors.background;
       shell-integration-features = "no-cursor, sudo, title";
-      cursor-color = constants.colors.cursor;
+      cursor-color = user.colors.cursor;
       cursor-style = "block";
       cursor-style-blink = false;
       window-decoration = false;

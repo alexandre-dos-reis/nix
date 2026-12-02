@@ -3,8 +3,8 @@
   pkgs,
   ...
 }: let
-  constants = import ../constants.nix;
-  colors = constants.colors.palette;
+  user = import ../user.nix;
+  colors = user.colors.palette;
 in {
   # App launcher. rofi 2.0 speaks Wayland natively — the old rofi-wayland fork
   # was merged back into pkgs.rofi, so no override is needed here.
@@ -13,7 +13,7 @@ in {
     # extraConfig is merged last into rofi's `configuration` block, so the
     # module's typed font/terminal/modes options are redundant with it.
     extraConfig = {
-      font = "${constants.font} 12";
+      font = "${user.font} 12";
       terminal = "${pkgs.ghostty}/bin/ghostty";
       modes = ["drun"];
       show-icons = true;

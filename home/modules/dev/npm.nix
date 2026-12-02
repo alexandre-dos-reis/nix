@@ -1,8 +1,8 @@
 let
-  constants = import ../constants.nix;
+  user = import ../user.nix;
 in {
   # See user.nix files
   home.file.".npmrc".text = ''
-    prefix=${constants.npm.packages.path}
+    prefix=${user.npm.packages.path}
   '';
 }

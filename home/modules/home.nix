@@ -3,12 +3,11 @@
   config,
   ...
 }: let
-  constants = import ./constants.nix;
+  user = import ./user.nix;
 in {
   # Shared by every host. Each host then imports the categories it needs from
   # ../<hostname> (see helpers.nix).
   imports = [
-    ./helpers/links.nix
     ./packages.nix
   ];
 
@@ -26,8 +25,8 @@ in {
     homeDirectory = "/home/${config.home.username}";
 
     sessionVariables = {
-      EDITOR = constants.editor;
-      TERMINAL_BG = constants.colors.background;
+      EDITOR = user.editor;
+      TERMINAL_BG = user.colors.background;
       CAROOT = "${config.home.homeDirectory}/.local/share/mkcert";
     };
 

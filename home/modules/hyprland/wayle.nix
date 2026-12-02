@@ -18,8 +18,8 @@
   pkgs,
   ...
 }: let
-  constants = import ../constants.nix;
-  colors = constants.colors.palette;
+  user = import ../user.nix;
+  colors = user.colors.palette;
 
   # The font waybar used to run at 16px/400. It left with waybar.nix, so the
   # bar has to bring it back itself or fontconfig silently falls back.
@@ -27,7 +27,7 @@
 
   # Icon chips sit on the wallpaper-matching background rather than a lighter
   # elevated token, so they read as cut out of the bar instead of raised.
-  iconBg = constants.colors.background;
+  iconBg = user.colors.background;
 in {
   home.packages = [pkgs.nerd-fonts.caskaydia-mono];
 
@@ -129,7 +129,7 @@ in {
         scale = 0.9;
         theme-provider = "wayle";
         palette = {
-          bg = constants.colors.background;
+          bg = user.colors.background;
           surface = colors.base03-hex;
           elevated = colors.base02-hex;
           fg = colors.base0-hex;

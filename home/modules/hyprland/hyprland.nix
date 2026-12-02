@@ -1,5 +1,5 @@
 {pkgs, ...}: let
-  constants = import ../constants.nix;
+  user = import ../user.nix;
 in {
   linkInDotConfig.hypr = ./hypr;
 
@@ -26,19 +26,19 @@ in {
   xdg.configFile."hypr/.luarc.json".enable = false;
 
   home.pointerCursor = {
-    name = constants.cursor.theme;
-    size = constants.cursor.size;
+    name = user.cursor.theme;
+    size = user.cursor.size;
     gtk.enable = true;
     x11.enable = true;
-    package = pkgs.${constants.cursor.pkgs};
+    package = pkgs.${user.cursor.pkgs};
   };
 
   gtk = {
     enable = true;
     cursorTheme = {
-      name = constants.cursor.theme;
-      size = constants.cursor.size;
-      package = pkgs.${constants.cursor.pkgs};
+      name = user.cursor.theme;
+      size = user.cursor.size;
+      package = pkgs.${user.cursor.pkgs};
     };
   };
 

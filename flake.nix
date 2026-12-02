@@ -55,7 +55,7 @@
   };
 
   outputs = inputs: let
-    inherit (import ./helpers.nix inputs) mkSystems;
+    inherit (import ./helpers/mkSystems.nix inputs) mkSystems;
   in {
     nixosConfigurations = mkSystems [
       {

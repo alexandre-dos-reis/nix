@@ -1,4 +1,5 @@
 inputs: let
+  constants = import ./constants.nix;
   outputs = inputs.self.outputs;
 in {
   mkSystems = list:
@@ -7,7 +8,7 @@ in {
         value = inputs.nixpkgs.lib.nixosSystem {
           system = host.system;
           specialArgs = {
-            inherit inputs host outputs;
+            inherit inputs host outputs constants;
             pkgs-unstable = import inputs.nixpkgs-unstable {
               system = host.system;
               config.allowUnfree = true;
@@ -18,7 +19,7 @@ in {
             {nixpkgs.config.allowUnfree = true;}
 
             # Call host config
-            ./hosts/${host.hostname}
+            ../hosts/${host.hostname}
 
             # Call Home-manager module
             inputs.home-manager.nixosModules.home-manager
@@ -28,10 +29,13 @@ in {
                 useUserPackages = true;
                 users.alex = {
                   home.username = "alex";
-                  imports = [./home/${host.hostname}.nix];
+                  imports = [
+                    ./links.nix
+                    ../home/${host.hostname}.nix
+                  ];
                 };
                 extraSpecialArgs = {
-                  inherit inputs outputs host;
+                  inherit inputs host outputs constants;
                   pkgs-unstable = import inputs.nixpkgs-unstable {
                     system = host.system;
                     config.allowUnfree = true;

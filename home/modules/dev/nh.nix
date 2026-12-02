@@ -1,10 +1,12 @@
-{config, ...}: let
-  inherit (import ../constants.nix) flakeDir;
-in {
+{
+  config,
+  constants,
+  ...
+}: {
   programs.nh = {
     enable = true;
     clean.enable = true;
     clean.extraArgs = "--keep 20 --keep-since 0";
-    flake = "${config.home.homeDirectory}/${flakeDir}";
+    flake = "${config.home.homeDirectory}/${constants.flakeDir}";
   };
 }

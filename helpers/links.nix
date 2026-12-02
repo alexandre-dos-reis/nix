@@ -2,15 +2,14 @@
   config,
   lib,
   inputs,
+  constants,
   ...
 }: let
-  inherit (import ../constants.nix) flakeDir;
-
   # A path literal (`./nvim`) is copied to the nix store, which is read-only and
   # frozen at build time. To get an editable, out-of-store symlink we map it back
   # to the same location in the live checkout (see `flakeDir` in constants.nix).
   storeRoot = toString inputs.self;
-  liveRoot = "${config.home.homeDirectory}/${flakeDir}";
+  liveRoot = "${config.home.homeDirectory}/${constants.flakeDir}";
 
   toLivePath = optionName: path: let
     stored = toString path;

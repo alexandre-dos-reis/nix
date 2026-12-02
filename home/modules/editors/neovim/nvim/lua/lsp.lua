@@ -20,7 +20,7 @@ vim.lsp.enable({
   -- "graphql",
   "rust_analyzer",
   "zls",
-  "terraformls",
+  -- "terraformls",
   "nixd",
   "nushell",
   "ruby_lsp",
