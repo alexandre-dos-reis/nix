@@ -84,6 +84,14 @@ in {
           battery = {
             border-color = "accent";
             label-color = "accent";
+            # `below` is inclusive (<=), so 19 means strictly under 20%.
+            thresholds = [
+              {
+                below = 19;
+                icon-color = "status-error";
+                label-color = "status-error";
+              }
+            ];
           };
           bluetooth.label-color = "accent";
           clock = {
