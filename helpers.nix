@@ -18,7 +18,7 @@ in {
             {nixpkgs.config.allowUnfree = true;}
 
             # Call host config
-            ./hosts/nixos/${host.hostname}
+            ./hosts/${host.hostname}
 
             # Call Home-manager module
             inputs.home-manager.nixosModules.home-manager
@@ -28,7 +28,7 @@ in {
                 useUserPackages = true;
                 users.alex = {
                   home.username = "alex";
-                  imports = [./home/alex/home.nix];
+                  imports = [./home/${host.hostname}.nix];
                 };
                 extraSpecialArgs = {
                   inherit inputs outputs host;

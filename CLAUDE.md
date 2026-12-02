@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 **NixOS hosts** (pangolin):
 ```bash
 sudo nixos-rebuild switch --flake ".#<hostname>"
-# or with nh (preferred, configured in home/alex/programs/nh.nix):
+# or with nh (preferred, configured in home/alex/modules/dev/nh.nix):
 nh os switch
 ```
 
@@ -51,13 +51,14 @@ Each host has a `default.nix` (entry, just imports `configuration.nix`) and a `c
 
 ### Home config: `home/alex/`
 
-`home.nix` — entry point, imported by both NixOS and standalone home-manager. Imports:
-- `programs/` — per-program home-manager configs (fish, git, tmux, neovim, vscode, etc.)
-- `packages.nix` — `home.packages` list
-- `files/` — raw file/script installations
-- `scripts/` — custom nix-built scripts
+- `<hostname>/default.nix` (`pangolin/`, `phoenix/`) — per-host home entry, imported by `helpers.nix`. It imports `modules/home.nix` plus the categories and modules that host needs.
+- `modules/` — everything shared between hosts:
+  - `home.nix` — common base (imports `helpers/links.nix`, `packages.nix`)
+  - category folders (`shells/`, `terminals/`, `editors/`, `hyprland/`, `dev/`) — per-program home-manager configs grouped by theme; each has a `default.nix` importing its programs
+  - `packages.nix` — `home.packages` list
+  - `constants.nix`, `colors/`, `helpers/`
 
-### Helpers: `home/alex/helpers/`
+### Helpers: `home/alex/modules/helpers/`
 
 `links.nix` defines two options, available in every home-manager module. Each maps a destination to a path literal, and the directory is linked there as an editable out-of-store symlink pointing at the live checkout (`flakeDir` in `constants.nix`):
 
@@ -68,7 +69,7 @@ Each host has a `default.nix` (entry, just imports `configuration.nix`) and a `c
 }
 ```
 
-The destination is relative to `~/.config` for `linkInDotConfig` and to `~` for `linkInHome`. Several modules can each add their own entries; the same destination set twice with different sources is an error.
+The destination is relative to `xdg.configHome` (`~/.config` by default) for `linkInDotConfig`, which feeds `xdg.configFile`, and to `~` for `linkInHome`, which feeds `home.file`. Several modules can each add their own entries; the same destination set twice with different sources is an error.
 
 ### Two nixpkgs channels
 
@@ -77,7 +78,7 @@ The destination is relative to `~/.config` for `linkInDotConfig` and to `~` for 
 
 ### Colors / theming
 
-`home/alex/colors/` — palette defined in `base.json`/`palette.json`, with a `script.js` to regenerate derived values. Referenced in Hyprland and waybar configs.
+`home/alex/modules/colors/` — palette defined in `base.json`/`palette.json`, with a `script.js` to regenerate derived values. Referenced in Hyprland and waybar configs.
 
 ## Key files
 
@@ -85,8 +86,8 @@ The destination is relative to `~/.config` for `linkInDotConfig` and to `~` for 
 |---|---|
 | `flake.nix` | All inputs and output declarations |
 | `helpers.nix` | `mkSystems` builder |
-| `home/alex/constants.nix` | Shared constants (editor, colors, fonts) |
-| `home/alex/programs/nh.nix` | `nh` configured with flake path `~/dev/nix-config` |
+| `home/alex/modules/constants.nix` | Shared constants (editor, colors, fonts) |
+| `home/alex/modules/dev/nh.nix` | `nh` configured with flake path `~/dev/nix-config` |
 | `hosts/nixos/common/` | Shared NixOS modules across hosts |
 
 ## Package search resources
