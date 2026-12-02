@@ -6,11 +6,10 @@
   constants = import ./constants.nix;
 in {
   # Shared by every host. Each host then imports the categories it needs from
-  # ./hosts/<hostname> (see helpers.nix).
+  # ../<hostname> (see helpers.nix).
   imports = [
     ./helpers/links.nix
     ./packages.nix
-    ./files
   ];
 
   # nixpkgs.config.allowUnfree = true;
