@@ -17,4 +17,5 @@
   y = "yazi";
   pn = "pnpm";
   cl = "claude";
+  m = "mise";
 }
