@@ -2,9 +2,11 @@
 # window's focused pane title into the window's label, which is the only thing
 # Renux shows on a tab you are not looking at. See the script's own header.
 #
-# The service talks to the Rex server over its socket, so it needs no graphical
-# session: default.target is enough, and the script exits when the server goes
-# away, which systemd turns into a reconnect.
+# The service hangs off graphical-session.target, not default.target: its
+# `rex events` spawns the user Rex server when none runs, and every pane inherits
+# that server's environment, so it must start after Hyprland has imported
+# WAYLAND_DISPLAY (else Neovim finds no wl-copy and yanks stay inside it). The
+# script exits when the server goes away, which systemd turns into a reconnect.
 {
   lib,
   pkgs,
@@ -23,12 +25,13 @@
   systemd.user.services.rex-window-titles = {
     Unit = {
       Description = "Keep Rex window labels on their pane's title";
-      PartOf = ["default.target"];
+      PartOf = ["graphical-session.target"];
+      After = ["graphical-session.target"];
       # rex comes from the NixOS module (services.rex.enable), so the unit
       # simply stays inactive on hosts that don't have it.
       ConditionFileIsExecutable = "/run/current-system/sw/bin/rex";
     };
-    Install.WantedBy = ["default.target"];
+    Install.WantedBy = ["graphical-session.target"];
     Service = {
       Type = "simple";
       ExecStart = "%h/bin/rex-window-titles";
