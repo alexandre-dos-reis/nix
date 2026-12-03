@@ -179,11 +179,11 @@
         "xdph": "xdph"
       },
       "locked": {
-        "lastModified": 1796141638,
-        "narHash": "sha256-M1bRMDrh8yIZ3/x5wKLy+c+xyLgDALEwTY/VL9dmBL8=",
+        "lastModified": 1796298006,
+        "narHash": "sha256-MAnr5LDl5xj6PndhwZOGhDXjV1OM5qw8FyICAKmX2YE=",
         "owner": "hyprwm",
         "repo": "Hyprland",
-        "rev": "289e195da8428929037bb4de75e394ff3b2d7a4e",
+        "rev": "305c646f729e626b5ba77157576e5601df0bf585",
         "type": "github"
       },
       "original": {
@@ -499,11 +499,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1796098639,
-        "narHash": "sha256-DsBQeSnGpnsa21R1qpsYawMA/PGbRDlV4y7VXYTH5xs=",
-        "rev": "8c5f4a7eea85fbc561588082cbc4da65305f3cda",
+        "lastModified": 1796214477,
+        "narHash": "sha256-ZObsgHd2N7Qsy3bofHrALI6B64LeCo+rVyVls86RaCs=",
+        "rev": "02c2b5b48355961ddce5bb2b7d5dd1a56449ed65",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.15522.8c5f4a7eea85/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.15577.02c2b5b48355/nixexprs.tar.zst"
       },
       "original": {
         "id": "nixpkgs",
@@ -637,10 +637,10 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1796160584,
-        "narHash": "sha256-VBCMpCG0e1jDd5Zm70mCsSslwLnMlc8kJEENBbZMoiY=",
+        "lastModified": 1796317982,
+        "narHash": "sha256-QZgJHlRYQoTYh+NxVxbAzW6emxoXV+nZ6qMCozdyD6s=",
         "type": "tarball",
-        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/0.1.0-snapshot.2870.tar.gz"
+        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.2940.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -701,11 +701,11 @@
         "nixpkgs": "nixpkgs_5"
       },
       "locked": {
-        "lastModified": 1796138300,
-        "narHash": "sha256-PLFtb2eZqYvwYIb0sXAyLPIrbpVUN7zndsueNHTwzFk=",
+        "lastModified": 1796245313,
+        "narHash": "sha256-D3bmgtUXaKQycqG3gVxwQnjhjlrhA7O0wI9tBjX7AGU=",
         "owner": "nix-community",
         "repo": "nix-vscode-extensions",
-        "rev": "a18ae486875d6fba71c9b13445c5814f8ae1ec83",
+        "rev": "b0ad51b6f98f21a4c2c768cdcd66c08af6a42a30",
         "type": "github"
       },
       "original": {
@@ -810,11 +810,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1796171960,
-        "narHash": "sha256-go3lPXB4cQT0UTSP9mkKBKEwn8Svir58Z8jCEgY3/Yw=",
+        "lastModified": 1796300616,
+        "narHash": "sha256-O7ySyjYwwCFj4nfEt7SxS+gdGONzM0a3PFTDBRIoZdk=",
         "owner": "mitchellh",
         "repo": "zig-overlay",
-        "rev": "2f11a1b5758cbacf40b99a9bcb4c082a63e48f3f",
+        "rev": "ed1a5bc9085db9597d0f6b8c1abce9aa5b3ef6e7",
         "type": "github"
       },
       "original": {
