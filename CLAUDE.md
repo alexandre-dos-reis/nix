@@ -80,6 +80,10 @@ The destination is relative to `xdg.configHome` (`~/.config` by default) for `li
 
 `home/alex/modules/colors/` — palette defined in `base.json`/`palette.json`, with a `script.js` to regenerate derived values. Referenced in Hyprland and waybar configs.
 
+## Conventions
+
+- **Official module options first.** Always go through NixOS's or Home Manager's own options (`services.*`, `programs.*`, their `settings`) rather than hand-written systemd units, `writeText`/`writeShellScript` or `preStart` scripts: that is what stays compatible across releases, follows nixpkgs updates, is documented, and accumulates no technical debt. When a module's default gets in the way, override that one option (`lib.mkForce`) rather than replacing the module. Go lower only when no module fits, and say why before doing it.
+
 ## Key files
 
 | File | Purpose |
