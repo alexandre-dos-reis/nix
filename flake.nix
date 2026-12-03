@@ -54,7 +54,8 @@
     # build; the nix package takes ghostty from its own flake input.)
     rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
     renux = {
-      url = "github:zenodea/renux";
+      # Fork branch of zenodea/renux#37 (recent folders in $XDG_STATE_HOME); back to upstream once merged.
+      url = "github:alexandre-dos-reis/renux/fix/recent-paths-in-state-dir";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
