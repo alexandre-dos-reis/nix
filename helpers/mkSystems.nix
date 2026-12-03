@@ -26,7 +26,7 @@ in {
             {nixpkgs.config.allowUnfree = true;}
 
             # Call host config
-            (inputs.import-tree ([../hosts/${host.hostname}] ++ map commonModule host.nixosModules))
+            (inputs.import-tree ([../hosts/${host.hostname} ../hosts/common/base.nix] ++ map commonModule host.nixosModules))
 
             # Call Home-manager module
             inputs.home-manager.nixosModules.home-manager

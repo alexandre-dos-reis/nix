@@ -47,7 +47,7 @@ Both helpers wire up the flake inputs, inject `pkgs-unstable`, and resolve the c
 
 ### Host configs: `hosts/<hostname>/`
 
-`hosts/<hostname>/` is imported whole with `inputs.import-tree` (`configuration.nix`, `hardware-configuration.nix`, and any other `*.nix` there). Shared NixOS modules live in `hosts/common/` (`base` — nix, nh, boot, network, locale, audio, user — then `gnome`, keyboard, docker, hyprland, printers, rex…); each host picks them in `flake.nix` with `nixosModules = ["caddy" "rex"];` (file name without `.nix`, or folder name, in `hosts/common/`).
+`hosts/<hostname>/` is imported whole with `inputs.import-tree` (`configuration.nix`, `hardware-configuration.nix`, and any other `*.nix` there). Shared NixOS modules live in `hosts/common/` (`base` — nix, nh, boot, network, locale, audio, user — always imported by `mkSystems`; then `gnome`, keyboard, docker, hyprland, printers, rex…); each host picks them in `flake.nix` with `nixosModules = ["caddy" "rex"];` (file name without `.nix`, or folder name, in `hosts/common/`).
 
 ### Home config: `home/`
 
@@ -73,7 +73,7 @@ The destination is relative to `xdg.configHome` (`~/.config` by default) for `li
 
 ### Two nixpkgs channels
 
-- `pkgs` → `nixpkgs` (stable, currently `nixos-26.05`; `home-manager` tracks the matching `release-26.05`) — used for most packages
+- `pkgs` → `nixpkgs` (stable, currently `nixos-26.11`; `home-manager` tracks the matching `release-26.11`) — used for most packages
 - `pkgs-unstable` → `nixpkgs-unstable` — injected as `extraSpecialArgs`; use it for packages that need a newer version than stable provides
 
 ### Colors / theming

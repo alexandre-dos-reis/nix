@@ -7,6 +7,8 @@ in {
 
   programs.nushell = {
     enable = true;
+    # Load home.sessionVariables (EDITOR, CAROOT...) into nushell, the 26.11 default.
+    loadSessionVariables = true;
     extraConfig = let
       mkAutopair = name: triggerChar: insertChar: ''
          {

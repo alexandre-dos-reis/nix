@@ -26,6 +26,7 @@ in {
   xdg.configFile."hypr/.luarc.json".enable = false;
 
   home.pointerCursor = {
+    enable = true;
     name = user.cursor.theme;
     size = user.cursor.size;
     gtk.enable = true;

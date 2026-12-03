@@ -10,9 +10,9 @@ in {
   # was merged back into pkgs.rofi, so no override is needed here.
   programs.rofi = {
     enable = true;
-    # extraConfig is merged last into rofi's `configuration` block, so the
+    # settings is merged last into rofi's `configuration` block, so the
     # module's typed font/terminal/modes options are redundant with it.
-    extraConfig = {
+    settings = {
       font = "${user.font} 12";
       terminal = "${pkgs.ghostty}/bin/ghostty";
       modes = ["drun"];

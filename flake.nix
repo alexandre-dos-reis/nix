@@ -4,9 +4,9 @@
   inputs = {
     # Nix
     nixpkgs-unstable.url = "nixpkgs/nixos-unstable"; # We use unstable to get the lastest packages only.
-    nixpkgs.url = "nixpkgs/nixos-26.05";
+    nixpkgs.url = "nixpkgs/nixos-26.11";
     # Make sure releases of home-manager matches nixpkgs
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     # Hardware
@@ -80,9 +80,8 @@
         hostname = "pangolin";
         system = "x86_64-linux";
         # Names in ./hosts/common (file without .nix, or folder), on top of
-        # ./hosts/<hostname>, which is always imported whole.
+        # ./hosts/<hostname> and ./hosts/common/base.nix, which are always imported.
         nixosModules = [
-          "base"
           "gnome"
           "caddy"
           "docker"
@@ -105,7 +104,6 @@
         hostname = "phoenix";
         system = "x86_64-linux";
         nixosModules = [
-          "base"
           "gnome"
           "caddy"
           "rex"

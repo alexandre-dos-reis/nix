@@ -9,10 +9,6 @@
   hardware.system76.enableAll = true;
   services.power-profiles-daemon.enable = false;
 
-  # Cosmic system76 desktop, next to GNOME (../common/gnome.nix).
-  services.desktopManager.cosmic.enable = true;
-  # services.displayManager.cosmic-greeter.enable = true;
-
   # Enable keyring PAM on start
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.login.enableGnomeKeyring = true;
