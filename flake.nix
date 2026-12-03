@@ -48,7 +48,7 @@
     # Rex
     # The nixpkgs follows keeps renux off its own pinned unstable, but unstable's
     # GTK 4.24 still breaks it under Hyprland 0.57 (Wayland error 71) — see the
-    # overrideAttrs in hosts/nixos/pangolin/configuration.nix, which rebuilds it
+    # overrideAttrs in hosts/common/rex.nix, which rebuilds it
     # against stable's GTK. This follows cannot point at "nixpkgs": stable has no
     # zig_0_17. (Its third_party/ghostty submodule is only needed for a plain zig
     # build; the nix package takes ghostty from its own flake input.)
@@ -79,6 +79,19 @@
       {
         hostname = "pangolin";
         system = "x86_64-linux";
+        # Names in ./hosts/common (file without .nix, or folder), on top of
+        # ./hosts/<hostname>, which is always imported whole.
+        nixosModules = [
+          "base"
+          "gnome"
+          "caddy"
+          "docker"
+          "fish"
+          "hyprland"
+          "keyboard"
+          "printers"
+          "rex"
+        ];
         # Paths under ./home, imported with import-tree: every *.nix inside, except paths containing /_.
         homeModules = [
           "shells"
@@ -91,6 +104,12 @@
       {
         hostname = "phoenix";
         system = "x86_64-linux";
+        nixosModules = [
+          "base"
+          "gnome"
+          "caddy"
+          "rex"
+        ];
         # Runs GNOME, not hyprland: no "hyprland" (rofi, wayle...).
         homeModules = [
           "shells"

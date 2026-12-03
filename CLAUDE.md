@@ -45,9 +45,9 @@ Defines two output types built via helpers in `helpers.nix`:
 
 Both helpers wire up the flake inputs, inject `pkgs-unstable`, and resolve the correct module path based on hostname. Linux only — macOS/nix-darwin is not supported.
 
-### Host configs: `hosts/nixos/<hostname>/`
+### Host configs: `hosts/<hostname>/`
 
-Each host has a `default.nix` (entry, just imports `configuration.nix`) and a `configuration.nix` that sets NixOS options (bootloader, networking, display manager, system packages, users). Shared NixOS modules live in `hosts/nixos/common/` (keyboard, docker, hyprland, printers).
+`hosts/<hostname>/` is imported whole with `inputs.import-tree` (`configuration.nix`, `hardware-configuration.nix`, and any other `*.nix` there). Shared NixOS modules live in `hosts/common/` (`base` — nix, nh, boot, network, locale, audio, user — then `gnome`, keyboard, docker, hyprland, printers, rex…); each host picks them in `flake.nix` with `nixosModules = ["caddy" "rex"];` (file name without `.nix`, or folder name, in `hosts/common/`).
 
 ### Home config: `home/`
 
@@ -92,7 +92,7 @@ The destination is relative to `xdg.configHome` (`~/.config` by default) for `li
 | `helpers.nix` | `mkSystems` builder |
 | `home/constants.nix` | Shared constants (editor, colors, fonts) |
 | `home/dev/nh.nix` | `nh` configured with flake path `~/dev/nix-config` |
-| `hosts/nixos/common/` | Shared NixOS modules across hosts |
+| `hosts/common/` | Shared NixOS modules across hosts |
 
 ## Package search resources
 

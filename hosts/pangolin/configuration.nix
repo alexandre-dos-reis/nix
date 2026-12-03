@@ -1,42 +1,16 @@
-# Edit this configuration file to define what should be installed on
-# your system.  Help is available in the configuration.nix(5) man page
-# and in the NixOS manual (accessible by running ‘nixos-help’).
 {
   pkgs,
   inputs,
   ...
 }: {
-  imports = [
-    ./hardware-configuration.nix
-    ../common/keyboard
-    ../common/hyprland.nix
-    ../common/docker.nix
-    ../common/printers.nix
-    ../common/nh.nix
-    ../common/caddy.nix
-    ../common/fish.nix
-    ./input.nix
-    ./bluetooth.nix
-    ./hosts.nix
-    ./models.nix
-    ./rex.nix
-  ];
-  nix.settings.experimental-features = ["nix-command" "flakes"];
+  networking.hostName = "pangolin";
 
   # https://support.system76.com/articles/system76-software/#nixos
   hardware.system76.enableAll = true;
   services.power-profiles-daemon.enable = false;
 
-  # Cosmic system76 desktop
-  services.desktopManager = {
-    cosmic.enable = true;
-    gnome.enable = true;
-  };
-
-  boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start" = 0;
-
-  # Enable the GNOME Desktop Environment.
-  services.displayManager.gdm.enable = true;
+  # Cosmic system76 desktop, next to GNOME (../common/gnome.nix).
+  services.desktopManager.cosmic.enable = true;
   # services.displayManager.cosmic-greeter.enable = true;
 
   # Enable keyring PAM on start
@@ -44,61 +18,23 @@
   security.pam.services.login.enableGnomeKeyring = true;
   security.pam.services.gdm.enableGnomeKeyring = true;
 
-  # Bootloader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-  networking.hostName = "pangolin"; # Define your hostname.
-
-  # Enable networking
-  networking.networkmanager.enable = true;
-
   networking.firewall = {
     enable = true;
     allowedTCPPorts = [4321];
   };
 
-  # Set your time zone.
-  time.timeZone = "Europe/Paris";
-
   # Configure keymap in X11
-  services.xserver = {
-    # Enable the X11 windowing system.
-    enable = true;
-    xkb = {
-      layout = "us";
-      variant = "";
-    };
+  services.xserver.xkb = {
+    layout = "us";
+    variant = "";
   };
 
   hardware.sane.extraBackends = [pkgs.epsonscan2];
 
-  # Enable sound with pipewire.
-  services.pulseaudio.enable = false;
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-  };
-
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.alex = {
-    isNormalUser = true;
-    description = "main user";
-    # "input" lets wayle read the keyboard LEDs for its caps/num-lock OSD.
-    extraGroups = ["networkmanager" "wheel" "audio" "video" "input" "rex"];
-  };
-
-  nix.settings.trusted-users = ["@wheel"];
-
   # Install firefox.
   programs.firefox.enable = true;
-  programs.nix-ld.enable = true;
 
   environment.systemPackages = with pkgs; [
-    vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-    git
     google-chrome
     slack
     dig

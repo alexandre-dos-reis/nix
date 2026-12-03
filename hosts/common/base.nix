@@ -1,0 +1,58 @@
+# Shared by every host: nix, nh, boot, network, locale, audio and the main user.
+{pkgs, ...}: {
+  nix.settings.experimental-features = ["nix-command" "flakes"];
+  nix.settings.trusted-users = ["@wheel"];
+  programs.nix-ld.enable = true;
+
+  # System-level nh cleanup: runs as root and cleans the *system* profile
+  # (/nix/var/nix/profiles/system). The home-manager programs.nh.clean only
+  # cleans the user profile, so without this, system generations pile up.
+  programs.nh = {
+    enable = true;
+    clean.enable = true;
+    clean.extraArgs = "--keep 10 --keep-since 0";
+  };
+
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+
+  networking.networkmanager.enable = true;
+  # Lets the Caddy from ./caddy.nix, which runs as alex, bind :443/:80 without root.
+  boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start" = 0;
+
+  time.timeZone = "Europe/Paris";
+
+  # System language in English, formats (numbers/dates/currency...) in French.
+  i18n.defaultLocale = "en_US.UTF-8";
+  i18n.extraLocaleSettings = {
+    LC_ADDRESS = "fr_FR.UTF-8";
+    LC_IDENTIFICATION = "fr_FR.UTF-8";
+    LC_MEASUREMENT = "fr_FR.UTF-8";
+    LC_MONETARY = "fr_FR.UTF-8";
+    LC_NAME = "fr_FR.UTF-8";
+    LC_NUMERIC = "fr_FR.UTF-8";
+    LC_PAPER = "fr_FR.UTF-8";
+    LC_TELEPHONE = "fr_FR.UTF-8";
+    LC_TIME = "fr_FR.UTF-8";
+  };
+
+  # Sound with pipewire.
+  services.pulseaudio.enable = false;
+  security.rtkit.enable = true;
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+  };
+
+  # Don't forget to set a password with ‘passwd’.
+  users.users.alex = {
+    isNormalUser = true;
+    description = "main user";
+    # "input" lets wayle read the keyboard LEDs for its caps/num-lock OSD.
+    extraGroups = ["networkmanager" "wheel" "audio" "video" "input" "rex"];
+  };
+
+  environment.systemPackages = with pkgs; [vim git];
+}

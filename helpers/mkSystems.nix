@@ -1,4 +1,11 @@
 inputs: let
+  # "caddy" -> hosts/common/caddy.nix, "keyboard" -> hosts/common/keyboard/
+  commonModule = name: let
+    file = ../hosts/common/${name}.nix;
+  in
+    if builtins.pathExists file
+    then file
+    else ../hosts/common/${name};
   constants = import ./constants.nix;
   outputs = inputs.self.outputs;
 in {
@@ -19,7 +26,7 @@ in {
             {nixpkgs.config.allowUnfree = true;}
 
             # Call host config
-            ../hosts/${host.hostname}
+            (inputs.import-tree ([../hosts/${host.hostname}] ++ map commonModule host.nixosModules))
 
             # Call Home-manager module
             inputs.home-manager.nixosModules.home-manager
