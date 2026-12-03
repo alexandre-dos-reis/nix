@@ -28,6 +28,15 @@
   # Icon chips sit on the wallpaper-matching background rather than a lighter
   # elevated token, so they read as cut out of the bar instead of raised.
   iconBg = user.colors.background;
+
+  # Icon and label turn red once usage reaches 80% (`above` is inclusive, >=).
+  highUsage = [
+    {
+      above = 80;
+      icon-color = "status-error";
+      label-color = "status-error";
+    }
+  ];
 in {
   home.packages = [pkgs.nerd-fonts.caskaydia-mono];
 
@@ -98,17 +107,24 @@ in {
             format = "%H:%M";
             dropdown-show-seconds = false;
           };
-          cpu.label-color = "accent";
+          cpu = {
+            label-color = "accent";
+            thresholds = highUsage;
+          };
           dashboard.border-color = "bg-elevated";
           network = {};
           notifications = {
             label-show = false;
             popup-position = "top-center";
           };
-          ram.label-color = "accent";
+          ram = {
+            label-color = "accent";
+            thresholds = highUsage;
+          };
           storage = {
             mount-point = "/";
             label-color = "accent";
+            thresholds = highUsage;
           };
           volume.label-color = "accent";
           weather = {
