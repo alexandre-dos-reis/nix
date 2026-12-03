@@ -17,7 +17,7 @@
 
   networking.hostName = "phoenix";
   networking.networkmanager.enable = true;
-  # Lets the user-level Caddy from ../common/caddy.nix bind :443/:80 without
+  # Lets the Caddy from ../common/caddy.nix, which runs as alex, bind :443/:80 without
   # root -- pangolin sets this too, and caddy.nix assumes it everywhere it's
   # imported.
   boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start" = 0;
