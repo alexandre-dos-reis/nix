@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 **NixOS hosts** (pangolin):
 ```bash
 sudo nixos-rebuild switch --flake ".#<hostname>"
-# or with nh (preferred, configured in home/alex/modules/dev/nh.nix):
+# or with nh (preferred, configured in home/dev/nh.nix):
 nh os switch
 ```
 
@@ -49,16 +49,16 @@ Both helpers wire up the flake inputs, inject `pkgs-unstable`, and resolve the c
 
 Each host has a `default.nix` (entry, just imports `configuration.nix`) and a `configuration.nix` that sets NixOS options (bootloader, networking, display manager, system packages, users). Shared NixOS modules live in `hosts/nixos/common/` (keyboard, docker, hyprland, printers).
 
-### Home config: `home/alex/`
+### Home config: `home/`
 
-- `<hostname>/default.nix` (`pangolin/`, `phoenix/`) — per-host home entry, imported by `helpers.nix`. It imports `modules/home.nix` plus the categories and modules that host needs.
-- `modules/` — everything shared between hosts:
-  - `home.nix` — common base (imports `helpers/links.nix`, `apps/`)
-  - category folders (`shells/`, `terminals/`, `editors/`, `hyprland/`, `dev/`) — per-program home-manager configs grouped by theme; each has a `default.nix` importing its programs
-  - `apps/` — GUI applications shared by every host
-  - `constants.nix`, `colors/`, `helpers/`
+No per-host home file: each host in `flake.nix` lists its `homeModules` (category folders under `home/`); `home/home.nix` is always imported, passed to `inputs.import-tree` by `helpers/mkSystems.nix`.
 
-### Helpers: `home/alex/modules/helpers/`
+- `home.nix` — common base (imports `apps.nix`)
+- category folders (`shells/`, `terminals/`, `editors/`, `hyprland/`, `dev/`) — per-program home-manager configs grouped by theme; no `default.nix`: the whole folder is imported with `inputs.import-tree`, which picks every `*.nix` except paths containing `/_` (use that prefix for data files like `shells/_aliases.nix`)
+- `apps.nix` — GUI applications shared by every host
+- `user.nix` (data, `import`ed by modules), `colors/`
+
+### Helpers: `home/helpers/`
 
 `links.nix` defines two options, available in every home-manager module. Each maps a destination to a path literal, and the directory is linked there as an editable out-of-store symlink pointing at the live checkout (`flakeDir` in `constants.nix`):
 
@@ -78,7 +78,7 @@ The destination is relative to `xdg.configHome` (`~/.config` by default) for `li
 
 ### Colors / theming
 
-`home/alex/modules/colors/` — palette defined in `base.json`/`palette.json`, with a `script.js` to regenerate derived values. Referenced in Hyprland and waybar configs.
+`home/colors/` — palette defined in `base.json`/`palette.json`, with a `script.js` to regenerate derived values. Referenced in Hyprland and waybar configs.
 
 ## Conventions
 
@@ -90,8 +90,8 @@ The destination is relative to `xdg.configHome` (`~/.config` by default) for `li
 |---|---|
 | `flake.nix` | All inputs and output declarations |
 | `helpers.nix` | `mkSystems` builder |
-| `home/alex/modules/constants.nix` | Shared constants (editor, colors, fonts) |
-| `home/alex/modules/dev/nh.nix` | `nh` configured with flake path `~/dev/nix-config` |
+| `home/constants.nix` | Shared constants (editor, colors, fonts) |
+| `home/dev/nh.nix` | `nh` configured with flake path `~/dev/nix-config` |
 | `hosts/nixos/common/` | Shared NixOS modules across hosts |
 
 ## Package search resources

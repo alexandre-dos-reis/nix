@@ -31,7 +31,8 @@ in {
                   home.username = "alex";
                   imports = [
                     ./links.nix
-                    ../home/${host.hostname}.nix
+                    ../home/home.nix
+                    (inputs.import-tree (map (m: ../home/${m}) host.homeModules))
                   ];
                 };
                 extraSpecialArgs = {

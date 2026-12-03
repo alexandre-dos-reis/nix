@@ -126,7 +126,7 @@ in {
       end
     '';
 
-    shellAliases = import ../aliases.nix;
+    shellAliases = import ../_aliases.nix;
     # https://search.nixos.org/packages?channel=unstable&show=fishPlugins.z&from=0&size=50&sort=relevance&type=packages&query=fishPlugins
     plugins = with pkgs.fishPlugins; [
       # {

@@ -47,7 +47,7 @@ in {
       # is a recent-folders cache. The filter keeps that group out of what git
       # stores, so the file stays tracked without a diff per cd. Bound to the
       # file by terminals/rex/renux/.gitattributes.
-      filter.renux-settings.clean = "${config.home.homeDirectory}/${constants.flakeDir}/home/modules/terminals/rex/renux/settings-clean.sh";
+      filter.renux-settings.clean = "${config.home.homeDirectory}/${constants.flakeDir}/home/terminals/rex/renux/settings-clean.sh";
       # https://www.reddit.com/r/NixOS/comments/qwu3d1/confused_about_git_gnomekeyring_and_libsecret/
       # https://git-scm.com/book/en/v2/Git-Tools-Credential-Storage
       credential.helper = "store";

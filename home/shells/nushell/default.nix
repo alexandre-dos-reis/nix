@@ -46,7 +46,7 @@ in {
       ]
     '';
     shellAliases =
-      (import ../aliases.nix)
+      (import ../_aliases.nix)
       // {
         g = "git";
         gst = "git status";

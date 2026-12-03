@@ -25,21 +25,21 @@
       flake = false;
     };
 
-    # Git worktrees: a single bash script, packaged in home/modules/dev/git.nix
+    # Git worktrees: a single bash script, packaged in home/dev/git.nix
     wt = {
       url = "github:alexandre-dos-reis/wt";
       flake = false;
     };
 
     # Ponytail: agent skills (against over-engineering), wired up in
-    # home/modules/dev/agents.nix
+    # home/dev/agents.nix
     ponytail = {
       url = "git+https://github.com/DietrichGebert/ponytail";
       flake = false;
     };
 
     # Product Engineer Kit: agent skills (pek-auto-improve), wired up in
-    # home/modules/dev/agents.nix
+    # home/dev/agents.nix
     product-engineer-kit = {
       url = "git+https://github.com/codeursenior/product-engineer-kit";
       flake = false;
@@ -59,6 +59,9 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
+    # Auto-import every module of a directory (home/<host>.nix)
+    import-tree.url = "github:vic/import-tree";
+
     # Editors
     vscode-extensions.url = "github:nix-community/nix-vscode-extensions";
 
@@ -76,10 +79,25 @@
       {
         hostname = "pangolin";
         system = "x86_64-linux";
+        # Paths under ./home, imported with import-tree: every *.nix inside, except paths containing /_.
+        homeModules = [
+          "shells"
+          "terminals"
+          "editors"
+          "dev"
+          "hyprland"
+        ];
       }
       {
         hostname = "phoenix";
         system = "x86_64-linux";
+        # Runs GNOME, not hyprland: no "hyprland" (rofi, wayle...).
+        homeModules = [
+          "shells"
+          "terminals"
+          "editors"
+          "dev"
+        ];
       }
     ];
   };
