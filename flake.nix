@@ -62,7 +62,8 @@
     renux = {
       # Fork's `nix` branch: upstream plus personal additions (floating panes in the
       # sidebar, their chips, recent folders in $XDG_STATE_HOME…), rebased by
-      # `mise run renux-sync`.
+      # `mise run renux-sync`. The fork's fix/recent-paths-in-state-dir is the head of
+      # zenodea/renux#37: keep it until upstream merges or closes that PR.
       url = "github:alexandre-dos-reis/renux/nix";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
