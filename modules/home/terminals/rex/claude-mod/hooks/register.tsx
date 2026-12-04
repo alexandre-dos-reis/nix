@@ -1,10 +1,13 @@
 import type { EngineInterface, Register } from 'claude-code'
 
-// rex-helpers inside Rex: every Bash call Claude sends to the background runs in
-// a minimized floating pane of the caller's Rex window (bin/rex-helper), with no
-// instructions in the prompt. The band above the prompt shows it is on, and
-// /rex-helpers turns it on or off (remembered across sessions). Outside Rex it does nothing.
+// rex-helpers inside Rex: long Bash calls run in a minimized floating pane of the
+// caller's Rex window (bin/rex-helper), and each subagent gets one following its
+// transcript (bin/rex-agent-view), with no instructions in the prompt. The band
+// above the prompt shows it is on, and /rex-helpers turns it on or off
+// (remembered across sessions). Outside Rex it does nothing.
 let inRex = false
+// Subagent id → its viewer pane, closed when the subagent answers.
+const panes = new Map<string, string>()
 
 async function isOn($: EngineInterface) {
   return inRex && (await $.store.get('enabled')) !== false
@@ -33,9 +36,35 @@ export const register: Register = on => {
     return next(e)
   })
 
+  // Long commands: sent to the background, or given a timeout over 2 minutes.
   on('tool.call', { tool: 'Bash' }, async ($, e, next) =>
-    e.run_in_background && (await isOn($)) ? next({ ...e, command: wrap(e.command, e.description) }) : next(e),
+    (e.run_in_background || (e.timeout ?? 0) > 120_000) && (await isOn($))
+      ? next({ ...e, command: wrap(e.command, e.description) })
+      : next(e),
   )
+
+  // Subagents run inside Claude as usual; a pane follows their transcript live.
+  on('agent.spawn', async ($, e, next) => {
+    const started = await next(e)
+    if ('agentId' in started && started.agentId && (await isOn($))) {
+      const { transcriptPath } = await $.session.info()
+      const file = `${transcriptPath.replace(/\.jsonl$/, '')}/subagents/agent-${started.agentId}.jsonl`
+      const { stdout } = await $.process.run(['rex-helper', label(e.description), '--', 'rex-agent-view', file])
+      panes.set(started.agentId, stdout.trim())
+    }
+
+    return started
+  })
+
+  on('turn.complete', async ($, e, next) => {
+    const pane = e.agentId && panes.get(e.agentId)
+    if (pane) {
+      panes.delete(e.agentId!)
+      await $.process.run(['rex', 'block', 'close', pane]).catch(() => undefined)
+    }
+
+    return next(e)
+  })
 
   on('command.run', { command: 'rex-helpers' }, async $ => {
     if (!inRex) {

@@ -18,8 +18,9 @@
   # Claude Code hook, wired up in ~/.claude/settings.json.
   linkInHome.".claude/hooks" = ./claude-hooks;
   # Claude Code mod: in every session started inside Rex, a tool.call hook runs
-  # each background Bash call through rex-helper (a minimized floating pane), with
-  # nothing added to the prompt; a band shows it, /rex-helpers toggles it.
+  # long Bash calls through rex-helper (a minimized floating pane) and an
+  # agent.spawn hook follows each subagent in one (rex-agent-view), with nothing
+  # added to the prompt; a band shows it, /rex-helpers toggles it.
   # Linked from the checkout rather than through programs.claude-code.plugins,
   # whose wrapper links each child into the store: Claude Code then refuses the
   # hooks module as resolving outside the plugin's directory.
@@ -27,6 +28,7 @@
 
   # Scripts on PATH via ~/bin.
   home.file."bin/rex-helper".source = ./bin/rex-helper;
+  home.file."bin/rex-agent-view".source = ./bin/rex-agent-view;
   home.file."bin/rex-sessionizer".source = ./bin/rex-sessionizer;
   home.file."bin/rex-window-titles".source = ./bin/rex-window-titles;
 

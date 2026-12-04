@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Follow a Claude subagent's transcript (JSONL) as readable lines: its text and
+# the tools it calls. claude-mod opens it in a rex-helper pane for each subagent.
+#
+#   rex-agent-view TRANSCRIPT.jsonl
+set -euo pipefail
+
+tail -n +1 -F "$1" 2>/dev/null | jq --unbuffered -r '
+  select(.type == "assistant") | .message.content[]? |
+  if .type == "text" then "\n" + .text
+  elif .type == "tool_use" then
+    "\u001b[36m▶ \(.name)\u001b[0m " + ((.input.description // .input.command // .input.file_path // .input.pattern // .input.url // "") | tostring | .[0:200])
+  else empty end'
