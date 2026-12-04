@@ -40,7 +40,7 @@ run = "nix-collect-garbage --delete-older-than 7d"
 # the list once upstream has merged it.
 [tasks.renux-sync]
 description = "Rebase the Renux fork's branches on upstream, rebuild its nix branch, bump the flake"
-env = { RENUX_DIR = "{{env.HOME}}/dev/renux", RENUX_BRANCHES = "fix/recent-paths-in-state-dir feat/sidebar-panes feat/room-for-chips feat/floating-headers" }
+env = { RENUX_DIR = "{{env.HOME}}/dev/renux", RENUX_BRANCHES = "fix/recent-paths-in-state-dir feat/sidebar-panes feat/room-for-chips feat/floating-headers feat/floating-over-zoom" }
 run = '''
 #!/usr/bin/env bash
 set -euo pipefail
