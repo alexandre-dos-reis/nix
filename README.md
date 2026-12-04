@@ -14,11 +14,7 @@ Todo...
 
 ## Todos
 
-- [ ] Split configurations into multiple files to conditionnaly call config per platform/os.
-  - For kitty.
-- [ ] Try to import the nvim config
-  - Using options in lazy.nvim to allow nix managing dependencies introduce some performance downside.
-  - [Introducing lazynixhelper use your existing](https://www.reddit.com/r/neovim/comments/18sk8r7/introducing_lazynixhelper_use_your_existing/)
+- [ ] Fix how claude renders code snippets colors, check https://github.com/anthropics/claude-code/issues/48636
 
 ### See if this is usefull
 
