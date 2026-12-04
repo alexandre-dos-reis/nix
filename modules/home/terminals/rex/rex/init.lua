@@ -78,6 +78,7 @@ rex.bind("ctrl+a>x", "pane.close")
 rex.bind("ctrl+a>f", "floating_new")
 rex.bind("ctrl+a>t", "session.close")
 rex.bind("ctrl+a>s", "client.sidebar.toggle")
+rex.bind("ctrl+a>v", "pane.copy_mode.enter")
 
 -- New window: see new_window, below the sidebar walker it shares a helper with.
 
