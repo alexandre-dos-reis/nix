@@ -44,6 +44,16 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
+    # Never suspend microphones: waking an idle ALSA source eats the start of
+    # each push-to-talk take (e.g. Claude Code's /voice cuts the first words).
+    wireplumber.extraConfig."51-no-mic-suspend" = {
+      "monitor.alsa.rules" = [
+        {
+          matches = [{"node.name" = "~alsa_input.*";}];
+          actions.update-props."session.suspend-timeout-seconds" = 0;
+        }
+      ];
+    };
   };
 
   # Don't forget to set a password with ‘passwd’.

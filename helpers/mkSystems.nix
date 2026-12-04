@@ -1,11 +1,11 @@
 inputs: let
-  # "caddy" -> hosts/common/caddy.nix, "keyboard" -> hosts/common/keyboard/
+  # "caddy" -> modules/nixos/caddy.nix, "keyboard" -> modules/nixos/keyboard/
   commonModule = name: let
-    file = ../hosts/common/${name}.nix;
+    file = ../modules/nixos/${name}.nix;
   in
     if builtins.pathExists file
     then file
-    else ../hosts/common/${name};
+    else ../modules/nixos/${name};
   constants = import ./constants.nix;
   outputs = inputs.self.outputs;
 in {
@@ -26,7 +26,7 @@ in {
             {nixpkgs.config.allowUnfree = true;}
 
             # Call host config
-            (inputs.import-tree ([../hosts/${host.hostname} ../hosts/common/base.nix] ++ map commonModule host.nixosModules))
+            (inputs.import-tree ([../hosts/${host.hostname} ../modules/nixos/base.nix] ++ map commonModule host.nixosModules))
 
             # Call Home-manager module
             inputs.home-manager.nixosModules.home-manager
@@ -38,8 +38,8 @@ in {
                   home.username = "alex";
                   imports = [
                     ./links.nix
-                    ../home/home.nix
-                    (inputs.import-tree (map (m: ../home/${m}) host.homeModules))
+                    ../modules/home/home.nix
+                    (inputs.import-tree (map (m: ../modules/home/${m}) host.homeModules))
                   ];
                 };
                 extraSpecialArgs = {

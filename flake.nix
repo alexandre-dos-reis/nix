@@ -25,21 +25,21 @@
       flake = false;
     };
 
-    # Git worktrees: a single bash script, packaged in home/dev/git.nix
+    # Git worktrees: a single bash script, packaged in modules/home/dev/git.nix
     wt = {
       url = "github:alexandre-dos-reis/wt";
       flake = false;
     };
 
     # Ponytail: agent skills (against over-engineering), wired up in
-    # home/dev/agents.nix
+    # modules/home/dev/agents.nix
     ponytail = {
       url = "git+https://github.com/DietrichGebert/ponytail";
       flake = false;
     };
 
     # Product Engineer Kit: agent skills (pek-auto-improve), wired up in
-    # home/dev/agents.nix
+    # modules/home/dev/agents.nix
     product-engineer-kit = {
       url = "git+https://github.com/codeursenior/product-engineer-kit";
       flake = false;
@@ -48,7 +48,7 @@
     # Rex
     # The nixpkgs follows keeps renux off its own pinned unstable, but unstable's
     # GTK 4.24 still breaks it under Hyprland 0.57 (Wayland error 71) — see the
-    # overrideAttrs in hosts/common/rex.nix, which rebuilds it
+    # overrideAttrs in modules/nixos/rex.nix, which rebuilds it
     # against stable's GTK. This follows cannot point at "nixpkgs": stable has no
     # zig_0_17. (Its third_party/ghostty submodule is only needed for a plain zig
     # build; the nix package takes ghostty from its own flake input.)
@@ -59,7 +59,7 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
-    # Auto-import every module of a directory (home/<host>.nix)
+    # Auto-import every module of a directory (modules/home/<host>.nix)
     import-tree.url = "github:vic/import-tree";
 
     # Editors
@@ -79,8 +79,8 @@
       {
         hostname = "pangolin";
         system = "x86_64-linux";
-        # Names in ./hosts/common (file without .nix, or folder), on top of
-        # ./hosts/<hostname> and ./hosts/common/base.nix, which are always imported.
+        # Names in ./modules/nixos (file without .nix, or folder), on top of
+        # ./hosts/<hostname> and ./modules/nixos/base.nix, which are always imported.
         nixosModules = [
           "gnome"
           "caddy"

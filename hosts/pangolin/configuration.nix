@@ -1,8 +1,4 @@
-{
-  pkgs,
-  inputs,
-  ...
-}: {
+{pkgs, ...}: {
   networking.hostName = "pangolin";
 
   # https://support.system76.com/articles/system76-software/#nixos
@@ -19,6 +15,11 @@
     allowedTCPPorts = [4321];
   };
 
+  # Early KMS: load amdgpu in the initrd so the boot console switches to the
+  # native 2560x1600 right away, instead of the firmware's low-res framebuffer
+  # (huge text) until just before GDM.
+  boot.initrd.kernelModules = ["amdgpu"];
+
   # Configure keymap in X11
   services.xserver.xkb = {
     layout = "us";
@@ -29,17 +30,6 @@
 
   # Install firefox.
   programs.firefox.enable = true;
-
-  environment.systemPackages = with pkgs; [
-    google-chrome
-    slack
-    dig
-    usbutils
-    pciutils
-    pavucontrol
-    inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
-    kooha
-  ];
 
   services.logind.settings.Login = {
     HandleLidSwitchDocked = "ignore";

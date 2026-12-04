@@ -180,7 +180,7 @@ rex.action({
 -- A new window opens on the focused pane's directory. It gets no label: fish
 -- keeps the label up to date from there on, holding our path under the
 -- session's directory at the prompt and clearing it while a program runs (see
--- rexLabel in home/shells/fish/default.nix).
+-- rexLabel in modules/home/shells/fish/default.nix).
 rex.action({
 	name = "new_window",
 	title = "New Window",

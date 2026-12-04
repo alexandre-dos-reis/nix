@@ -15,7 +15,7 @@
     ];
   };
 
-  # The machine-wide mkcert CA (../common/caddy.nix), so Chrome trusts it --
+  # The machine-wide mkcert CA (../../modules/nixos/caddy.nix), so Chrome trusts it --
   # Chrome on Linux reads the system trust store, not the per-user NSS db that
   # Firefox uses, so mkcert's own `-install` isn't enough here.
   #

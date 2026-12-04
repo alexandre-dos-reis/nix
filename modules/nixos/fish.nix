@@ -6,7 +6,7 @@
   # terminals open in fish. programs.fish.enable also registers fish in
   # /etc/shells, which chsh and some login paths require.
   #
-  # The fish configuration itself lives in home/shells/fish.
+  # The fish configuration itself lives in modules/home/shells/fish.
   programs.fish.enable = true;
   users.defaultUserShell = pkgs.fish;
 }

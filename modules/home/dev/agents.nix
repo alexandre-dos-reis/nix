@@ -31,6 +31,10 @@ in {
 
   home.packages = [pkgs.pi-coding-agent];
 
+  # Keep the Nix claude (it ships alsa-lib, so /voice records through ALSA): stop
+  # Claude Code's native self-updater from reinstalling ~/.local/bin/claude.
+  home.sessionVariables.DISABLE_AUTOUPDATER = "1";
+
   # pi-coding-agent reads the same SKILL.md format from ~/.pi/agent/skills.
   home.file = builtins.listToAttrs (map (name: {
     name = ".pi/agent/skills/${name}";

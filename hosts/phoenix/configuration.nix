@@ -1,6 +1,6 @@
 # MacBook Pro (15", mid-2012): Ivy Bridge i7, Intel HD 4000, BCM4331 wifi.
-# Deliberately minimal -- this host exists to carry home/, not to mirror
-# pangolin's system tweaks. GNOME (../common/gnome.nix) is what the installer
+# Deliberately minimal -- this host exists to carry modules/home/, not to mirror
+# pangolin's system tweaks. GNOME (../../modules/nixos/gnome.nix) is what the installer
 # set up and the HD 4000 is the only GPU, so it stays the known-good session.
 {
   networking.hostName = "phoenix";
