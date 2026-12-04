@@ -107,6 +107,7 @@
           "gnome"
           "caddy"
           "rex"
+          "fish"
         ];
         # Runs GNOME, not hyprland: no "hyprland" (rofi, wayle...).
         homeModules = [
