@@ -25,14 +25,21 @@ nix flake update
 
 **Garbage collection:**
 ```bash
-just clean        # deletes generations older than 7 days
+mise run clean    # deletes generations older than 7 days
 # nh auto-cleans, keeping last 10 generations (see nh.nix)
 ```
 
 **Prefetch a GitHub input:**
 ```bash
-just nix-prefetech-github <user> <repo>
+mise run nix-prefetch-github <user> <repo>
 ```
+
+**Sync the Renux fork with upstream** (rebases its branches, rebuilds `nix`, bumps the input):
+```bash
+mise run renux-sync
+```
+
+Tasks live in `mise.toml`; `mise tasks` lists them.
 
 ## Architecture
 

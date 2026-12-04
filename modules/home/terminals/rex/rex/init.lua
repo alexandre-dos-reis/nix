@@ -2,7 +2,7 @@
 
 local TERMINAL = "com.superlogical.terminal"
 
-local claude = require("claude-toggle")
+local floating = require("floating")
 local nav = require("editor-nav")
 require("sessionizer")
 
@@ -20,13 +20,13 @@ rex.action({
 		-- From inside a floating pane, left/right steps through the window's
 		-- floating panes when it has several.
 		if args.direction == "left" or args.direction == "right" then
-			if claude.step_floating(ctx.block_id, args.direction == "right" and 1 or -1) then
+			if floating.step_floating(ctx.block_id, args.direction == "right" and 1 or -1) then
 				return true
 			end
 		end
 
-		-- From inside a floating popup: hide it, then move as usual.
-		claude.hide_floating(ctx.block_id)
+		-- From inside a floating pane: hide it, then move as usual.
+		floating.hide_floating(ctx.block_id)
 
 		local zoomed = false
 		local view = rex.session.view({})
@@ -82,7 +82,7 @@ rex.bind("ctrl+a>s", "client.sidebar.toggle")
 -- New window: see new_window, below the sidebar walker it shares a helper with.
 
 -- Minimize the open floating pane (a rex-helper pane), or bring back the last
--- minimized one. See claude-toggle.lua.
+-- minimized one. See floating.lua.
 rex.bind("ctrl+o", "floating_toggle")
 
 -- Agent board: every agent across sessions and windows, in Idle/Running/
