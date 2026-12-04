@@ -1,10 +1,11 @@
 import type { EngineInterface, Register } from 'claude-code'
 
-// rex-helpers inside Rex: long Bash calls run in a minimized floating pane of the
-// caller's Rex window (bin/rex-helper), and each subagent gets one following its
-// transcript (bin/rex-agent-view), with no instructions in the prompt. The band
-// above the prompt shows it is on, and /rex-helpers turns it on or off
-// (for this session only: each new session starts on). Outside Rex it does nothing.
+// rex-helpers inside Rex: each background Bash command and each subagent gets a
+// minimized floating pane of the caller's Rex window (bin/rex-helper) following
+// its output (bin/rex-task-view, bin/rex-agent-view). Calls are never rewritten,
+// so auto mode's review still covers them, and nothing is added to the prompt.
+// The band above the prompt shows it is on, and /rex-helpers turns it on or off
+// for this session (each new session starts on). Outside Rex it does nothing.
 let inRex = false
 let off = false
 // Subagent id → its pane label, and → its viewer pane while a turn of it runs.
@@ -13,17 +14,9 @@ const panes = new Map<string, Promise<string>>()
 
 const isOn = () => inRex && !off
 
-const quote = (s: string) => `'${s.replaceAll("'", `'\\''`)}'`
-
 // The pane's sidebar label: a few words of the call's description.
 const label = (description = '') =>
   description.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) || 'bg'
-
-// Claude still gets the exit status and the output tail; the pane stays open on failure.
-export const wrap = (command: string, description?: string) =>
-  `id=$(rex-helper ${quote(label(description))} -- bash -c ${quote(command)}) || exit; ` +
-  `rex wait "$id"; s=$?; rex capture -b "$id" --trim | tail -n 200; ` +
-  `[ $s = 0 ] && rex block close "$id"; exit $s`
 
 // Subagents: a pane follows the transcript live during each turn, so a subagent
 // that SendMessage wakes later gets a pane again.
@@ -52,12 +45,17 @@ export const register: Register = on => {
     return next(e)
   })
 
-  // Long commands: sent to the background, or given a timeout over 2 minutes.
-  on('tool.call', { tool: 'Bash' }, async ($, e, next) =>
-    (e.run_in_background || (e.timeout ?? 0) > 120_000) && isOn()
-      ? next({ ...e, command: wrap(e.command, e.description) })
-      : next(e),
-  )
+  // Background commands run in Claude's shell as usual; a pane follows their output.
+  on('tool.call', { tool: 'Bash' }, async ($, e, next) => {
+    const ran = await next(e)
+    // The result is typed {} without the engine-laid claude-code-tools types.
+    const task = 'result' in ran ? (ran.result as { backgroundTaskId?: string } | undefined)?.backgroundTaskId : undefined
+    if (task && isOn()) {
+      await $.process.run(['rex-helper', label(e.description), '--', 'rex-task-view', task])
+    }
+
+    return ran
+  })
 
   // Subagents run inside Claude as usual: see follow.
   on('agent.spawn', async ($, e, next) => {
