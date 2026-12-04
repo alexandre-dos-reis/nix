@@ -450,6 +450,22 @@
         "type": "github"
       }
     },
+    "mattpocock-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796375216,
+        "narHash": "sha256-QNCjhSzqcr0dz4iojxCJh6ikK5rui/dchH+6xX1mvZs=",
+        "owner": "mattpocock",
+        "repo": "skills",
+        "rev": "e4d08bbd9e963d9c2ffabefe892a6b2e7f3d1ed1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mattpocock",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
     "nixos-hardware": {
       "inputs": {
         "nixpkgs": "nixpkgs_2"
@@ -668,6 +684,7 @@
         "hyprland": "hyprland",
         "import-tree": "import-tree",
         "kubectx": "kubectx",
+        "mattpocock-skills": "mattpocock-skills",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_3",
         "nixpkgs-unstable": "nixpkgs-unstable",

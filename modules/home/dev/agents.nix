@@ -22,6 +22,8 @@
     ponytailSkills
     // {
       pek-auto-improve = "${inputs.product-engineer-kit}/skills/pek-auto-improve";
+      # Matt Pocock: PR body template (summary diagram, evidence, merge danger).
+      pr = "${inputs.mattpocock-skills}/skills/engineering/pr";
     };
 in {
   programs.claude-code = {
