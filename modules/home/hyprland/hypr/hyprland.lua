@@ -156,8 +156,8 @@ moveToWorkspace("p", 4, { class.browser })
 -- <<< Presets
 
 -- Apps
-hl.bind(mod .. " + n", hl.dsp.exec_cmd("hyprshot --mode output --mode active --clipboard-only"))
-hl.bind(mod .. " + m", hl.dsp.exec_cmd("hyprshot --mode region --clipboard-only"))
+hl.bind(mod .. " + n", hl.dsp.exec_cmd("hyprshot --mode output --mode active -o " .. os.getenv("HOME") .. "/Pictures"))
+hl.bind(mod .. " + m", hl.dsp.exec_cmd("hyprshot --mode region -o " .. os.getenv("HOME") .. "/Pictures"))
 hl.bind(mod .. " + e", hl.dsp.exec_cmd(fileManager))
 hl.bind(mod .. " + g", hl.dsp.exec_cmd(terminal))
 hl.bind(mod .. " + w", hl.dsp.window.close())
