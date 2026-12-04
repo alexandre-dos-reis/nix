@@ -40,10 +40,17 @@ run = "nix-collect-garbage --delete-older-than 7d"
 # the list once upstream has merged it.
 [tasks.renux-sync]
 description = "Rebase the Renux fork's branches on upstream, rebuild its nix branch, bump the flake"
-env = { RENUX_DIR = "{{env.HOME}}/dev/renux", RENUX_BRANCHES = "fix/recent-paths-in-state-dir feat/sidebar-panes feat/room-for-chips feat/floating-headers feat/floating-over-zoom" }
+env = { RENUX_DIR = "{{env.HOME}}/dev/renux" }
 run = '''
 #!/usr/bin/env bash
 set -euo pipefail
+branches=(
+  fix/recent-paths-in-state-dir
+  feat/sidebar-panes
+  feat/room-for-chips
+  feat/floating-headers
+  feat/floating-over-zoom
+)
 cd "$RENUX_DIR"
 [ -z "$(git status --porcelain)" ] || { echo "$RENUX_DIR has uncommitted changes" >&2; exit 1; }
 # Replays how a conflict was resolved the next time nix is rebuilt, and stages it.
@@ -54,14 +61,14 @@ git fetch upstream
 git fetch origin
 
 # A conflict stops here: resolve it, `git rebase --continue`, then run again.
-for b in $RENUX_BRANCHES; do
+for b in "${branches[@]}"; do
   git switch -q "$b"
   git rebase upstream/main
 done
-git push --force-with-lease origin $RENUX_BRANCHES
+git push --force-with-lease origin "${branches[@]}"
 
 git switch -q -C nix upstream/main
-for b in $RENUX_BRANCHES; do
+for b in "${branches[@]}"; do
   # A conflict rerere replayed whole leaves nothing unmerged: commit the merge and go on.
   # Anything left stops here: resolve it, commit, then run again.
   git merge -q --no-edit "$b" || {
