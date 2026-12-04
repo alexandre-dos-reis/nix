@@ -750,11 +750,11 @@
     "wt": {
       "flake": false,
       "locked": {
-        "lastModified": 1796058985,
-        "narHash": "sha256-iLbXWgCIkE5+6oeN6vbPvQhSvcQkebFHkNmq3SUehAU=",
+        "lastModified": 1796378505,
+        "narHash": "sha256-Fb4TG0/Qgbl8va78jkguxFOqTAuXpb8OpixxsXV7gC8=",
         "owner": "alexandre-dos-reis",
         "repo": "wt",
-        "rev": "fc167005a21ef6081d0913975ba40d01f99a6a79",
+        "rev": "f2be6166778b4962e82598fe69805c1258147147",
         "type": "github"
       },
       "original": {
