@@ -189,11 +189,20 @@ rex.action({
 		-- The terminal reports it as file://HOST/path.
 		local pwd = (rex.block.call(TERMINAL, "pwd", {}) or {}).pwd
 		pwd = pwd and (pwd:gsub("^%a+://[^/]*", ""))
-		rex.session.new_window({
+		local created, err = rex.session.new_window({
 			layout = rex.layout.block({ flavor = TERMINAL .. ".shell", options = { cwd = pwd } }),
 		})
-		-- A new window goes last, and the app has to be told to show it.
-		show_window(ctx, ctx.session_id, #((rex.session.view({}) or {}).windows or {}))
+		if not created then
+			return "opening the window: " .. tostring(err)
+		end
+		-- The app has to be told to show it, by ID: client.tab.goto counts the
+		-- app's own copy of the windows, which doesn't have this one yet.
+		rex.call("client.perform", {
+			client_id = ctx.client_id,
+			action = "session.select",
+			session_id = ctx.session_id,
+			args = { window_id = created.window_id },
+		})
 		return true
 	end,
 })
