@@ -6,8 +6,9 @@ import type { EngineInterface, Register } from 'claude-code'
 // above the prompt shows it is on, and /rex-helpers turns it on or off
 // (remembered across sessions). Outside Rex it does nothing.
 let inRex = false
-// Subagent id → its viewer pane, closed when the subagent answers.
-const panes = new Map<string, string>()
+// Subagent id → its pane label, and → its viewer pane while a turn of it runs.
+const agents = new Map<string, string>()
+const panes = new Map<string, Promise<string>>()
 
 async function isOn($: EngineInterface) {
   return inRex && (await $.store.get('enabled')) !== false
@@ -24,6 +25,22 @@ export const wrap = (command: string, description?: string) =>
   `id=$(rex-helper ${quote(label(description))} -- bash -c ${quote(command)}) || exit; ` +
   `rex wait "$id"; s=$?; rex capture -b "$id" --trim | tail -n 200; ` +
   `[ $s = 0 ] && rex block close "$id"; exit $s`
+
+// Subagents: a pane follows the transcript live during each turn, so a subagent
+// that SendMessage wakes later gets a pane again.
+function follow($: EngineInterface, agentId: string) {
+  if (panes.has(agentId)) {
+    return
+  }
+  // Set before any await: spawn and turn.start may both ask for the first turn.
+  panes.set(agentId, (async () => {
+    const { transcriptPath } = await $.session.info()
+    const file = `${transcriptPath.replace(/\.jsonl$/, '')}/subagents/agent-${agentId}.jsonl`
+    const { stdout } = await $.process.run(['rex-helper', agents.get(agentId)!, '--', 'rex-agent-view', file])
+
+    return stdout.trim()
+  })())
+}
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
@@ -43,24 +60,30 @@ export const register: Register = on => {
       : next(e),
   )
 
-  // Subagents run inside Claude as usual; a pane follows their transcript live.
+  // Subagents run inside Claude as usual: see follow.
   on('agent.spawn', async ($, e, next) => {
     const started = await next(e)
     if ('agentId' in started && started.agentId && (await isOn($))) {
-      const { transcriptPath } = await $.session.info()
-      const file = `${transcriptPath.replace(/\.jsonl$/, '')}/subagents/agent-${started.agentId}.jsonl`
-      const { stdout } = await $.process.run(['rex-helper', label(e.description), '--', 'rex-agent-view', file])
-      panes.set(started.agentId, stdout.trim())
+      agents.set(started.agentId, label(e.description))
+      follow($, started.agentId)
     }
 
     return started
+  })
+
+  on('turn.start', async ($, e, next) => {
+    if (e.agentId && agents.has(e.agentId) && (await isOn($))) {
+      follow($, e.agentId)
+    }
+
+    return next(e)
   })
 
   on('turn.complete', async ($, e, next) => {
     const pane = e.agentId && panes.get(e.agentId)
     if (pane) {
       panes.delete(e.agentId!)
-      await $.process.run(['rex', 'block', 'close', pane]).catch(() => undefined)
+      await $.process.run(['rex', 'block', 'close', await pane]).catch(() => undefined)
     }
 
     return next(e)
