@@ -72,8 +72,9 @@ rex.bind("ctrl+a>s", "client.sidebar.toggle")
 
 -- New window: see new_window, below the sidebar walker it shares a helper with.
 
--- Claude
-rex.bind("ctrl+o", "claude_toggle")
+-- Minimize the open floating pane (a rex-helper pane), or bring back the last
+-- minimized one. See claude-toggle.lua.
+rex.bind("ctrl+o", "floating_toggle")
 
 -- Agent board: every agent across sessions and windows, in Idle/Running/
 -- Attention/Done columns. Needs agent-board=true in Renux's settings.

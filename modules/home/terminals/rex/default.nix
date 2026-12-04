@@ -17,8 +17,11 @@
   linkInDotConfig.renux = ./renux;
   # Claude Code hook, wired up in ~/.claude/settings.json.
   linkInHome.".claude/hooks" = ./claude-hooks;
+  # Teaches Claude rex-helper: helpers and long commands as floating panes.
+  programs.claude-code.skills.rex-helpers = ./skill;
 
   # Scripts on PATH via ~/bin.
+  home.file."bin/rex-helper".source = ./bin/rex-helper;
   home.file."bin/rex-sessionizer".source = ./bin/rex-sessionizer;
   home.file."bin/rex-window-titles".source = ./bin/rex-window-titles;
 

@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Start a command in a minimized floating pane of the caller's Rex window, so
+# Renux lists it indented under that window (feat/sidebar-panes) and a click
+# there opens it as a floating window. Prints the new block ID.
+# How Claude uses it: skill/SKILL.md.
+#
+#   rex-helper LABEL -- COMMAND...
+set -euo pipefail
+
+[ $# -ge 3 ] && [ "$2" = -- ] || { echo "usage: rex-helper LABEL -- COMMAND..." >&2; exit 2; }
+: "${REX_BLOCK:?not inside a Rex terminal}"
+label=$1
+shift 2
+
+window=$(rex block inspect "$REX_BLOCK" --json | jq -er .block.window_id)
+
+# The pane stays open after its command exits, for a click and for rex capture.
+# PARENT_BLOCK tells a helper which pane to answer.
+created=$(jq -n --arg w "$window" --arg label "$label" --arg cwd "$PWD" --arg parent "$REX_BLOCK" '{
+  window_id: $w,
+  bounds: [0.08, 0.08, 0.84, 0.84],
+  layout: {block: {flavor: "com.superlogical.terminal.shell", label: $label, options: {
+    cwd: $cwd,
+    command: $ARGS.positional,
+    env: {PARENT_BLOCK: $parent},
+    exit: {on_completion: false}
+  }}}
+}' --args -- "$@" | rex api call -s "$REX_BLOCK" session.new_layer -)
+
+# new_layer has no minimized state of its own.
+layer=$(jq -er .layer_id <<<"$created")
+rex api call -s "$REX_BLOCK" session.set_layer_state "$(jq -nc --arg l "$layer" '{layer_id: $l, state: "minimized"}')" >/dev/null
+
+jq -er '.block_ids[0]' <<<"$created"

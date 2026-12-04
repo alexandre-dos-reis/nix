@@ -193,4 +193,40 @@ function M.hide_floating(block_id)
   return hide(block_id)
 end
 
+-- ctrl+o: minimize the open floating pane, or bring back the one ctrl+o
+-- minimized last (else the active window's last minimized one).
+local last_minimized
+
+rex.action{
+  name = "floating_toggle",
+  title = "Minimize or Restore Floating Pane",
+  run = function(ctx)
+    local open = floating_layer(ctx.block_id)
+    if open and open.state ~= "minimized" then
+      last_minimized = open.layer_id
+      return hide(ctx.block_id)
+    end
+
+    local view = rex.session.view{} or {}
+    local pick
+    for _, window in ipairs(view.windows or {}) do
+      if window.window_id == view.active_window_id then
+        for _, layer in ipairs(window.layers or {}) do
+          if layer.state == "minimized" then
+            pick = layer.layer_id
+            if pick == last_minimized then
+              break
+            end
+          end
+        end
+      end
+    end
+    if not pick then
+      return "no minimized pane"
+    end
+    rex.session.set_layer_state{ layer_id = pick, state = "normal", focus = true }
+    return true
+  end,
+}
+
 return M
