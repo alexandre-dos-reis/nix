@@ -15,7 +15,9 @@ shift 2
 window=$(rex block inspect "$REX_BLOCK" --json | jq -er .block.window_id)
 
 # The pane stays open after its command exits, for a click and for rex capture.
-# PARENT_BLOCK tells a helper which pane to answer.
+# PARENT_BLOCK tells a helper which pane to answer. The command starts by setting
+# the terminal title to LABEL: Renux's bottom tabs show the title, not the label,
+# until the program sets its own.
 created=$(jq -n --arg w "$window" --arg label "$label" --arg cwd "$PWD" --arg parent "$REX_BLOCK" '{
   window_id: $w,
   bounds: [0.08, 0.08, 0.84, 0.84],
@@ -25,7 +27,7 @@ created=$(jq -n --arg w "$window" --arg label "$label" --arg cwd "$PWD" --arg pa
     env: {PARENT_BLOCK: $parent},
     exit: {on_completion: false}
   }}}
-}' --args -- "$@" | rex api call -s "$REX_BLOCK" session.new_layer -)
+}' --args -- bash -c 'printf "\e]0;%s\a" "$0"; exec "$@"' "$label" "$@" | rex api call -s "$REX_BLOCK" session.new_layer -)
 
 # new_layer has no minimized state of its own.
 layer=$(jq -er .layer_id <<<"$created")
