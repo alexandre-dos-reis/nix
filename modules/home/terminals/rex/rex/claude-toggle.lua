@@ -193,6 +193,64 @@ function M.hide_floating(block_id)
   return hide(block_id)
 end
 
+-- ctrl+a>f: a new shell in a floating pane, in the focused pane's directory.
+rex.action{
+  name = "floating_new",
+  title = "New Floating Pane",
+  run = function(ctx)
+    rex.session.new_layer{
+      bounds = POPUP,
+      focus = true,
+      layout = rex.layout.block{
+        flavor = TERMINAL .. ".shell",
+        options = { cwd = current_dir(ctx) },
+      },
+    }
+    return true
+  end,
+}
+
+-- From the open floating pane, show the window's previous (step -1) or next
+-- (step 1) floating pane instead, minimized ones included, wrapping around.
+-- Returns true when there was another one to go to.
+function M.step_floating(block_id, step)
+  local open = floating_layer(block_id)
+  if not open or open.state == "minimized" then
+    return false
+  end
+  local ids = {}
+  local view = rex.session.view{} or {}
+  for _, window in ipairs(view.windows or {}) do
+    local mine = false
+    for _, layer in ipairs(window.layers or {}) do
+      if layer.layer_id == open.layer_id then
+        mine = true
+      end
+    end
+    if mine then
+      for _, layer in ipairs(window.layers) do
+        if layer.kind == "floating" then
+          ids[#ids + 1] = layer.layer_id
+        end
+      end
+    end
+  end
+  if #ids < 2 then
+    return false
+  end
+  -- Layer IDs grow with time: creation order, which raising a layer doesn't change.
+  table.sort(ids)
+  local at
+  for i, id in ipairs(ids) do
+    if id == open.layer_id then
+      at = i
+    end
+  end
+  hide(block_id)
+  rex.session.set_layer_state{ layer_id = ids[(at - 1 + step) % #ids + 1], state = "normal", focus = true }
+  return true
+end
+
 -- ctrl+o: minimize the open floating pane, or bring back the one ctrl+o
 -- minimized last (else the active window's last minimized one).
 local last_minimized

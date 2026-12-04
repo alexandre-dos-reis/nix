@@ -17,6 +17,14 @@ rex.action({
 	title = "Focus Pane (ignoring the editor)",
 	args = { direction = "string" },
 	run = function(ctx, args)
+		-- From inside a floating pane, left/right steps through the window's
+		-- floating panes when it has several.
+		if args.direction == "left" or args.direction == "right" then
+			if claude.step_floating(ctx.block_id, args.direction == "right" and 1 or -1) then
+				return true
+			end
+		end
+
 		-- From inside a floating popup: hide it, then move as usual.
 		claude.hide_floating(ctx.block_id)
 
@@ -67,6 +75,7 @@ rex.bind("ctrl+a>-", "pane.split.down")
 rex.bind("ctrl+a>shift+\\", "pane.split.right")
 rex.bind("ctrl+a>z", "pane.zoom")
 rex.bind("ctrl+a>x", "pane.close")
+rex.bind("ctrl+a>f", "floating_new")
 rex.bind("ctrl+a>t", "session.close")
 rex.bind("ctrl+a>s", "client.sidebar.toggle")
 

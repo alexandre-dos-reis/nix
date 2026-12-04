@@ -2,7 +2,7 @@
 # Start a command in a minimized floating pane of the caller's Rex window, so
 # Renux lists it indented under that window (feat/sidebar-panes) and a click
 # there opens it as a floating window. Prints the new block ID.
-# How Claude uses it: skill/SKILL.md.
+# How Claude uses it: claude-mod/rex-helpers.md.
 #
 #   rex-helper LABEL -- COMMAND...
 set -euo pipefail

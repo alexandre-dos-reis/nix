@@ -1,8 +1,3 @@
----
-name: rex-helpers
-description: Inside Rex ($REX_BLOCK set), run helper Claude agents and long commands (builds, test suites, dev servers, anything over ~30s) in minimized floating panes the user can open from Renux's sidebar. Use when asked to launch helpers, reviewers or parallel agents, or before running a long command.
----
-
 # Rex helpers
 
 Only when `$REX_BLOCK` is set. Otherwise use your normal tools.

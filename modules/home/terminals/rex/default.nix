@@ -17,8 +17,13 @@
   linkInDotConfig.renux = ./renux;
   # Claude Code hook, wired up in ~/.claude/settings.json.
   linkInHome.".claude/hooks" = ./claude-hooks;
-  # Teaches Claude rex-helper: helpers and long commands as floating panes.
-  programs.claude-code.skills.rex-helpers = ./skill;
+  # Claude Code mod: teaches Claude rex-helper (claude-mod/rex-helpers.md, put in
+  # the system prompt), shows the rex-helpers band above the prompt, and
+  # /rex-helpers turns it on or off, in every session started inside Rex.
+  # Linked from the checkout rather than through programs.claude-code.plugins,
+  # whose wrapper links each child into the store: Claude Code then refuses the
+  # hooks module as resolving outside the plugin's directory.
+  linkInHome.".claude/skills/rex-helpers-band" = ./claude-mod;
 
   # Scripts on PATH via ~/bin.
   home.file."bin/rex-helper".source = ./bin/rex-helper;
