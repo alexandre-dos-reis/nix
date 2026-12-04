@@ -59,6 +59,18 @@ function M.send_ctrl(session_id, block_id, name)
 	if not key then
 		return false
 	end
+	return M.send_key(session_id, block_id, key.key, "ctrl", key.codepoint)
+end
+
+-- Whether the pane's program is on the alternate screen (Claude Code, less…):
+-- there is no scrollback for the app to scroll, the program scrolls itself.
+function M.is_alt_screen(block_id)
+	local modes = rex.block.call(TERMINAL, "modes", { block_id = block_id })
+	return modes ~= nil and modes.screen == "alternate"
+end
+
+-- Type a key (a Rex key name such as page_up) into a pane, press then release.
+function M.send_key(session_id, block_id, name, mods, codepoint)
 	for _, action in ipairs({ "press", "release" }) do
 		local ok, err = rex.call("block.event", {
 			session_id = session_id,
@@ -66,11 +78,11 @@ function M.send_ctrl(session_id, block_id, name)
 			event = {
 				type = "key",
 				payload = {
-					key = key.key,
-					mods = "ctrl",
+					key = name,
+					mods = mods,
 					consumed_mods = "",
 					text = "",
-					unshifted_codepoint = key.codepoint,
+					unshifted_codepoint = codepoint,
 					composing = false,
 					action = action,
 				},

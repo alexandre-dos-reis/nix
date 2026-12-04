@@ -103,7 +103,17 @@ rex.action({
 		if nav.is_editor(ctx.block_id) then
 			return nav.send_ctrl(ctx.session_id, ctx.block_id, args.direction)
 		end
-		rex.client.queue("client.scroll." .. args.direction)
+		-- Claude Code, less…: no scrollback, so hand the program Page Up/Down.
+		if nav.is_alt_screen(ctx.block_id) then
+			return nav.send_key(ctx.session_id, ctx.block_id, args.direction, "", 0)
+		end
+		-- client.perform, not rex.client.queue: Renux ignores the client_actions
+		-- that queue sends back, so the scroll never happened.
+		rex.call("client.perform", {
+			client_id = ctx.client_id,
+			action = "client.scroll." .. args.direction,
+			session_id = ctx.session_id,
+		})
 		return true
 	end,
 })
