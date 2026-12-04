@@ -35,48 +35,25 @@ run = 'nix store diff-closures "$usage_gen1" "$usage_gen2"'
 description = "Delete generations older than 7d"
 run = "nix-collect-garbage --delete-older-than 7d"
 
-# Renux is built from the fork's `nix` branch: upstream/main plus these branches,
-# each kept on upstream/main so it can go upstream as a PR. Drop a branch from
-# the list once upstream has merged it.
+# Renux is built from the fork's `nix` branch: upstream/main plus personal
+# additions, committed straight onto it and kept on top of upstream by rebasing.
 [tasks.renux-sync]
-description = "Rebase the Renux fork's branches on upstream, rebuild its nix branch, bump the flake"
+description = "Rebase the Renux fork's nix branch on upstream, push it, bump the flake"
 env = { RENUX_DIR = "{{env.HOME}}/dev/renux" }
 run = '''
 #!/usr/bin/env bash
 set -euo pipefail
-branches=(
-  fix/recent-paths-in-state-dir
-  feat/sidebar-panes
-  feat/room-for-chips
-  feat/floating-headers
-  feat/floating-over-zoom
-)
 cd "$RENUX_DIR"
 [ -z "$(git status --porcelain)" ] || { echo "$RENUX_DIR has uncommitted changes" >&2; exit 1; }
-# Replays how a conflict was resolved the next time nix is rebuilt, and stages it.
+# Replays how a conflict was resolved the next time it comes up, and stages it.
 git config rerere.enabled true
 git config rerere.autoUpdate true
 start=$(git branch --show-current)
 git fetch upstream
-git fetch origin
 
 # A conflict stops here: resolve it, `git rebase --continue`, then run again.
-for b in "${branches[@]}"; do
-  git switch -q "$b"
-  git rebase upstream/main
-done
-git push --force-with-lease origin "${branches[@]}"
-
-git switch -q -C nix upstream/main
-for b in "${branches[@]}"; do
-  # A conflict rerere replayed whole leaves nothing unmerged: commit the merge and go on.
-  # Anything left stops here: resolve it, commit, then run again.
-  git merge -q --no-edit "$b" || {
-    [ -z "$(git diff --name-only --diff-filter=U)" ] || exit 1
-    git commit -q --no-edit
-    echo "merged $b with a recorded resolution"
-  }
-done
+git switch -q nix
+git rebase upstream/main
 git push --force-with-lease origin nix
 git switch -q "$start"
 

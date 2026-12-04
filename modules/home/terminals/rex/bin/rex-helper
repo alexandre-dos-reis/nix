@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Start a command in a minimized floating pane of the caller's Rex window, so
-# Renux lists it indented under that window (feat/sidebar-panes) and a click
+# Renux lists it indented under that window (the fork's nix branch) and a click
 # there opens it as a floating window. Prints the new block ID.
 # Claude reaches it through claude-mod (background Bash calls are wrapped in it).
 #
