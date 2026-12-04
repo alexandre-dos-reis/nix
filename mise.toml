@@ -46,8 +46,9 @@ run = '''
 set -euo pipefail
 cd "$RENUX_DIR"
 [ -z "$(git status --porcelain)" ] || { echo "$RENUX_DIR has uncommitted changes" >&2; exit 1; }
-# Replays how a conflict was resolved the next time nix is rebuilt.
+# Replays how a conflict was resolved the next time nix is rebuilt, and stages it.
 git config rerere.enabled true
+git config rerere.autoUpdate true
 start=$(git branch --show-current)
 git fetch upstream
 git fetch origin
@@ -61,7 +62,13 @@ git push --force-with-lease origin $RENUX_BRANCHES
 
 git switch -q -C nix upstream/main
 for b in $RENUX_BRANCHES; do
-  git merge -q --no-edit "$b"
+  # A conflict rerere replayed whole leaves nothing unmerged: commit the merge and go on.
+  # Anything left stops here: resolve it, commit, then run again.
+  git merge -q --no-edit "$b" || {
+    [ -z "$(git diff --name-only --diff-filter=U)" ] || exit 1
+    git commit -q --no-edit
+    echo "merged $b with a recorded resolution"
+  }
 done
 git push --force-with-lease origin nix
 git switch -q "$start"
