@@ -36,7 +36,7 @@ mise run clean    # deletes generations older than 7 days
 mise run nix-prefetch-github <user> <repo>
 ```
 
-**Sync the Renux fork with upstream** (rebases its branches, rebuilds `nix`, bumps the input):
+**Sync the Renux fork with upstream** (rebases its `nix` branch, pushes it, bumps the input):
 ```bash
 mise run renux-sync
 ```

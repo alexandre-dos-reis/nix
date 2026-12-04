@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Follow a Claude background Bash task's output file until Claude writes its
+# "[exited with code N]" line. On 0 this pane closes; otherwise it opens a shell
+# below the output, to rerun or debug the command by hand. claude-mod opens it
+# in a rex-helper pane for each background command.
+#
+#   rex-task-view TASK_ID
+set -euo pipefail
+
+shopt -s nullglob
+for _ in $(seq 50); do
+  files=("${TMPDIR:-/tmp}"/claude-"$(id -u)"/*/*/tasks/"$1".output)
+  [ ${#files[@]} -gt 0 ] && break
+  sleep 0.1
+done
+[ ${#files[@]} -gt 0 ] || { echo "no output file for task $1" >&2; exit 1; }
+
+# Process substitution: bash does not wait for tail, which never ends by itself.
+code=0
+awk '{ print } /^\[exited with code [0-9]+\]$/ { gsub(/[^0-9]/, ""); exit $0 }' \
+  < <(tail -n +1 -F "${files[0]}" 2>/dev/null) || code=$?
+
+if [ "$code" = 0 ]; then
+  exec rex block close "$REX_BLOCK"
+fi
+echo -e "\n\e[31mfailed (exit $code)\e[0m: shell in $PWD"
+exec "${SHELL:-bash}" -i

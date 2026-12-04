@@ -1,52 +1,103 @@
 import type { EngineInterface, Register } from 'claude-code'
 
-// rex-helpers inside Rex: puts ../rex-helpers.md in the system prompt, shows a
-// band above the prompt as ponytail does, and /rex-helpers turns it on or off
-// (remembered across sessions). Outside Rex it does nothing.
+// rex-helpers inside Rex: each background Bash command and each subagent gets a
+// minimized floating pane of the caller's Rex window (bin/rex-helper) following
+// its output (bin/rex-task-view, bin/rex-agent-view). Calls are never rewritten,
+// so auto mode's review still covers them, and nothing is added to the prompt.
+// The band above the prompt shows it is on, and /rex-helpers turns it on or off
+// for this session (each new session starts on). Outside Rex it does nothing.
 let inRex = false
-let skill = ''
+let off = false
+// Subagent id → its pane label, and → its viewer pane while a turn of it runs.
+const agents = new Map<string, string>()
+const panes = new Map<string, Promise<string>>()
 
-async function isOn($: EngineInterface) {
-  return inRex && (await $.store.get('enabled')) !== false
+const isOn = () => inRex && !off
+
+// The pane's sidebar label: a few words of the call's description.
+const label = (description = '') =>
+  description.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) || 'bg'
+
+// Subagents: a pane follows the transcript live during each turn, so a subagent
+// that SendMessage wakes later gets a pane again.
+function follow($: EngineInterface, agentId: string) {
+  if (panes.has(agentId)) {
+    return
+  }
+  // Set before any await: spawn and turn.start may both ask for the first turn.
+  panes.set(agentId, (async () => {
+    const { transcriptPath } = await $.session.info()
+    const file = `${transcriptPath.replace(/\.jsonl$/, '')}/subagents/agent-${agentId}.jsonl`
+    const { stdout } = await $.process.run(['rex-helper', agents.get(agentId)!, '--', 'rex-agent-view', file])
+
+    return stdout.trim()
+  })())
 }
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     const { exitCode } = await $.process.run(['printenv', 'REX_BLOCK']).catch(() => ({ exitCode: 1 }))
     inRex = exitCode === 0
-    skill = await $.fs.read(`${$.plugin.root}/rex-helpers.md`).catch(() => '')
-    await $.command.register({ name: 'rex-helpers', description: 'Turn rex-helpers (floating panes for long commands) on or off' })
+    await $.command.register({ name: 'rex-helpers', description: 'Run background commands in Rex floating panes, on or off' })
     // The band is first drawn before inRex is known: draw it again now.
     $.ui.invalidate('ui.render')
 
     return next(e)
   })
 
-  on('prompt.compose', async ($, e, next) => {
-    const composed = await next(e)
-    if (!skill || !(await isOn($))) {
-      return composed
+  // Background commands run in Claude's shell as usual; a pane follows their output.
+  on('tool.call', { tool: 'Bash' }, async ($, e, next) => {
+    const ran = await next(e)
+    // The result is typed {} without the engine-laid claude-code-tools types.
+    const task = 'result' in ran ? (ran.result as { backgroundTaskId?: string } | undefined)?.backgroundTaskId : undefined
+    if (task && isOn()) {
+      await $.process.run(['rex-helper', label(e.description), '--', 'rex-task-view', task])
     }
 
-    return { sections: [...composed.sections, { id: 'rex-helpers-band:skill', text: skill, scope: 'session' as const }] }
+    return ran
+  })
+
+  // Subagents run inside Claude as usual: see follow.
+  on('agent.spawn', async ($, e, next) => {
+    const started = await next(e)
+    if ('agentId' in started && started.agentId && isOn()) {
+      agents.set(started.agentId, label(e.description))
+      follow($, started.agentId)
+    }
+
+    return started
+  })
+
+  on('turn.start', async ($, e, next) => {
+    if (e.agentId && agents.has(e.agentId) && isOn()) {
+      follow($, e.agentId)
+    }
+
+    return next(e)
+  })
+
+  on('turn.complete', async ($, e, next) => {
+    const pane = e.agentId && panes.get(e.agentId)
+    if (pane) {
+      panes.delete(e.agentId!)
+      await $.process.run(['rex', 'block', 'close', await pane]).catch(() => undefined)
+    }
+
+    return next(e)
   })
 
   on('command.run', { command: 'rex-helpers' }, async $ => {
     if (!inRex) {
       return { text: 'rex-helpers only works in a Rex terminal ($REX_BLOCK is not set).' }
     }
-    const enabled = !(await isOn($))
-    await $.store.set('enabled', enabled)
+    off = !off
     $.ui.invalidate('ui.render')
 
-    // The system prompt already sent stays as it is; the model learns the change from this note.
-    return enabled
-      ? { text: 'rex-helpers on', context: [`rex-helpers is ON: follow this skill for every long command and helper agent.\n${skill}`] }
-      : { text: 'rex-helpers off', context: ['rex-helpers is OFF: ignore the rex-helpers skill and run commands with your usual tools.'] }
+    return { text: off ? 'rex-helpers off' : 'rex-helpers on' }
   })
 
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
-    if (!(await isOn($))) {
+    if (!isOn()) {
       return next(e)
     }
     const { Box, Text } = $.ui.resolve(e)
