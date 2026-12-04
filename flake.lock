@@ -649,16 +649,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796302976,
-        "narHash": "sha256-KZANH4GjB/s6YvdyTIinVL5vWtwbXfyxwiV+idH/cGE=",
+        "lastModified": 1796402981,
+        "narHash": "sha256-v7Kjnkb/vjwm7QQm800qsgkdarjHO5GXbx18TrL01+c=",
         "owner": "alexandre-dos-reis",
         "repo": "renux",
-        "rev": "6f96a767ecab8f9c0e5ee427e858ec165a37f0c4",
+        "rev": "519c8ce6cd2d6ec4fb8733ff9b8d220de393d25d",
         "type": "github"
       },
       "original": {
         "owner": "alexandre-dos-reis",
-        "ref": "fix/recent-paths-in-state-dir",
+        "ref": "nix",
         "repo": "renux",
         "type": "github"
       }

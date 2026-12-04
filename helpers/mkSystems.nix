@@ -6,7 +6,7 @@ inputs: let
     if builtins.pathExists file
     then file
     else ../modules/nixos/${name};
-  constants = import ./constants.nix;
+  flakeDir = import ./flakeDir.nix;
   outputs = inputs.self.outputs;
 in {
   mkSystems = list:
@@ -15,7 +15,7 @@ in {
         value = inputs.nixpkgs.lib.nixosSystem {
           system = host.system;
           specialArgs = {
-            inherit inputs host outputs constants;
+            inherit inputs host outputs flakeDir;
             pkgs-unstable = import inputs.nixpkgs-unstable {
               system = host.system;
               config.allowUnfree = true;
@@ -43,7 +43,7 @@ in {
                   ];
                 };
                 extraSpecialArgs = {
-                  inherit inputs host outputs constants;
+                  inherit inputs host outputs flakeDir;
                   pkgs-unstable = import inputs.nixpkgs-unstable {
                     system = host.system;
                     config.allowUnfree = true;
