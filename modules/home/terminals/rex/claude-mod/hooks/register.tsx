@@ -1,35 +1,41 @@
 import type { EngineInterface, Register } from 'claude-code'
 
-// rex-helpers inside Rex: puts ../rex-helpers.md in the system prompt, shows a
-// band above the prompt as ponytail does, and /rex-helpers turns it on or off
-// (remembered across sessions). Outside Rex it does nothing.
+// rex-helpers inside Rex: every Bash call Claude sends to the background runs in
+// a minimized floating pane of the caller's Rex window (bin/rex-helper), with no
+// instructions in the prompt. The band above the prompt shows it is on, and
+// /rex-helpers turns it on or off (remembered across sessions). Outside Rex it does nothing.
 let inRex = false
-let skill = ''
 
 async function isOn($: EngineInterface) {
   return inRex && (await $.store.get('enabled')) !== false
 }
 
+const quote = (s: string) => `'${s.replaceAll("'", `'\\''`)}'`
+
+// The pane's sidebar label: a few words of the call's description.
+const label = (description = '') =>
+  description.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) || 'bg'
+
+// Claude still gets the exit status and the output tail; the pane stays open on failure.
+export const wrap = (command: string, description?: string) =>
+  `id=$(rex-helper ${quote(label(description))} -- bash -c ${quote(command)}) || exit; ` +
+  `rex wait "$id"; s=$?; rex capture -b "$id" --trim | tail -n 200; ` +
+  `[ $s = 0 ] && rex block close "$id"; exit $s`
+
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     const { exitCode } = await $.process.run(['printenv', 'REX_BLOCK']).catch(() => ({ exitCode: 1 }))
     inRex = exitCode === 0
-    skill = await $.fs.read(`${$.plugin.root}/rex-helpers.md`).catch(() => '')
-    await $.command.register({ name: 'rex-helpers', description: 'Turn rex-helpers (floating panes for long commands) on or off' })
+    await $.command.register({ name: 'rex-helpers', description: 'Run background commands in Rex floating panes, on or off' })
     // The band is first drawn before inRex is known: draw it again now.
     $.ui.invalidate('ui.render')
 
     return next(e)
   })
 
-  on('prompt.compose', async ($, e, next) => {
-    const composed = await next(e)
-    if (!skill || !(await isOn($))) {
-      return composed
-    }
-
-    return { sections: [...composed.sections, { id: 'rex-helpers-band:skill', text: skill, scope: 'session' as const }] }
-  })
+  on('tool.call', { tool: 'Bash' }, async ($, e, next) =>
+    e.run_in_background && (await isOn($)) ? next({ ...e, command: wrap(e.command, e.description) }) : next(e),
+  )
 
   on('command.run', { command: 'rex-helpers' }, async $ => {
     if (!inRex) {
@@ -39,10 +45,7 @@ export const register: Register = on => {
     await $.store.set('enabled', enabled)
     $.ui.invalidate('ui.render')
 
-    // The system prompt already sent stays as it is; the model learns the change from this note.
-    return enabled
-      ? { text: 'rex-helpers on', context: [`rex-helpers is ON: follow this skill for every long command and helper agent.\n${skill}`] }
-      : { text: 'rex-helpers off', context: ['rex-helpers is OFF: ignore the rex-helpers skill and run commands with your usual tools.'] }
+    return { text: enabled ? 'rex-helpers on' : 'rex-helpers off' }
   })
 
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
