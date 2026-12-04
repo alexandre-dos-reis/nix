@@ -24,7 +24,10 @@
     enableReload = true;
 
     settings = {
-      admin.listen = "localhost:2019";
+      # In dataDir rather than /run: Caddy starts at boot, before
+      # /run/user/1000 exists, and a RuntimeDirectory would only appear on a
+      # restart, never on the reload a switch does.
+      admin.listen = "unix//home/alex/.local/share/caddy/admin.sock";
       # One listener, on loopback, and the machine's choice: a site binding an
       # address of its own would get a listener of its own, and 127.0.0.1:443
       # would take every local connection from the others.
@@ -37,9 +40,8 @@
   # The module hides /home; this Caddy runs as me and reads its own files there.
   systemd.services.caddy.serviceConfig.ProtectHome = lib.mkForce false;
 
-  # Where a project finds the admin API, so none hardcodes it. A port rather
-  # than a socket, which is a deliberate loosening: anything that can open a
-  # local TCP connection can rewrite this Caddy's whole configuration — the same
-  # trust boundary as the processes it proxies, on a single-user machine.
-  environment.variables.CADDY_ADMIN = "localhost:2019";
+  # Where a project finds the admin API, so none hardcodes it. A socket rather
+  # than a port: only my uid can open it (Caddy creates it 0200), where any
+  # local process could reach a TCP port and rewrite this Caddy's whole config.
+  environment.variables.CADDY_ADMIN = "unix//home/alex/.local/share/caddy/admin.sock";
 }
