@@ -649,11 +649,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796402981,
-        "narHash": "sha256-v7Kjnkb/vjwm7QQm800qsgkdarjHO5GXbx18TrL01+c=",
+        "lastModified": 1796414120,
+        "narHash": "sha256-ITZsdIOHSywOkhKvxLwxnpj9dot2JkxOShE1JwIL2fw=",
         "owner": "alexandre-dos-reis",
         "repo": "renux",
-        "rev": "519c8ce6cd2d6ec4fb8733ff9b8d220de393d25d",
+        "rev": "740af0381b09e8151f437c66d19ff3d3c85fae7a",
         "type": "github"
       },
       "original": {
