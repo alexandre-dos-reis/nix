@@ -7,6 +7,9 @@
 # that server's environment, so it must start after Hyprland has imported
 # WAYLAND_DISPLAY (else Neovim finds no wl-copy and yanks stay inside it). The
 # script exits when the server goes away, which systemd turns into a reconnect.
+# A server spawned that way keeps only a fixed set of variables, without
+# HYPRLAND_INSTANCE_SIGNATURE (hyprctl then fails in every pane): ExecStartPre
+# starts it first with that variable passed through.
 {
   lib,
   pkgs,
@@ -46,6 +49,8 @@
     Install.WantedBy = ["graphical-session.target"];
     Service = {
       Type = "simple";
+      # `-`: on GNOME the variable is unset, and a running server only warns.
+      ExecStartPre = "-/run/current-system/sw/bin/rex server start --env HYPRLAND_INSTANCE_SIGNATURE";
       ExecStart = "%h/bin/rex-window-titles";
       Environment = ["PATH=${lib.makeBinPath (with pkgs; [bash coreutils jq])}:/run/current-system/sw/bin"];
       Restart = "always";
