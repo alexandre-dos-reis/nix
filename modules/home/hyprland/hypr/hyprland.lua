@@ -274,6 +274,9 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("hyprpaper")
 	hl.exec_cmd("clipse -listen")
 	hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 32")
+	-- fcitx5 (modules/nixos/keyboard/fcitx5.nix) ships only an XDG autostart entry,
+	-- which Hyprland doesn't run.
+	hl.exec_cmd("fcitx5 -d --replace")
 	hl.exec_cmd("renux")
 	hl.exec_cmd("zen")
 end)
