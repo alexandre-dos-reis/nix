@@ -1,9 +1,11 @@
 {
-  # US layout + French accents on AltGr (AltGr+Shift for capitals).
+  # US layout + French accents on AltGr (AltGr+Shift for capitals),
+  # Caps Lock as Control and Control+' as Escape. Replaces keyd.
   # Done in XKB rather than keyd's unicode output: that one goes through XCompose,
   # which Chrome on native Wayland ignores (it only reaches ibus through XWayland).
   services.xserver.xkb = {
     layout = "usfr";
+    options = "ctrl:nocaps"; # keep in sync with kb_options in hyprland.lua
     extraLayouts.usfr = {
       description = "English (US, French accents on AltGr)";
       languages = ["eng" "fra"];
@@ -30,6 +32,12 @@
           key <AD08> { [ i, I, icircumflex, Icircumflex ] };
           key <AD09> { [ o, O, ocircumflex, Ocircumflex ] };
           key <AB03> { [ c, C, ccedilla, Ccedilla ] };
+
+          // Control+' = Escape (Control is consumed, so apps see a bare Escape).
+          key <AC11> {
+            type = "EIGHT_LEVEL_BY_CTRL",
+            [ apostrophe, quotedbl, apostrophe, quotedbl, Escape, Escape, Escape, Escape ]
+          };
         };
       '';
     };

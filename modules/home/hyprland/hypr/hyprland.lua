@@ -92,6 +92,7 @@ hl.config({
 
 	input = {
 		kb_layout = "usfr", -- defined in modules/nixos/keyboard/xkb.nix
+		kb_options = "ctrl:nocaps",
 		follow_mouse = 1,
 		repeat_rate = 55,
 		repeat_delay = 200,
