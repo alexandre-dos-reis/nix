@@ -61,8 +61,11 @@ cd "$MISE_PROJECT_ROOT"
 nix flake update renux
 '''
 
-[tasks.switch]
-description = "Write helpers/flakeDir.nix from this checkout's location, then nh os switch"
+# helpers/flakeDir.nix must match the checkout before any build: the editable
+# out-of-store links (linkInDotConfig, linkInHome) point there.
+[tasks.flake-dir]
+description = "Write helpers/flakeDir.nix from this checkout's location"
+hide = true
 quiet = true
 run = '''
 #!/usr/bin/env bash
@@ -76,5 +79,16 @@ if [ "$(cat "$file" 2>/dev/null)" != "$content" ]; then
   printf '%s\n' "$content" > "$file"
   echo "helpers/flakeDir.nix -> \"$rel\" (checkout moved: commit it)"
 fi
-nh os switch "$MISE_PROJECT_ROOT"
 '''
+
+[tasks.switch]
+description = "Write helpers/flakeDir.nix from this checkout's location, then nh os switch"
+depends = ["flake-dir"]
+quiet = true
+run = 'nh os switch "$MISE_PROJECT_ROOT"'
+
+[tasks.build]
+description = "Write helpers/flakeDir.nix from this checkout's location, then nh os build (no switch)"
+depends = ["flake-dir"]
+quiet = true
+run = 'nh os build "$MISE_PROJECT_ROOT"'
