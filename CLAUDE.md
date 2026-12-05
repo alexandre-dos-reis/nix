@@ -9,6 +9,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 sudo nixos-rebuild switch --flake ".#<hostname>"
 # or (preferred: regenerates helpers/flakeDir.nix, then nh os switch):
 mise run switch
+# build only, no switch (same helpers/flakeDir.nix step, then nh os build):
+mise run build
 # or with nh directly (configured in modules/home/dev/nh.nix):
 nh os switch
 ```
