@@ -15,15 +15,5 @@
     "fr_FR.UTF-8/UTF-8"
   ];
 
-  # Swap caps lock for ctrl. Plain remap, not pangolin's capslock-as-layer
-  # setup (no french accent layer / xcompose here).
-  services.keyd = {
-    enable = true;
-    keyboards.default = {
-      ids = ["*"];
-      settings.main.capslock = "leftcontrol";
-    };
-  };
-
   system.stateVersion = "26.05";
 }

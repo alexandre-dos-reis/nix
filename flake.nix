@@ -97,6 +97,7 @@
           "fish"
           "hyprland"
           "keyboard"
+          "keyd"
           "printers"
           "rex"
         ];
@@ -117,6 +118,7 @@
           "caddy"
           "rex"
           "fish"
+          "keyd"
         ];
         # Runs GNOME, not hyprland: no "hyprland" (rofi, wayle...).
         homeModules = [

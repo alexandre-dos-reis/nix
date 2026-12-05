@@ -20,6 +20,12 @@
   # (huge text) until just before GDM.
   boot.initrd.kernelModules = ["amdgpu"];
 
+  # Configure keymap in X11
+  services.xserver.xkb = {
+    layout = "us";
+    variant = "";
+  };
+
   hardware.sane.extraBackends = [pkgs.epsonscan2];
 
   # Install firefox.
