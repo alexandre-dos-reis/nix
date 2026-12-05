@@ -93,6 +93,7 @@
         nixosModules = [
           "gnome"
           "caddy"
+          "chrome"
           "docker"
           "fish"
           "hyprland"
@@ -116,6 +117,7 @@
         nixosModules = [
           "gnome"
           "caddy"
+          "chrome"
           "rex"
           "fish"
           "keyd"
