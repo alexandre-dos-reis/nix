@@ -62,7 +62,7 @@ Both helpers wire up the flake inputs, inject `pkgs-unstable`, and resolve the c
 
 ### Host configs: `hosts/<hostname>/`
 
-`hosts/<hostname>/` is imported whole with `inputs.import-tree` (`configuration.nix`, `hardware-configuration.nix`, and any other `*.nix` there). Shared NixOS modules live in `modules/nixos/` (`base` — nix, nh, boot, network, locale, audio, user — always imported by `mkSystems`; then `gnome`, keyboard, docker, hyprland, printers, rex…); each host picks them in `flake.nix` with `nixosModules = ["caddy" "rex"];` (file name without `.nix`, or folder name, in `modules/nixos/`).
+`hosts/<hostname>/` is imported whole with `inputs.import-tree` (`configuration.nix`, `hardware-configuration.nix`, and any other `*.nix` there). Shared NixOS modules live in `modules/nixos/` (`base` — nix, nh, boot, network, locale, audio, user — always imported by `mkSystems`; then `gnome`, `keyboard-usfr`, `keyd`, docker, hyprland, printers, rex…); each host picks them in `flake.nix` with `nixosModules = ["caddy" "rex"];` (file name without `.nix`, or folder name, in `modules/nixos/`).
 
 ### Home config: `modules/home/`
 
