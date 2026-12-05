@@ -4,6 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Applying changes
 
+To build or switch a NixOS host, always use `mise run build` (check) or `mise run switch` (apply), never `nix build`, `nixos-rebuild` or `nh os` directly: these tasks regenerate `helpers/flakeDir.nix` first. The other commands below are manual alternatives.
+
+Don't filter a build's output (`grep`, `head`, `tail`): a command run in the background is shown live in a floating Rex pane, which a filter leaves empty until the end.
+
 **NixOS hosts** (pangolin):
 ```bash
 sudo nixos-rebuild switch --flake ".#<hostname>"
