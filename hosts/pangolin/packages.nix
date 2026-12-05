@@ -4,7 +4,6 @@
   ...
 }: {
   environment.systemPackages = with pkgs; [
-    google-chrome
     slack
     dig
     usbutils
