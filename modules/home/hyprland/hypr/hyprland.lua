@@ -15,7 +15,7 @@ local menu = "rofi -show drun"
 local class = {
 	terminal = "com.mitchellh.ghostty",
 	zed = "dev.zed.Zed",
-	chrome = "google-chrome",
+	chrome = "brave-browser",
 	browser = "zen",
 	herdr = "herdr-app",
 	-- https://github.com/zenodea/renux

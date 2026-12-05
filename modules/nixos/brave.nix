@@ -11,5 +11,11 @@
     BraveNewsDisabled = true;
     BraveTalkDisabled = true;
     BraveAIChatEnabled = false; # Leo
+    ExtensionSettings."nngceckbapebfimnlniiiahkandclblb" = {
+      # Bitwarden
+      installation_mode = "force_installed";
+      update_url = "https://clients2.google.com/service/update2/crx";
+      toolbar_pin = "force_pinned";
+    };
   };
 }
