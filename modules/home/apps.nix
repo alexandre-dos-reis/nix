@@ -4,6 +4,7 @@
     audacity
     blender
     deluge
+    brave
     google-chrome
     libreoffice
     vlc
