@@ -92,3 +92,9 @@ description = "Write helpers/flakeDir.nix from this checkout's location, then nh
 depends = ["flake-dir"]
 quiet = true
 run = 'nh os build "$MISE_PROJECT_ROOT"'
+
+
+[tasks.update]
+description = "Update flake"
+quiet = true
+run = 'nix flake update'
