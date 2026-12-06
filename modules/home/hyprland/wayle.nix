@@ -126,6 +126,8 @@ in {
             label-color = "accent";
             thresholds = highUsage;
           };
+          # fcitx5's keyboard icon: the input method still runs, only its tray item is hidden.
+          systray.blacklist = ["Fcitx"];
           volume.label-color = "accent";
           weather = {
             location = "Blèves";
