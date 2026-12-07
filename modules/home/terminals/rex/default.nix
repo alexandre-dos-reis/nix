@@ -15,9 +15,7 @@
   pkgs,
   ...
 }: {
-  # Rex and Renux configs, linked whole out of the repo.
-  linkInDotConfig.rex = ./rex;
-  linkInDotConfig.renux = ./renux;
+  # Rex and Renux configs: ./.config.rex and ./.config.renux, linked by convention.
   # Claude Code hook, wired up in ~/.claude/settings.json.
   linkInHome.".claude/hooks" = ./claude-hooks;
   # Claude Code mod: in every session started inside Rex, each background Bash

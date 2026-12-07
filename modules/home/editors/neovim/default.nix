@@ -3,9 +3,7 @@
   pkgs-unstable,
   ...
 }: {
-  # ~/.config/nvim is linked whole, out of the store, from ./nvim.
-  linkInDotConfig.nvim = ./nvim;
-
+  # ~/.config/nvim is linked whole, out of the store, from ./.config.nvim.
   programs.neovim = {
     enable = true;
     defaultEditor = true;
