@@ -1,4 +1,13 @@
 {
+  config,
+  lib,
+  pkgs,
+  ...
+}: let
+  layers = config.services.keyd.keyboards.default.settings;
+  # every character typed by ./keyd-french.nix
+  chars = lib.unique (lib.attrValues layers.french ++ lib.attrValues layers."french+shift");
+in {
   environment.sessionVariables.XCOMPOSEFILE = "/etc/X11/XCompose";
 
   system.userActivationScripts.linkXCompose = {
@@ -7,50 +16,14 @@
     '';
   };
 
-  # See `man keyd`;
-  environment.etc."X11/XCompose".text = ''
-    <Cancel> <0> <1> <y> : "Æ"
-    <Cancel> <0> <2> <u> : "æ"
+  # keyd ships the sequence of every character in keyd.compose (see `man keyd`), but it is ~34k
+  # lines, too big for some apps: keep only the lines of our characters, e.g. `<Cancel> <0> <2> <x> : "é"`.
+  environment.etc."X11/XCompose".source = pkgs.runCommand "keyd-xcompose" {} ''
+    grep --fixed-strings \
+      ${lib.concatMapStringsSep " " (c: "-e ${lib.escapeShellArg '': "${c}"''}") chars} \
+      ${config.services.keyd.package}/share/keyd/keyd.compose > $out
 
-    <Cancel> <0> <5> <u> : "Œ"
-    <Cancel> <0> <5> <v> : "œ"
-
-    <Cancel> <0> <1> <z> : "Ç"
-    <Cancel> <0> <2> <v> : "ç"
-
-    <Cancel> <0> <2> <o> : "à"
-    <Cancel> <0> <1> <s> : "À"
-    <Cancel> <0> <2> <q> : "â"
-    <Cancel> <0> <1> <u> : "Â"
-
-    <Cancel> <0> <2> <w> : "è"
-    <Cancel> <0> <2> <0> : "È"
-    <Cancel> <0> <2> <1> : "É"
-    <Cancel> <0> <2> <x> : "é"
-    <Cancel> <0> <2> <3> : "Ë"
-    <Cancel> <0> <2> <z> : "ë"
-    <Cancel> <0> <2> <y> : "ê"
-    <Cancel> <0> <2> <2> : "Ê"
-
-    <Cancel> <0> <3> <2> : "î"
-    <Cancel> <0> <2> <6> : "Î"
-
-    <Cancel> <0> <3> <3> : "ï"
-    <Cancel> <0> <2> <7> : "Ï"
-
-    <Cancel> <0> <3> <8> : "ô"
-    <Cancel> <0> <2> <c> : "Ô"
-
-    <Cancel> <0> <2> <h> : "Ù"
-    <Cancel> <0> <3> <d> : "ù"
-    <Cancel> <0> <2> <j> : "Û"
-    <Cancel> <0> <3> <f> : "û"
-    <Cancel> <0> <2> <k> : "Ü"
-    <Cancel> <0> <3> <g> : "ü"
-
-    <Cancel> <0> <6> <w> : "Ÿ"
-    <Cancel> <0> <3> <j> : "ÿ"
-
-    <Cancel> <5> <p> <a> : "€"
+    # fail the build if a character has no sequence in keyd.compose
+    test "$(wc -l < $out)" -eq ${toString (lib.length chars)}
   '';
 }
