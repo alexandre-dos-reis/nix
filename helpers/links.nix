@@ -3,6 +3,7 @@
   lib,
   inputs,
   flakeDir,
+  host,
   ...
 }: let
   # A path literal (`./nvim`) is copied to the nix store, which is read-only and
@@ -26,6 +27,13 @@
     })
     links;
 
+  # Convention: a `.config.<name>` directory anywhere in the host's home modules
+  # is linked as <xdg.configHome>/<name>. Found through the files it holds.
+  dotConfigDirs = lib.unique (map
+    (file: builtins.head (builtins.match "(.*/\\.config\\.[^/]+)/.*" (toString file)))
+    ((inputs.import-tree.initFilter (lib.hasInfix "/.config.")).leaves
+      (map (m: ../modules/home/${m}) host.homeModules)));
+
   mkLinkOption = target:
     lib.mkOption {
       type = lib.types.attrsOf lib.types.path;
@@ -38,7 +46,8 @@
       '';
     };
 in {
-  # Usage, from any home-manager module (destination = source):
+  # By convention, `<module dir>/.config.nvim/` is linked as <xdg.configHome>/nvim
+  # (see dotConfigDirs above). Otherwise, from any home-manager module (destination = source):
   #
   #   linkInDotConfig.nvim = ./nvim;           # <xdg.configHome>/nvim -> <flakeDir>/<this module's dir>/nvim
   #   linkInHome.".claude/hooks" = ./hooks;    # ~/.claude/hooks -> <flakeDir>/<this module's dir>/hooks
@@ -48,6 +57,10 @@ in {
   options.linkInHome = mkLinkOption "~";
 
   # xdg.configFile resolves the config directory (xdg.configHome) for us.
+  config.linkInDotConfig = lib.listToAttrs (map
+    (dir: lib.nameValuePair (lib.removePrefix ".config." (baseNameOf dir)) dir)
+    dotConfigDirs);
+
   config.xdg.configFile = mkLinks "linkInDotConfig" config.linkInDotConfig;
   config.home.file = mkLinks "linkInHome" config.linkInHome;
 }

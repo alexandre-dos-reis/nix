@@ -39,7 +39,8 @@ in {
                   imports = [
                     ./links.nix
                     ../modules/home/home.nix
-                    (inputs.import-tree (map (m: ../modules/home/${m}) host.homeModules))
+                    # .config.<name> dirs are linked (links.nix), never imported as modules.
+                    ((inputs.import-tree.filterNot (inputs.nixpkgs.lib.hasInfix "/.config.")) (map (m: ../modules/home/${m}) host.homeModules))
                   ];
                 };
                 extraSpecialArgs = {

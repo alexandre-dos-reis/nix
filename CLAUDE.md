@@ -79,12 +79,14 @@ No per-host home file: each host in `flake.nix` lists its `homeModules` (categor
 
 ```nix
 {
-  linkInDotConfig.nvim = ./nvim; # ~/.config/nvim
+  linkInDotConfig.nvim = ./nvim; # ~/.config/nvim (or name the folder .config.nvim, see below)
   linkInHome.".claude/hooks" = ./hooks; # ~/.claude/hooks
 }
 ```
 
 The destination is relative to `xdg.configHome` (`~/.config` by default) for `linkInDotConfig`, which feeds `xdg.configFile`, and to `~` for `linkInHome`, which feeds `home.file`. Several modules can each add their own entries; the same destination set twice with different sources is an error.
+
+Convention: a directory named `.config.<name>` anywhere in a host's `homeModules` (e.g. `editors/neovim/.config.nvim/`) is linked as `~/.config/<name>` without any declaration. Such directories are never imported as modules, even if they hold `*.nix` files.
 
 ### Two nixpkgs channels
 
