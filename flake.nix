@@ -98,7 +98,7 @@
           "docker"
           "fish"
           "hyprland"
-          "keyboard-usfr"
+          "keyboard-layout"
           "keyd"
           "printers"
           "rex"

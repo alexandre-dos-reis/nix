@@ -1,5 +1,5 @@
 inputs: let
-  # "caddy" -> modules/nixos/caddy.nix, "keyboard-usfr" -> modules/nixos/keyboard-usfr/
+  # "caddy" -> modules/nixos/caddy.nix, "keyboard-layout" -> modules/nixos/keyboard-layout/
   commonModule = name: let
     file = ../modules/nixos/${name}.nix;
   in
