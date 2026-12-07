@@ -16,8 +16,9 @@
   ...
 }: {
   # Rex and Renux configs: ./.config.rex and ./.config.renux, linked by convention.
-  # Claude Code hook, wired up in ~/.claude/settings.json.
-  linkInHome.".claude/hooks" = ./claude-hooks;
+  # Claude Code hook, wired up in ~/.config/claude/settings.json
+  # (programs.claude-code.configDir, see dev/agents.nix).
+  linkInDotConfig."claude/hooks" = ./claude-hooks;
   # Claude Code mod: in every session started inside Rex, each background Bash
   # command (rex-task-view) and each subagent (rex-agent-view) gets a minimized
   # floating pane following its output, through rex-helper. Calls are never
@@ -26,7 +27,7 @@
   # Linked from the checkout rather than through programs.claude-code.plugins,
   # whose wrapper links each child into the store: Claude Code then refuses the
   # hooks module as resolving outside the plugin's directory.
-  linkInHome.".claude/skills/rex-helpers-band" = ./claude-mod;
+  linkInDotConfig."claude/skills/rex-helpers-band" = ./claude-mod;
 
   # Scripts on PATH via ~/bin.
   home.file."bin/rex-helper".source = ./bin/rex-helper;
