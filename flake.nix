@@ -45,7 +45,7 @@
       flake = false;
     };
 
-    # Matt Pocock's agent skills (pr), wired up in modules/home/dev/agents.nix
+    # Matt Pocock's agent skills (pr, grill-me, grill-with-docs, grilling, domain-modeling), wired up in modules/home/dev/agents.nix
     mattpocock-skills = {
       url = "github:mattpocock/skills";
       flake = false;

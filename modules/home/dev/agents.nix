@@ -3,29 +3,37 @@
   config,
   pkgs,
   inputs,
+  lib,
   ...
 }: let
-  # Ponytail: "lazy senior dev" skills that keep coding agents from
-  # over-engineering. Pinned by the `ponytail` flake input
-  # (update with: nix flake update ponytail).
-  ponytailSkills = {
-    ponytail = "${inputs.ponytail}/skills/ponytail";
-    ponytail-audit = "${inputs.ponytail}/skills/ponytail-audit";
-    ponytail-debt = "${inputs.ponytail}/skills/ponytail-debt";
-    ponytail-gain = "${inputs.ponytail}/skills/ponytail-gain";
-    ponytail-help = "${inputs.ponytail}/skills/ponytail-help";
-    ponytail-review = "${inputs.ponytail}/skills/ponytail-review";
-  };
+  # { name = "<dir>/name"; } for each listed skill folder of a repo.
+  from = dir: names: lib.genAttrs names (name: "${dir}/${name}");
 
-  # Product Engineer Kit: turns a session's corrections into lasting
-  # improvements (asks before editing anything).
   skills =
-    ponytailSkills
-    // {
-      pek-auto-improve = "${inputs.product-engineer-kit}/skills/pek-auto-improve";
-      # Matt Pocock: PR body template (summary diagram, evidence, merge danger).
-      pr = "${inputs.mattpocock-skills}/skills/engineering/pr";
-    };
+    # Ponytail: "lazy senior dev" skills that keep coding agents from
+    # over-engineering (update with: nix flake update ponytail).
+    from "${inputs.ponytail}/skills" [
+      "ponytail"
+      "ponytail-audit"
+      "ponytail-debt"
+      "ponytail-gain"
+      "ponytail-help"
+      "ponytail-review"
+    ]
+    # Product Engineer Kit: turns a session's corrections into lasting
+    # improvements (asks before editing anything).
+    // from "${inputs.product-engineer-kit}/skills" ["pek-auto-improve"]
+    # Matt Pocock: PR body template; relentless interviewing to sharpen a plan
+    # (grill-with-docs also checks the docs); domain glossary and ADRs.
+    // from "${inputs.mattpocock-skills}/skills/engineering" [
+      "pr"
+      "grill-with-docs"
+      "domain-modeling"
+    ]
+    // from "${inputs.mattpocock-skills}/skills/productivity" [
+      "grill-me"
+      "grilling"
+    ];
 in {
   programs.claude-code = {
     enable = true;
