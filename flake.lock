@@ -692,6 +692,7 @@
         "product-engineer-kit": "product-engineer-kit",
         "renux": "renux",
         "rex": "rex",
+        "uncloud": "uncloud",
         "vscode-extensions": "vscode-extensions",
         "wt": "wt",
         "zen-browser": "zen-browser",
@@ -727,6 +728,19 @@
         "owner": "nix-systems",
         "repo": "default",
         "type": "github"
+      }
+    },
+    "uncloud": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793961753,
+        "narHash": "sha256-DbE/hvBAuDl4ULhbymEBsj363Zy9fGUTLU72LV1WrmQ=",
+        "type": "tarball",
+        "url": "https://github.com/psviderski/uncloud/releases/latest/download/uc_linux_amd64.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/psviderski/uncloud/releases/latest/download/uc_linux_amd64.tar.gz"
       }
     },
     "vscode-extensions": {

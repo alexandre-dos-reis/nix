@@ -51,6 +51,13 @@
       flake = false;
     };
 
+    # Uncloud CLI (uc): release binary, packaged in modules/home/dev/containers.nix;
+    # `nix flake update uncloud` picks up the latest release
+    uncloud = {
+      url = "https://github.com/psviderski/uncloud/releases/latest/download/uc_linux_amd64.tar.gz";
+      flake = false;
+    };
+
     # Rex
     # The nixpkgs follows keeps renux off its own pinned unstable, but unstable's
     # GTK 4.24 still breaks it under Hyprland 0.57 (Wayland error 71) — see the
