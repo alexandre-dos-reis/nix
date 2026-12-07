@@ -23,6 +23,8 @@ in {
   home = {
     stateVersion = "23.11"; # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
     homeDirectory = "/home/${config.home.username}";
+    # Modules that support it keep their files under ~/.config and friends.
+    preferXdgDirectories = true;
 
     sessionVariables = {
       EDITOR = user.editor;

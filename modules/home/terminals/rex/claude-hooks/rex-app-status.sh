@@ -3,7 +3,7 @@
 #
 # Renux sorts a pane into Idle, Running, Attention or Done from the status the
 # program inside reports. Claude Code does not speak OSC 7501, so these hooks
-# do it for it. Wired up in ~/.claude/settings.json.
+# do it for it. Wired up in ~/.config/claude/settings.json.
 #
 #   ESC ] 7501 ; state=<state>:app=claude-code ESC \
 #   state: idle | working | done | blocked | error   (done = finished unseen)

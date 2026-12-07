@@ -1,5 +1,6 @@
 # Coding agents (Claude Code, pi): skills declared once, linked for each agent.
 {
+  config,
   pkgs,
   inputs,
   ...
@@ -28,6 +29,9 @@
 in {
   programs.claude-code = {
     enable = true;
+    # preferXdgDirectories only moves it from stateVersion 26.11 on (we're on 23.11).
+    # Exports CLAUDE_CONFIG_DIR, which Claude Code reads.
+    configDir = "${config.xdg.configHome}/claude";
     inherit skills;
   };
 
