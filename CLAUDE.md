@@ -100,6 +100,7 @@ Convention: a directory named `.config.<name>` anywhere in a host's `homeModules
 ## Conventions
 
 - **Official module options first.** Always go through NixOS's or Home Manager's own options (`services.*`, `programs.*`, their `settings`) rather than hand-written systemd units, `writeText`/`writeShellScript` or `preStart` scripts: that is what stays compatible across releases, follows nixpkgs updates, is documented, and accumulates no technical debt. When a module's default gets in the way, override that one option (`lib.mkForce`) rather than replacing the module. Go lower only when no module fits, and say why before doing it.
+- **Data in Nix, not parsed text.** When generated config needs values from another module, put them in a structured option (`settings` rather than `extraConfig`) and read them through `config.*` in Nix, instead of extracting them from text with `sed`/`awk`. Any shell left in a `runCommand` should read at a glance.
 
 ## Key files
 
