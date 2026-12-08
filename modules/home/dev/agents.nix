@@ -41,6 +41,10 @@ in {
     # Exports CLAUDE_CONFIG_DIR, which Claude Code reads.
     configDir = "${config.xdg.configHome}/claude";
     inherit skills;
+    # Global CLAUDE.md, read by every session.
+    context = ''
+      - Commandes longues : faire apparaître la sortie au fur et à mesure. Pas de `| tail` ni de capture `$(…)` sur la commande principale, forcer l'affichage ligne par ligne (`stdbuf -oL`, `python3 -u`) et afficher dès le démarrage une ligne horodatée `0/<total>`, puis une ligne de progression horodatée `n/<total>` environ toutes les 30 s.
+    '';
   };
 
   home.packages = [pkgs.pi-coding-agent];
