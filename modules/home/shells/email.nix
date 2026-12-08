@@ -31,7 +31,8 @@ in {
       create = "maildir";
       expunge = "both"; # deletions made locally reach Gmail
       # "All mail" and "Important" only repeat messages already in the other folders.
-      patterns = ["*" "![Gmail]/Tous les messages" "![Gmail]/Important"];
+      # Trash: Gmail empties it after 30 days, no need to download it.
+      patterns = ["*" "![Gmail]/Tous les messages" "![Gmail]/Important" "![Gmail]/Corbeille"];
     };
 
     himalaya.enable = true;
