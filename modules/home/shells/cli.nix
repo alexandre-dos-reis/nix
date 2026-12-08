@@ -1,4 +1,4 @@
-# Everyday command-line tools (several are used by ./_aliases.nix).
+# Everyday command-line tools (several are used by ./aliases.nix).
 {pkgs, ...}: {
   # cht.sh helper, used by the `cs` alias (see constants.nix).
   home.file."bin/cht.sh".source = ./bin/cht.sh;

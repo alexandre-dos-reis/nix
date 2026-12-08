@@ -47,9 +47,8 @@ in {
         ${mkAutopair "AutoSinglequote" "'" "'"}
       ]
     '';
-    shellAliases =
-      (import ../_aliases.nix)
-      // {
+    # Merged with home.shellAliases (../aliases.nix) by Home Manager.
+    shellAliases = {
         g = "git";
         gst = "git status";
         ga = "git add";
