@@ -1,6 +1,5 @@
 {
   pkgs,
-  config,
   inputs,
   ...
 }: let
@@ -23,6 +22,7 @@ in {
 
   programs.git = {
     enable = true;
+    package = pkgs.gitFull; # ships git-credential-libsecret
     settings = {
       core.editor = editor;
       core.ignorecase = false;
@@ -42,9 +42,8 @@ in {
       push.autoSetupRemote = true;
       rerere.enabled = true; # Enable the recording of resolved conflicts, so that identical hunks can be resolved automatically later on.
       advice.addIgnoredFile = false;
-      # https://www.reddit.com/r/NixOS/comments/qwu3d1/confused_about_git_gnomekeyring_and_libsecret/
       # https://git-scm.com/book/en/v2/Git-Tools-Credential-Storage
-      credential.helper = "store";
+      credential.helper = "libsecret"; # GNOME keyring, not plain text
     };
   };
 }
