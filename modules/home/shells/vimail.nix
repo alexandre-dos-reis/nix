@@ -8,7 +8,7 @@
 }: let
   port = "8025";
   # Not packaged yet: `mise run release` in ~/dev/vimail builds it with its assets.
-  bin = "%h/dev/vimail/target/release/vimail";
+  bin = "${config.home.homeDirectory}/dev/vimail/target/release/vimail";
 in {
   systemd.user.services.vimail = {
     Unit = {
