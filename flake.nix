@@ -31,6 +31,13 @@
       flake = false;
     };
 
+    # Local mail client over notmuch: package + Home Manager module (modules/home/shells/vimail.nix).
+    # Private repo, hence ssh.
+    vimail = {
+      url = "git+ssh://git@github.com/alexandre-dos-reis/vimail";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Ponytail: agent skills (against over-engineering), wired up in
     # modules/home/dev/agents.nix
     ponytail = {

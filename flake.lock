@@ -179,11 +179,11 @@
         "xdph": "xdph"
       },
       "locked": {
-        "lastModified": 1796566251,
-        "narHash": "sha256-qSY0P87xWvV51jmjzgDLLBZN739cueCaNSluzOc/Kp8=",
+        "lastModified": 1796670606,
+        "narHash": "sha256-5gjtf5rB1tnYDH0p0pJQnPEgbHAwya/JOx7/lzRmtHk=",
         "owner": "hyprwm",
         "repo": "Hyprland",
-        "rev": "87a4d945eefd0f74bb06a9d3a1fc05aa4cee8ee3",
+        "rev": "361cb009d331c0a17f9138e0c52c0ad2c7c92592",
         "type": "github"
       },
       "original": {
@@ -453,11 +453,11 @@
     "mattpocock-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1796563800,
-        "narHash": "sha256-nfoE6Ln3GUQe/+L4xl2GcPo+1ARXD05MtlVMKDvfRm8=",
+        "lastModified": 1796641915,
+        "narHash": "sha256-FU/CPeAqkPG/uxgr5whV8KHBMIDeGlNlvnt8bJm4dt4=",
         "owner": "mattpocock",
         "repo": "skills",
-        "rev": "c31e1691f9d22911b0819d8bf8e4624fdf190a9f",
+        "rev": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
         "type": "github"
       },
       "original": {
@@ -471,11 +471,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796139414,
-        "narHash": "sha256-StunNPOxevK93m78TUXd9/29ICxojoQiyM+wOK4g+wo=",
+        "lastModified": 1796585350,
+        "narHash": "sha256-Dk0+iKrFuEIWe8OwbFun2M5pZ5+ddsqcqAa0bO6/alk=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "274a526859231d19c0de183ffb3b97857461b6c8",
+        "rev": "14eac95b1e36fede3d2c7e4f4c659b2ceb5307c1",
         "type": "github"
       },
       "original": {
@@ -649,11 +649,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796572791,
-        "narHash": "sha256-+3oDiRd3U0KVWmbHYnYE3K+qIHS6gz/VqRFwIPLJIKI=",
+        "lastModified": 1796757130,
+        "narHash": "sha256-PHFF4weQQnDQ10Ti3TLOiWr3IvIqOFbuJ9B1vqSXWyE=",
         "owner": "alexandre-dos-reis",
         "repo": "renux",
-        "rev": "b1931a78fccbbc14f6565eb771f1d09afbd022d4",
+        "rev": "c96b43bb48ca21e5ad6febd830c691de27133cab",
         "type": "github"
       },
       "original": {
@@ -668,10 +668,10 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1796512898,
-        "narHash": "sha256-ni6s3g/0urtpfaA3/jT52N8Te1sDADG2ACqOuVj+zSM=",
+        "lastModified": 1796705055,
+        "narHash": "sha256-K+xslF2gFmIvOMWey2a3aasoc1PM9VrMNBxrpXWfC1o=",
         "type": "tarball",
-        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3035.tar.gz"
+        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3091.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -693,6 +693,7 @@
         "renux": "renux",
         "rex": "rex",
         "uncloud": "uncloud",
+        "vimail": "vimail",
         "vscode-extensions": "vscode-extensions",
         "wt": "wt",
         "zen-browser": "zen-browser",
@@ -743,16 +744,36 @@
         "url": "https://github.com/psviderski/uncloud/releases/latest/download/uc_linux_amd64.tar.gz"
       }
     },
+    "vimail": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796853017,
+        "narHash": "sha256-rekSCDjXPJ588QCZ8HUuR8DGhCO2C4sJKWUY+DUpls4=",
+        "ref": "refs/heads/master",
+        "rev": "6a8973171d9d5537e7e68885d7833362151775c7",
+        "revCount": 21,
+        "type": "git",
+        "url": "ssh://git@github.com/alexandre-dos-reis/vimail"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/alexandre-dos-reis/vimail"
+      }
+    },
     "vscode-extensions": {
       "inputs": {
         "nixpkgs": "nixpkgs_5"
       },
       "locked": {
-        "lastModified": 1796539930,
-        "narHash": "sha256-u6UTlw49vrOo8rW6hwSaTkharoI5+KwEY1kHZm8nnp8=",
+        "lastModified": 1796627998,
+        "narHash": "sha256-2gukHTLHXicUCrTd7QUqWWVkAQTXybeAwLB/rIIPkCw=",
         "owner": "nix-community",
         "repo": "nix-vscode-extensions",
-        "rev": "4897c215f6b79fb4eff6a26637a90312c806d806",
+        "rev": "f70f0cb9134062b89c8c83e03ce5ad88691db877",
         "type": "github"
       },
       "original": {

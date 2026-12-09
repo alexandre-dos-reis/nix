@@ -41,6 +41,20 @@ in {
     # Exports CLAUDE_CONFIG_DIR, which Claude Code reads.
     configDir = "${config.xdg.configHome}/claude";
     inherit skills;
+    # Global CLAUDE.md, read by every session.
+    context = ''
+      - Commandes longues : faire apparaître la sortie au fur et à mesure. Pas de `| tail` ni de capture `$(…)` sur la commande principale, forcer l'affichage ligne par ligne (`stdbuf -oL`, `python3 -u`) et afficher dès le démarrage une ligne horodatée `0/<total>`, puis une ligne de progression horodatée `n/<total>` environ toutes les 30 s.
+    '';
+    # Merged into the existing settings.json at activation rather than replacing
+    # it: Claude Code writes that file itself (permissions, /config), and the
+    # immutable default would make it a read-only symlink holding only these keys.
+    mutableSettings = true;
+    settings.statusLine = {
+      type = "command";
+      # The branch of the directory the session runs in — one per worktree.
+      # jq by its store path, so the status line does not depend on jq being on PATH.
+      command = "${lib.getExe pkgs.jq} -r .workspace.current_dir | xargs -I{} git -C {} branch --show-current 2>/dev/null";
+    };
   };
 
   home.packages = [pkgs.pi-coding-agent];

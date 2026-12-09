@@ -3,7 +3,7 @@ vim.lsp.enable({
   "nushell",
   "ansiblels",
   "lua_ls",
-  "tsgo", -- "tsgo" or "vtsls" or "ts_ls"
+  "tsc", -- "tsgo" or "vtsls" or "ts_ls"
   "prismals",
   "cue",
   "cssls",
