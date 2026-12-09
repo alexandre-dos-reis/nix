@@ -58,7 +58,7 @@ return {
         bg = c.bg_dark,
         fg = c.fg_dark,
       }
-      -- Float titles (nui borders, e.g. himalaya.nvim): terminal bg instead of bg_dark
+      -- Float titles (nui borders, e.g. noice): terminal bg instead of bg_dark
       hl.FloatTitle = vim.tbl_extend("force", hl.FloatTitle or {}, { bg = bg_term })
       hl.WhichKeyBorder = {
         bg = c.green700,
