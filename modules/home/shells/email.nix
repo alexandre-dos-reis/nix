@@ -6,9 +6,10 @@
   user = import ../user.nix;
 in {
   programs.himalaya.enable = true;
-  # Local copy of the mailbox in ~/Maildir, synced both ways every 5 minutes.
+  # Local copy of the mailbox in ~/Maildir. vimail syncs it both ways while its
+  # window is open (at startup, every 5 minutes and on `$`), so no timer here.
   programs.mbsync.enable = true;
-  services.mbsync.enable = true;
+  services.mbsync.enable = false;
   # The notmuch index over this copy comes with vimail (vimail.nix).
 
   accounts.email.accounts.gmail = {

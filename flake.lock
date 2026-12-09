@@ -751,16 +751,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1796811230,
-        "narHash": "sha256-gNyBVDV+bJbmvXDHheLXCUYk8LOkdx/PaXIZbzc+FR4=",
-        "ref": "feat/nix-flake",
-        "rev": "b189dad8b5c49ee8d15212f874aadd3be505efcf",
-        "revCount": 7,
+        "lastModified": 1796853017,
+        "narHash": "sha256-rekSCDjXPJ588QCZ8HUuR8DGhCO2C4sJKWUY+DUpls4=",
+        "ref": "refs/heads/master",
+        "rev": "6a8973171d9d5537e7e68885d7833362151775c7",
+        "revCount": 21,
         "type": "git",
         "url": "ssh://git@github.com/alexandre-dos-reis/vimail"
       },
       "original": {
-        "ref": "feat/nix-flake",
         "type": "git",
         "url": "ssh://git@github.com/alexandre-dos-reis/vimail"
       }

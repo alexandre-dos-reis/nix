@@ -1,15 +1,11 @@
-# vimail: local webmail over the gmail account from email.nix. Its module adds
-# the notmuch index, the server on 127.0.0.1:8025 and the "vimail" desktop entry.
-{
-  inputs,
-  pkgs,
-  ...
-}: {
+# vimail: local mail client (a Tauri app) over the gmail account from email.nix.
+# Its module adds the notmuch index, the `vimail` command and desktop entry; vimail
+# runs mbsync itself while its window is open.
+{inputs, ...}: {
   imports = [inputs.vimail.homeManagerModules.default];
 
   programs.vimail = {
     enable = true;
     account = "gmail";
-    browser = pkgs.google-chrome; # already installed (apps.nix)
   };
 }
