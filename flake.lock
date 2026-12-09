@@ -693,6 +693,7 @@
         "renux": "renux",
         "rex": "rex",
         "uncloud": "uncloud",
+        "vimail": "vimail",
         "vscode-extensions": "vscode-extensions",
         "wt": "wt",
         "zen-browser": "zen-browser",
@@ -868,6 +869,27 @@
         "owner": "mitchellh",
         "repo": "zig-overlay",
         "type": "github"
+      }
+    },
+    "vimail": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796811230,
+        "narHash": "sha256-gNyBVDV+bJbmvXDHheLXCUYk8LOkdx/PaXIZbzc+FR4=",
+        "ref": "feat/nix-flake",
+        "rev": "b189dad8b5c49ee8d15212f874aadd3be505efcf",
+        "revCount": 7,
+        "type": "git",
+        "url": "ssh://git@github.com/alexandre-dos-reis/vimail"
+      },
+      "original": {
+        "ref": "feat/nix-flake",
+        "type": "git",
+        "url": "ssh://git@github.com/alexandre-dos-reis/vimail"
       }
     }
   },

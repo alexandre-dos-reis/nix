@@ -9,10 +9,7 @@ in {
   # Local copy of the mailbox in ~/Maildir, synced both ways every 5 minutes.
   programs.mbsync.enable = true;
   services.mbsync.enable = true;
-  # Index the copy after each sync: vimail lists and searches through notmuch.
-  # Its default maildir.synchronize_flags turns read/starred tags into Maildir flags.
-  programs.notmuch.enable = true;
-  services.mbsync.postExec = "${config.programs.notmuch.package}/bin/notmuch new";
+  # The notmuch index over this copy comes with vimail (vimail.nix).
 
   accounts.email.accounts.gmail = {
     primary = true;
@@ -40,7 +37,6 @@ in {
       patterns = ["*" "![Gmail]/Tous les messages" "![Gmail]/Important" "![Gmail]/Corbeille"];
     };
 
-    notmuch.enable = true;
     himalaya.enable = true;
     # himalaya prefers the Maildir over IMAP when both are set; SMTP still sends.
     himalaya.settings.maildir.root = config.accounts.email.accounts.gmail.maildir.absPath;
