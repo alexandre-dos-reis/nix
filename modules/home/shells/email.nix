@@ -21,6 +21,7 @@ in {
     smtp.authentication = "plain";
     # Gmail names its folders in the account's language (French here).
     folders = {
+      inbox = "INBOX"; # the local inbox folder, ~/Maildir/gmail/INBOX
       sent = "[Gmail]/Messages envoyés";
       drafts = "[Gmail]/Brouillons";
       trash = "[Gmail]/Corbeille";
