@@ -202,33 +202,48 @@ rex.action({
 -- keeps the label up to date from there on, holding our path under the
 -- session's directory at the prompt and clearing it while a program runs (see
 -- rexLabel in modules/home/shells/fish/default.nix).
+-- `command`, when given, runs instead of the shell, and the window closes with it.
+local function open_window(ctx, command)
+	-- The terminal reports it as file://HOST/path.
+	local pwd = (rex.block.call(TERMINAL, "pwd", {}) or {}).pwd
+	pwd = pwd and (pwd:gsub("^%a+://[^/]*", ""))
+	local created, err = rex.session.new_window({
+		layout = rex.layout.block({ flavor = TERMINAL .. ".shell", options = { cwd = pwd, command = command } }),
+	})
+	if not created then
+		return "opening the window: " .. tostring(err)
+	end
+	-- The app has to be told to show it, by ID: client.tab.goto counts the
+	-- app's own copy of the windows, which doesn't have this one yet.
+	rex.call("client.perform", {
+		client_id = ctx.client_id,
+		action = "session.select",
+		session_id = ctx.session_id,
+		args = { window_id = created.window_id },
+	})
+	return true
+end
+
 rex.action({
 	name = "new_window",
 	title = "New Window",
 	description = "Open a window on the focused pane's directory.",
 	run = function(ctx)
-		-- The terminal reports it as file://HOST/path.
-		local pwd = (rex.block.call(TERMINAL, "pwd", {}) or {}).pwd
-		pwd = pwd and (pwd:gsub("^%a+://[^/]*", ""))
-		local created, err = rex.session.new_window({
-			layout = rex.layout.block({ flavor = TERMINAL .. ".shell", options = { cwd = pwd } }),
-		})
-		if not created then
-			return "opening the window: " .. tostring(err)
-		end
-		-- The app has to be told to show it, by ID: client.tab.goto counts the
-		-- app's own copy of the windows, which doesn't have this one yet.
-		rex.call("client.perform", {
-			client_id = ctx.client_id,
-			action = "session.select",
-			session_id = ctx.session_id,
-			args = { window_id = created.window_id },
-		})
-		return true
+		return open_window(ctx)
+	end,
+})
+
+rex.action({
+	name = "new_claude_window",
+	title = "New Claude Window",
+	description = "Open a window running Claude Code on the focused pane's directory.",
+	run = function(ctx)
+		return open_window(ctx, { "claude" })
 	end,
 })
 
 rex.bind("ctrl+a>n", "new_window")
+rex.bind("ctrl+a>c", "new_claude_window")
 
 rex.bind("ctrl+tab", "step_window", { direction = "next" })
 rex.bind("ctrl+shift+tab", "step_window", { direction = "previous" })
