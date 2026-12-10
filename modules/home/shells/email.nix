@@ -6,11 +6,11 @@
   user = import ../user.nix;
 in {
   programs.himalaya.enable = true;
-  # Local copy of the mailbox in ~/Maildir. vimail syncs it both ways while its
+  # Local copy of the mailbox in ~/Maildir. pli syncs it both ways while its
   # window is open (at startup, every 5 minutes and on `$`), so no timer here.
   programs.mbsync.enable = true;
   services.mbsync.enable = false;
-  # The notmuch index over this copy comes with vimail (vimail.nix).
+  # The notmuch index over this copy comes with pli (pli.nix).
 
   accounts.email.accounts.gmail = {
     primary = true;
@@ -34,8 +34,8 @@ in {
       create = "maildir";
       expunge = "both"; # deletions made locally reach Gmail
       # "All mail" and "Important" only repeat messages already in the other folders.
-      # Trash: Gmail empties it after 30 days, no need to download it.
-      patterns = ["*" "![Gmail]/Tous les messages" "![Gmail]/Important" "![Gmail]/Corbeille"];
+      # Trash stays synced: pli's Delete puts a copy there (pli docs/adr/0004).
+      patterns = ["*" "![Gmail]/Tous les messages" "![Gmail]/Important"];
     };
 
     himalaya.enable = true;

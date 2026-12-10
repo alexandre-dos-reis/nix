@@ -18,7 +18,7 @@ local class = {
 	chrome = "brave-browser",
 	browser = "zen",
 	herdr = "herdr-app",
-	vimail = "vimail",
+	pli = "pli",
 	-- https://github.com/zenodea/renux
 	rex = "dev.renux", -- TODO: switch to official rex client when out
 }
@@ -151,7 +151,7 @@ end
 -- >>> Presets
 moveToWorkspace("u", 1, { class.rex })
 moveToWorkspace("i", 2, { class.browser, class.rex })
-moveToWorkspace("o", 3, { class.chrome, class.vimail })
+moveToWorkspace("o", 3, { class.chrome, class.pli })
 moveToWorkspace("p", 4, { class.browser })
 -- moveToWorkspace("y", 5, { class.rex })
 -- <<< Presets

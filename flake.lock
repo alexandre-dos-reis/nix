@@ -587,6 +587,26 @@
         "type": "github"
       }
     },
+    "pli": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796934368,
+        "narHash": "sha256-kBzKACAgTa4x3NI97Obv809dCMFgXOBWvKdEQNsxpIw=",
+        "ref": "refs/heads/master",
+        "rev": "ea21dcc8d5e7d33ae7cd78289c6d8f820c160480",
+        "revCount": 28,
+        "type": "git",
+        "url": "ssh://git@github.com/alexandre-dos-reis/pli"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/alexandre-dos-reis/pli"
+      }
+    },
     "ponytail": {
       "flake": false,
       "locked": {
@@ -688,12 +708,12 @@
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_3",
         "nixpkgs-unstable": "nixpkgs-unstable",
+        "pli": "pli",
         "ponytail": "ponytail",
         "product-engineer-kit": "product-engineer-kit",
         "renux": "renux",
         "rex": "rex",
         "uncloud": "uncloud",
-        "vimail": "vimail",
         "vscode-extensions": "vscode-extensions",
         "wt": "wt",
         "zen-browser": "zen-browser",
@@ -742,26 +762,6 @@
       "original": {
         "type": "tarball",
         "url": "https://github.com/psviderski/uncloud/releases/latest/download/uc_linux_amd64.tar.gz"
-      }
-    },
-    "vimail": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796853017,
-        "narHash": "sha256-rekSCDjXPJ588QCZ8HUuR8DGhCO2C4sJKWUY+DUpls4=",
-        "ref": "refs/heads/master",
-        "rev": "6a8973171d9d5537e7e68885d7833362151775c7",
-        "revCount": 21,
-        "type": "git",
-        "url": "ssh://git@github.com/alexandre-dos-reis/vimail"
-      },
-      "original": {
-        "type": "git",
-        "url": "ssh://git@github.com/alexandre-dos-reis/vimail"
       }
     },
     "vscode-extensions": {

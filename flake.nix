@@ -31,10 +31,10 @@
       flake = false;
     };
 
-    # Local mail client over notmuch: package + Home Manager module (modules/home/shells/vimail.nix).
+    # Local mail client over notmuch: package + Home Manager module (modules/home/shells/pli.nix).
     # Private repo, hence ssh.
-    vimail = {
-      url = "git+ssh://git@github.com/alexandre-dos-reis/vimail";
+    pli = {
+      url = "git+ssh://git@github.com/alexandre-dos-reis/pli";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
