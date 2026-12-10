@@ -60,7 +60,7 @@ session_name=$(label_of "$session")
 if ! rex session inspect "$session_name" >/dev/null 2>&1; then
 	rex new "$session_name" --window "$session_name" -c "$session" >/dev/null
 	# Rex splits to the right of the focused block by default, as -h does.
-	rex split -s "$session_name" -c "$session" >/dev/null
+	# rex split -s "$session_name" -c "$session" >/dev/null
 	# rex split -s "$session_name" --split=below -c "$session" >/dev/null
 fi
 
