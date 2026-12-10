@@ -57,6 +57,10 @@ in {
     };
   };
 
+  # The claude-code module has no keybindings option. Only the file is linked:
+  # ~/.config/claude itself holds credentials and session state.
+  linkInDotConfig."claude/keybindings.json" = ./claude-keybindings.json;
+
   home.packages = [pkgs.pi-coding-agent];
 
   # Keep the Nix claude (it ships alsa-lib, so /voice records through ALSA): stop
