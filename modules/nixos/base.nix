@@ -44,6 +44,10 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
+    # JACK clients (Ardour) go through PipeWire, sharing the card with the desktop.
+    jack.enable = true;
+    # Follow the stream's rate (Ardour sessions at 96 kHz) instead of resampling to 48 kHz.
+    extraConfig.pipewire."92-sample-rates"."context.properties"."default.clock.allowed-rates" = [44100 48000 88200 96000];
     # Never suspend microphones: waking an idle ALSA source eats the start of
     # each push-to-talk take (e.g. Claude Code's /voice cuts the first words).
     wireplumber.extraConfig."51-no-mic-suspend" = {

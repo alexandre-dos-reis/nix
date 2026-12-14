@@ -85,6 +85,10 @@ hl.config({
 		disable_hyprland_logo = true,
 	},
 
+	-- XWayland apps (Ardour) render at native resolution instead of being
+	-- upscaled (blurry); they scale themselves (Ardour: Preferences > Appearance).
+	xwayland = { force_zero_scaling = true },
+
 	cursor = {
 		no_hardware_cursors = true, -- replaces WLR_NO_HARDWARE_CURSORS=1
 		hide_on_key_press = true, -- hide the pointer while typing, back on the next mouse move
