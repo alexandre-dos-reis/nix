@@ -20,6 +20,8 @@
   ...
 }: let
   printer = osConfig.hardware.printers.ensureDefaultPrinter;
+  printerUri = (lib.findFirst (p: p.name == printer) null osConfig.hardware.printers.ensurePrinters).deviceUri;
+  printerHost = lib.head (builtins.match "[a-z]+://([^/:]+).*" printerUri);
   lpstat = lib.getExe' pkgs.cups "lpstat";
   ipptool = lib.getExe' pkgs.cups "ipptool";
   jq = lib.getExe pkgs.jq;
@@ -38,21 +40,53 @@
     }
   '';
 
-  # Pending jobs of every queue, as JSON for the bar: `jobs` is their count,
-  # `list` each file and its state grouped by printer (the tooltip).
+  # Watched, not polled: one JSON line per event, from mDNS (the printer
+  # appears or leaves) and from CUPS's D-Bus notifier (a job or queue changes;
+  # system-config-printer's applet holds that subscription). dbus-monitor's
+  # own NameAcquired signal triggers the first line.
+  #
+  # CUPS keeps an IPP queue "idle" while the printer is off, so mDNS tells:
+  # on once its host resolves ("=", a bare "+" may be a stale cache entry),
+  # off when its service leaves ("-"). shortcut: a printer unplugged rather
+  # than switched off sends no goodbye, so it shows on until avahi's cache
+  # expires; poll it with ipptool if that matters.
+  #
+  # `jobs` is the pending jobs' count, `list` each file and its state grouped
+  # by printer (the tooltip), under why the default printer can't print.
+  printerStatus = ''
+    # wayle only kills this shell when it stops the module: its event sources
+    # die with it (pdeathsig) and feed this shell's loop through a fifo.
+    fifo=$(mktemp -u) && mkfifo "$fifo" || exit 1
+    ${setpriv} --pdeathsig KILL ${lib.getExe' pkgs.avahi "avahi-browse"} -r -p _ipp._tcp >"$fifo" 2>/dev/null &
+    ${setpriv} --pdeathsig KILL ${lib.getExe' pkgs.dbus "dbus-monitor"} --system "type='signal',interface='org.cups.cupsd.Notifier'" >"$fifo" 2>/dev/null &
+    exec 3<"$fifo"
+    rm "$fifo"
+    svc="" on=""
+    while IFS= read -r l <&3; do
+      case $l in
+        "=;"*";${printerHost};"*) on=1 svc=$(printf '%s' "$l" | cut -d';' -f4) ;;
+        "-;"*) [ -n "$svc" ] && [ "$(printf '%s' "$l" | cut -d';' -f4)" = "$svc" ] && on="" ;;
+        "signal "*) ;;
+        *) continue ;;
+      esac
+      why=$(if [ -z "$on" ]; then echo "imprimante éteinte"
+        elif ${lpstat} -p ${printer} | grep -q disabled; then echo "file arrêtée"; fi)
+      ${printJobs}
+    done
+  '';
+  setpriv = lib.getExe' pkgs.util-linux "setpriv";
   printJobs = ''
     for p in $(${lpstat} -e); do
       ${ipptool} -j "ipp://localhost/printers/$p" ${getJobs} \
         | ${jq} --arg p "$p" '{printer: $p, jobs: [.[] | select(."job-id")]}'
-    done | ${jq} -cs \
-      --arg alt "$(${lpstat} -p ${printer} | grep -q disabled && echo stopped || echo ready)" '
+    done | ${jq} -cs --arg why "$why" '
       def state: {"3": "en attente", "4": "suspendue", "5": "en cours", "6": "bloquée"}[."job-state" | tostring] // "?";
       def line: "\(."time-at-creation" | strflocaltime("%d/%m %H:%M"))  \(."job-name") : \(state)"
         + (if ."job-impressions-completed" then ", \(."job-impressions-completed") pages" else "" end);
       {
           jobs: (map(.jobs[]) | length),
-          $alt,
-          list: (map(.printer + "\n" + (if .jobs == [] then "    aucune impression" else .jobs | map("    " + line) | join("\n") end)) | join("\n"))
+          alt: (if $why == "" then "ready" else "stopped" end),
+          list: ([$why | select(. != "")] + map(.printer + "\n" + (if .jobs == [] then "    aucune impression" else .jobs | map("    " + line) | join("\n") end)) | join("\n"))
         }'
   '';
   user = import ../user.nix;
@@ -130,15 +164,16 @@ in {
       # so a module only spells out what differs.
       modules =
         {
-          # No print module in wayle: a polled custom one. The icon shows the
-          # queue state (stopped = jobs won't go out), the label the pending
+          # No print module in wayle: a watched custom one. The icon shows the
+          # default printer's state (stopped = off or queue disabled, jobs won't go out), the label the pending
           # jobs. Custom modules can't own a dropdown (wayle's are hard-coded
           # Rust), so the jobs per printer go in the hover tooltip.
           custom = [
             {
               id = "printer";
-              command = printJobs;
-              interval-ms = 5000;
+              command = printerStatus;
+              mode = "watch";
+              restart-policy = "on-exit";
               format = "{{ jobs }}";
               tooltip-format = "{{ list }}";
               icon-map = {
