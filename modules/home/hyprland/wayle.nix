@@ -77,6 +77,16 @@
 in {
   home.packages = [pkgs.nerd-fonts.caskaydia-mono];
 
+  # Icons the custom modules use, as `wayle icons install tabler …` converted
+  # them (GTK's symbolic SVG format): `wayle icons sync` skips custom modules'
+  # icon-map. Linked one by one, the rest of the folder stays wayle's; force
+  # replaces the copies installed by hand.
+  xdg.dataFile = lib.genAttrs ["tb-printer-symbolic.svg" "tb-printer-off-symbolic.svg"] (icon: {
+    target = "wayle/icons/hicolor/scalable/actions/${icon}";
+    source = ./_wayle-icons/${icon};
+    force = true;
+  });
+
   services.wayle = {
     enable = true;
     # Soft deps pulled in from the config: nothing extra while theme-provider
