@@ -282,6 +282,8 @@ hl.on("hyprland.start", function()
 	-- fcitx5 (modules/nixos/keyboard-usfr/fcitx5.nix) ships only an XDG autostart entry,
 	-- which Hyprland doesn't run.
 	hl.exec_cmd("fcitx5 -d --replace")
+	-- Print job notifications (modules/nixos/printers.nix); also XDG-autostart only.
+	hl.exec_cmd("system-config-printer-applet")
 	hl.exec_cmd("renux")
 	hl.exec_cmd("zen")
 end)

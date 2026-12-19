@@ -16,8 +16,45 @@
 {
   lib,
   pkgs,
+  osConfig,
   ...
 }: let
+  printer = osConfig.hardware.printers.ensureDefaultPrinter;
+  lpstat = lib.getExe' pkgs.cups "lpstat";
+  ipptool = lib.getExe' pkgs.cups "ipptool";
+  jq = lib.getExe pkgs.jq;
+
+  # Get-Jobs as the user: anonymously, CUPS hides job-name (JobPrivateValues).
+  # ipptool has no flag for requested attributes, hence a test file.
+  getJobs = pkgs.writeText "get-jobs.test" ''
+    {
+      OPERATION Get-Jobs
+      GROUP operation-attributes-tag
+      ATTR charset attributes-charset utf-8
+      ATTR naturalLanguage attributes-natural-language en
+      ATTR uri printer-uri $uri
+      ATTR name requesting-user-name $user
+      ATTR keyword requested-attributes job-id,job-name,job-state,job-impressions-completed,time-at-creation
+    }
+  '';
+
+  # Pending jobs of every queue, as JSON for the bar: `jobs` is their count,
+  # `list` each file and its state grouped by printer (the tooltip).
+  printJobs = ''
+    for p in $(${lpstat} -e); do
+      ${ipptool} -j "ipp://localhost/printers/$p" ${getJobs} \
+        | ${jq} --arg p "$p" '{printer: $p, jobs: [.[] | select(."job-id")]}'
+    done | ${jq} -cs \
+      --arg alt "$(${lpstat} -p ${printer} | grep -q disabled && echo stopped || echo ready)" '
+      def state: {"3": "en attente", "4": "suspendue", "5": "en cours", "6": "bloquée"}[."job-state" | tostring] // "?";
+      def line: "\(."time-at-creation" | strflocaltime("%d/%m %H:%M"))  \(."job-name") : \(state)"
+        + (if ."job-impressions-completed" then ", \(."job-impressions-completed") pages" else "" end);
+      {
+          jobs: (map(.jobs[]) | length),
+          $alt,
+          list: (map(.printer + "\n" + (if .jobs == [] then "    aucune impression" else .jobs | map("    " + line) | join("\n") end)) | join("\n"))
+        }'
+  '';
   user = import ../user.nix;
   colors = user.colors.palette;
 
@@ -72,7 +109,7 @@ in {
             show = true;
             left = ["dashboard" "ram" "cpu" "storage" "battery"];
             center = [];
-            right = ["bluetooth" "volume" "network" "weather" "notifications" "systray" "clock"];
+            right = ["custom-printer" "bluetooth" "volume" "network" "weather" "notifications" "systray" "clock"];
           }
         ];
       };
@@ -82,7 +119,31 @@ in {
       # to that same color. mapAttrs folds those shared keys into each entry,
       # so a module only spells out what differs.
       modules =
-        lib.mapAttrs
+        {
+          # No print module in wayle: a polled custom one. The icon shows the
+          # queue state (stopped = jobs won't go out), the label the pending
+          # jobs. Custom modules can't own a dropdown (wayle's are hard-coded
+          # Rust), so the jobs per printer go in the hover tooltip.
+          custom = [
+            {
+              id = "printer";
+              command = printJobs;
+              interval-ms = 5000;
+              format = "{{ jobs }}";
+              tooltip-format = "{{ list }}";
+              icon-map = {
+                ready = "tb-printer-symbolic";
+                stopped = "tb-printer-off-symbolic";
+              };
+              left-click = "system-config-printer";
+              button-bg-color = iconBg;
+              icon-bg-color = iconBg;
+              icon-color = "accent";
+              label-color = "accent";
+            }
+          ];
+        }
+        // lib.mapAttrs
         (_name: cfg:
           {
             button-bg-color = iconBg;
