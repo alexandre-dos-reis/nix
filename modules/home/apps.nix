@@ -1,6 +1,5 @@
 # GUI applications, shared by every host (GNOME and hyprland alike).
 {
-  config,
   pkgs,
   pkgs-unstable,
   ...
@@ -24,29 +23,9 @@
         substituteInPlace $out/share/applications/WeftCut.desktop --replace-fail 'Exec=AppRun' 'Exec=weftcut'
         install -Dm444 ${contents}/WeftCut.png -t $out/share/icons/hicolor/1024x1024/apps
       '';
-      passthru = {inherit contents;};
     };
 in {
-  # Claude Code drives WeftCut over MCP. The CLI (a static binary) and the skill
-  # come from the package itself rather than the copies the app drops in
-  # ~/.config/WeftCut, so they follow each version bump.
-  programs.claude-code = {
-    mcpServers.weftcut = {
-      type = "stdio";
-      command = "${weftcut.contents}/resources/cli/weftcut";
-      args = ["mcp"];
-    };
-    skills.weftcut = "${weftcut.contents}/resources/skills/weftcut";
-  };
-
-  # Ardour looks for LV2 plugins in ~/.lv2 but not in the Nix profile, and
-  # LV2_PATH from home.sessionVariables does not reach apps started by Hyprland.
-  home.file.".lv2".source = config.lib.file.mkOutOfStoreSymlink "${config.home.profileDirectory}/lib/lv2";
-
   home.packages = with pkgs; [
-    ardour
-    # LV2 plugins for Ardour: x42-dpl (limiter), loudness meters...
-    x42-plugins
     blender
     deluge
     brave

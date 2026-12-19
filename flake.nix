@@ -109,6 +109,7 @@
           "caddy"
           "brave"
           "chrome"
+          "daw"
           "docker"
           "fish"
           "hyprland"
